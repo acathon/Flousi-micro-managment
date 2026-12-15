@@ -78,6 +78,7 @@ npm run deals -- out/deals.json  # what the daily GitHub job runs
 | `app/src/app/core/` | Budget maths, receipt reading, prefero.tn reader, storage |
 | `docs/mockups/` | Mockup templates: [`phones.html`](docs/mockups/phones.html) frames any screenshots from `docs/screenshots/` in phones; [`widgets.html`](docs/mockups/widgets.html) draws the widgets |
 | `docs/design/` | The original design canvas (made with Claude) |
+| [Figma file](https://www.figma.com/design/MtQgQNT32t4A5N8zMH54YK) | The widgets as editable components (light and dark), home-screen mockups and the Today screen |
 | `.github/workflows/` | Daily deals and the Android build |
 
 ## Privacy
