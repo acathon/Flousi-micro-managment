@@ -121,6 +121,49 @@ describe('discounts', () => {
   });
 });
 
+// How prefero's cards looked on 2026-12-15: the brand above the product, the product's full
+// name only in the picture's alt text, sometimes a "- 20%" badge, the shop's logo as an image.
+const BRAND_CARDS_HTML = `
+<section>
+  <a href="/promos/fnac/catalogue-fnac-son-casques-et-enceintes-324?productId=24924">
+    <img alt="Ecouteurs avec micro SHE3555 PHILIPS"><img alt="Fnac">
+    <span>PHILIPS</span><span>14.99 DT</span><s>35.00</s><span>DT</span>
+  </a>
+  <a href="/promos/darty/smartphones-12?productId=501">
+    <img alt="SMARTPHONE SAMSUNG GALAXY A07 LIGHT VIOLET 4/128">
+    <span>Samsung</span><span>379.99 DT</span><s>479.99</s><span>DT</span>
+  </a>
+  <a href="/promos/fnac/accessoires-325?productId=602">
+    <span>- 20%</span><img alt="CEINTURE COLMI SILICONE NOIR"><img alt="Fnac">
+    <span>31.20 DT</span><s>39.00</s><span>DT</span>
+  </a>
+  <a href="/promos/fnac/montres-326?productId=703">
+    <img alt="SAMSUNG GALAXY FIT 3 GRAY"><img alt="Fnac">
+    <h3>SAMSUNG GALAXY FIT 3 GRAY</h3><span>207.20 DT</span><s>259.00</s><span>DT</span>
+  </a>
+</section>`;
+
+describe('discounts with a brand label', () => {
+  const products = parseProducts(readCards(doc(BRAND_CARDS_HTML), 'promos'));
+  const byId = (id: string) => products.find((p) => p.id === id)!;
+
+  it('takes the full product name, not the brand or the badge', () => {
+    expect(byId('24924').name).toBe('Ecouteurs avec micro SHE3555 PHILIPS');
+    expect(byId('501').name).toBe('SMARTPHONE SAMSUNG GALAXY A07 LIGHT VIOLET 4/128');
+    expect(byId('602').name).toBe('CEINTURE COLMI SILICONE NOIR');
+    expect(byId('703').name).toBe('SAMSUNG GALAXY FIT 3 GRAY');
+  });
+
+  it('shows the brand when the card has one, else the shop', () => {
+    expect(products.map((p) => [p.id, p.brand])).toEqual([
+      ['24924', 'PHILIPS'],
+      ['501', 'Samsung'],
+      ['602', 'Fnac'],
+      ['703', 'Fnac'],
+    ]);
+  });
+});
+
 describe('fetchDeals', () => {
   const page = (body: string, status = 200) => Promise.resolve(new Response(body, { status }));
 

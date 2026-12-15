@@ -40,6 +40,7 @@ const MONEY = /^(\d[\d\s  ]*(?:[.,]\d{1,3})?)\s*(?:DT|TND)?$/i;
 const REMISE = /^Remise\b/i;
 const ICON_WORD = /^[a-z]+(?:_[a-z]+)+$/; // material icon ligatures such as error_outline
 const STATUS_WORD = /^(DERNIER JOUR|JUSQU.À DEMAIN|EN COURS|BIENTÔT|NOUVEAU)$/i;
+const BADGE = /^[-−–]\s*\d+(?:[.,]\d+)?\s*%$/; // '- 20%' discount badges
 
 /** '78.40' → 78.4, '1 799,000' → 1799, '112.00 DT' → 112 */
 export function parseMoney(text: string): number | null {
@@ -147,6 +148,23 @@ export function parseCatalogues(cards: Card[], today: string): Catalogue[] {
   return result.sort((a, b) => a.days_left - b.days_left || a.store_name.localeCompare(b.store_name));
 }
 
+/** 'yves-rocher' → 'Yves Rocher' */
+function slugName(slug: string): string {
+  return slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+/** For comparing names: lower case, no accents, letters and digits only. */
+function simple(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
 function productId(href: string): string {
   const query = href.split('?')[1] ?? '';
   return new URLSearchParams(query).get('productId') ?? '';
@@ -164,20 +182,29 @@ export function parseProducts(cards: Card[], limit = 120): ProductDeal[] {
     if (seen.has(key)) continue;
 
     const prices: number[] = [];
-    let name: string | null = null;
+    const texts: string[] = [];
     for (const line of card.lines) {
-      if (/^(DT|TND)$/i.test(line) || REMISE.test(line) || ICON_WORD.test(line)) continue;
+      if (/^(DT|TND)$/i.test(line) || REMISE.test(line) || BADGE.test(line) || ICON_WORD.test(line)) continue;
       const value = parseMoney(line);
       if (value !== null) prices.push(value);
-      else if (name === null && line.length > 2) name = line;
+      else if (line.length > 1 && !texts.includes(line)) texts.push(line);
     }
-    if (!name || prices.length === 0) continue;
+    if (prices.length === 0) continue;
     const price = prices[0];
     const oldPrice = prices.length > 1 && prices[1] > price ? prices[1] : null;
     if (oldPrice === null) continue; // not a discount
 
-    const alts = card.alts.filter((a) => a && a !== name);
-    const brand = alts[0] ?? parts[1].split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    // prefero cards show the brand ("Samsung") above the product, and the product's full name
+    // is often only in the picture's alt text. The shop's logo ("Fnac") is an image too.
+    const shop = slugName(parts[1]);
+    const isShop = (text: string) => simple(text) === simple(shop);
+    const productAlt = card.alts.find((a) => !isShop(a)) ?? null;
+    const name = [productAlt, ...texts.filter((t) => !isShop(t))]
+      .filter((t): t is string => !!t)
+      .reduce<string | null>((best, t) => (best === null || t.length > best.length ? t : best), null);
+    if (!name) continue;
+    const label = texts.find((t) => t !== name && !isShop(t) && t.length <= 30);
+    const brand = label ?? card.alts.find(isShop) ?? shop;
     seen.add(key);
     result.push({
       id: id || key,

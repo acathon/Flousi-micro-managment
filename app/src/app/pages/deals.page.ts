@@ -48,7 +48,11 @@ import { TabBar } from '../shared/tab-bar';
           </div>
           @for (c of catalogues(); track c.url) {
             <button class="deal" (click)="open(c.url)">
-              <span class="mark">{{ mark(c) }}</span>
+              @if (c.image && !broken().has(c.image)) {
+                <img class="thumb cover" [src]="c.image" alt="" loading="lazy" (error)="hide(c.image)" />
+              } @else {
+                <span class="mark">{{ mark(c) }}</span>
+              }
               <span class="row-text">
                 <b>{{ c.title }}</b>
                 <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft)">
@@ -65,7 +69,14 @@ import { TabBar } from '../shared/tab-bar';
           <span class="small muted">{{ i.t('deals.sorted') }}</span>
           @for (p of deals.data()!.products; track p.id) {
             <button class="deal" (click)="open(p.url)">
-              <span class="mark off num">−{{ p.discount_pct }}%</span>
+              @if (p.image && !broken().has(p.image)) {
+                <span class="thumb-wrap">
+                  <img class="thumb" [src]="p.image" alt="" loading="lazy" (error)="hide(p.image)" />
+                  <span class="off-tag num">−{{ p.discount_pct }}%</span>
+                </span>
+              } @else {
+                <span class="mark off num">−{{ p.discount_pct }}%</span>
+              }
               <span class="row-text"><b>{{ p.name }}</b><small>{{ p.brand }}</small></span>
               <span class="price">
                 <span class="num strong">{{ i.money(p.price) }}</span>
@@ -86,6 +97,8 @@ export class DealsPage {
   protected readonly i = inject(I18n);
   protected readonly tab = signal<'cat' | 'promo'>('cat');
   protected readonly filter = signal<string | null>(null);
+  /** Pictures that failed to load (offline, moved): those rows show the letters or the discount instead. */
+  protected readonly broken = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
     this.deals.load();
@@ -117,6 +130,10 @@ export class DealsPage {
     const words = c.store_name.split(/\s+/);
     const mark = words.length > 1 ? words.map((w) => w[0]).join('') : c.store_name;
     return mark.slice(0, 2).toUpperCase();
+  }
+
+  protected hide(url: string): void {
+    this.broken.update((set) => new Set(set).add(url));
   }
 
   protected async open(url: string): Promise<void> {
