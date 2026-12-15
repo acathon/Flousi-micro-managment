@@ -1,5 +1,6 @@
 # Builds the Android app (APK) on GitHub, so no computer is needed.
-#  - Push a tag such as v0.2.0  → builds and publishes a GitHub Release with the APK.
+#  - Publish a release (Releases → Draft a new release, tag v0.2.0) or push such a tag
+#    → builds the APK and attaches it to that release.
 #  - "Run workflow" in the Actions tab → builds the APK and keeps it as a download on the run.
 #
 # Signing: set the secrets FLOUSI_KEYSTORE_BASE64 and FLOUSI_KEYSTORE_PASSWORD once
@@ -9,7 +10,13 @@ name: Android app
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
