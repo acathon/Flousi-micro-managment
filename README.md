@@ -45,7 +45,7 @@ prefero.tn's content belongs to prefero.tn. Ask them before publishing Flousi on
 
 ## Releases (built by GitHub, no computer needed)
 
-[`android.yml`](.github/workflows/android.yml) tests the app, builds the APK and attaches it to every release. To make a new version from your phone, go to **Releases → Draft a new release**, type a new tag such as `v0.2.0` and tap **Publish**. About 10 minutes later the APK appears on the release. For a test build with no release, use **Actions → Android app → Run workflow**.
+[`android.yml`](.github/workflows/android.yml) tests the app, builds the APK and publishes it as a release. To release a new version from your phone, open the [`VERSION`](VERSION) file on GitHub, tap ✏️, change it (for example to `0.2.0`) and commit. About 10 minutes later, release `v0.2.0` appears with its APK. Publishing a release yourself (**Releases → Draft a new release**) works too. For a test build with no release, use **Actions → Android app → Run workflow**.
 
 ### Keep your data across updates (do this once)
 

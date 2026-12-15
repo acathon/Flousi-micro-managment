@@ -1,7 +1,7 @@
 # Builds the Android app (APK) on GitHub, so no computer is needed.
-#  - Publish a release (Releases → Draft a new release, tag v0.2.0) or push such a tag
-#    → builds the APK and attaches it to that release.
-#  - "Run workflow" in the Actions tab → builds the APK and keeps it as a download on the run.
+#  - Change the VERSION file on main (e.g. to 0.2.0)  → builds the APK and publishes release v0.2.0.
+#  - Or publish a release yourself (Releases → Draft a new release) → the APK is attached to it.
+#  - "Run workflow" in the Actions tab → a test APK, kept as a download on the run.
 #
 # Signing: set the secrets FLOUSI_KEYSTORE_BASE64 and FLOUSI_KEYSTORE_PASSWORD once
 # (see README) so every version is signed with the same key and installs over the last one.
@@ -9,6 +9,8 @@ name: Android app
 
 on:
   push:
+    branches: [main]
+    paths: [VERSION]
     tags: ['v*']
   release:
     types: [published]
@@ -50,6 +52,15 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null \
             || echo "::warning::Could not preinstall Android 37; Gradle will try to download it."
 
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then TAG="$GITHUB_REF_NAME"
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then TAG="v$(tr -d '[:space:]' < VERSION)"
+          else TAG=""; fi
+          if [ -n "$TAG" ]; then VERSION="${TAG#v}"; else VERSION="0.0.$GITHUB_RUN_NUMBER"; fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Test and build the app
         working-directory: app
         run: |
@@ -75,7 +86,6 @@ jobs:
           FLOUSI_KEYSTORE_PASSWORD: ${{ secrets.FLOUSI_KEYSTORE_PASSWORD }}
           FLOUSI_VERSION_CODE: ${{ github.run_number }}
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.0.$GITHUB_RUN_NUMBER"; fi
           export FLOUSI_VERSION_NAME="$VERSION"
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
@@ -84,19 +94,20 @@ jobs:
           echo "::notice title=APK built::Flousi-$VERSION.apk ($(du -h "$GITHUB_WORKSPACE/Flousi-$VERSION.apk" | cut -f1))"
 
       - name: Keep the APK on this run
-        if: github.ref_type != 'tag'
+        if: env.TAG == ''
         uses: actions/upload-artifact@v6
         with:
           name: ${{ env.APK }}
           path: ${{ env.APK }}
 
       - name: Publish the release
-        if: github.ref_type == 'tag'
+        if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$APK" --title "Flousi $GITHUB_REF_NAME" --notes-file .github/release-notes.md
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --latest --title "Flousi $TAG" --notes-file .github/release-notes.md
           fi
+          echo "::notice title=Release::https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
