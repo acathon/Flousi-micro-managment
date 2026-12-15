@@ -1,0 +1,151 @@
+import { CATALOGUES_PAGE, DISCOUNTS_PAGE, fetchDeals, parseCatalogues, parseMoney, parseProducts, readCards } from './prefero';
+
+// Texts copied from prefero.tn on 15 Dec 2026, in the shape of its pages.
+const CATALOGUES_HTML = `
+<main>
+  <h2>Catalogues pour Supermarchés en cours</h2>
+  <div class="card">
+    <img src="/logos/aziza.png" alt="Aziza">
+    <a href="/catalogues/aziza/promos-de-la-semaine-du-9-decembre-au-15-decembre-822">
+      <img src="/_next/image?url=%2Fc%2F822.jpg&amp;w=384" alt="catalogue Aziza du 9 décembre 2026">
+      <span class="material-icons">error_outline</span><span>DERNIER JOUR</span>
+      <p>Promos de la semaine du 9 décembre au 15 décembre</p>
+      <span>Du 09/12/2026 au 15/12/2026</span>
+    </a>
+  </div>
+  <div class="card">
+    <a href="https://www.prefero.tn/catalogues/magasin-generale/catalogue-21-821">
+      <span class="material-icons">event_busy</span><span>JUSQU'À DEMAIN</span>
+      <p>Catalogue 21</p>
+      <span>Du 05/12/2026</span><span>au 16/12/2026</span>
+    </a>
+  </div>
+  <div class="card">
+    <a href="/catalogues/carrefour-market/leaflet-mdd-carrefour-carrefour-market-du-2026-12-02-au-2026-12-31-818">
+      <span>EN COURS</span>
+      <p>Leaflet MDD Carrefour &amp; Carrefour market du 2026-12-02 au 2026-12-31</p>
+      <span>Du 02/12/2026 au 31/12/2026</span>
+    </a>
+  </div>
+  <div class="card">
+    <a href="/catalogues/carrefour/catalogue-carrefour-recettes-ete-2026-du-2026-10-26-au-2027-12-31-789">
+      <span>EN COURS</span>
+      <div>Catalogue Carrefour Recettes été 2026 du 2026-10-26 au 2027-12-31</div>
+      <span>Du 26/10/2026 au 31/12/2027</span>
+    </a>
+  </div>
+  <!-- the same Aziza catalogue again, further down the page -->
+  <a href="/catalogues/aziza/promos-de-la-semaine-du-9-decembre-au-15-decembre-822"><p>Promos</p><span>Du 09/12/2026 au 15/12/2026</span></a>
+  <h2>Anciens catalogues Supermarchés</h2>
+  <a href="/catalogues/aziza/promos-de-la-semaine-du-2-decembre-au-8-decembre-820">
+    <p>Promos de la semaine du 2 décembre au 8 décembre</p><span>Expiré le : 08 décembre 2026</span>
+  </a>
+  <!-- starts tomorrow: not valid yet -->
+  <a href="/catalogues/monoprix/fetes-830"><p>Fêtes</p><span>Du 16/12/2026 au 31/12/2026</span></a>
+  <!-- a store we do not follow -->
+  <a href="/catalogues/darty/catalogue-noel-900"><p>Catalogue Noël</p><span>Du 01/12/2026 au 31/12/2026</span></a>
+  <a href="/marques-enseignes/aziza">Aziza</a>
+</main>`;
+
+const DISCOUNTS_HTML = `
+<section>
+  <a href="/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25572">
+    <span>Remise 33 DT</span>
+    <img src="https://cdn.example/25572.jpg" alt="Anti Age Global Concentré Anti-taches 14ml"><img alt="Yves Rocher">
+    <h3>Anti Age Global Concentré Anti-taches 14ml</h3>
+    <span>78.40 DT</span><s>112.00</s><span>DT</span>
+  </a>
+  <a href="/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25568">
+    <span>Remise 25 DT</span><h3>Masque Protecteur Brillance</h3><span>25.50 DT</span><s>51.00</s><span>DT</span>
+  </a>
+  <a href="/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25553">
+    <h3>Comme Une Evidence Coffret Cadeau</h3><span>190.00</span><span>DT</span>
+  </a>
+  <a href="https://www.prefero.tn/promos/darty/machine-a-laver-55?productId=99">
+    <span>Remise 200 DT</span><img alt="Machine à laver 10 kg"><img alt="Darty">
+    <h3>Machine à laver 10 kg</h3><span>1 599,000 DT</span><s>1 799,000</s><span>DT</span>
+  </a>
+</section>`;
+
+const doc = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+const TODAY = '2026-12-15';
+
+describe('parseMoney', () => {
+  it('reads prefero prices', () => {
+    expect(parseMoney('78.40')).toBe(78.4);
+    expect(parseMoney('112.00 DT')).toBe(112);
+    expect(parseMoney('1 799,000')).toBe(1799);
+    expect(parseMoney('Remise 33 DT')).toBeNull();
+  });
+});
+
+describe('catalogues', () => {
+  const catalogues = parseCatalogues(readCards(doc(CATALOGUES_HTML), 'catalogues'), TODAY);
+
+  it('keeps the supermarket catalogues valid today, ending soonest first', () => {
+    expect(catalogues.map((c) => [c.store, c.days_left])).toEqual([
+      ['aziza', 0],
+      ['mg', 1],
+      ['carrefour-market', 16],
+      ['carrefour', 381],
+    ]);
+  });
+
+  it('cleans titles and builds links', () => {
+    const [aziza, mg, market, carrefour] = catalogues;
+    expect(aziza.title).toBe('Promos de la semaine du 9 décembre au 15 décembre');
+    expect(aziza.id).toBe('822');
+    expect(aziza.url).toBe('https://www.prefero.tn/catalogues/aziza/promos-de-la-semaine-du-9-decembre-au-15-decembre-822');
+    expect(aziza.image).toBe('https://www.prefero.tn/_next/image?url=%2Fc%2F822.jpg&w=384');
+    expect(mg.store_name).toBe('MG');
+    expect(mg.valid_to).toBe('2026-12-16');
+    expect(market.title).toBe('Leaflet MDD Carrefour & Carrefour market');
+    expect(carrefour.title).toBe('Catalogue Carrefour Recettes été 2026'); // no <p>: first plain line
+  });
+});
+
+describe('discounts', () => {
+  const products = parseProducts(readCards(doc(DISCOUNTS_HTML), 'promos'));
+
+  it('keeps products with a crossed-out price, biggest discount first', () => {
+    expect(products.map((p) => [p.name, p.price, p.old_price, p.discount_pct])).toEqual([
+      ['Masque Protecteur Brillance', 25.5, 51, 50],
+      ['Anti Age Global Concentré Anti-taches 14ml', 78.4, 112, 30],
+      ['Machine à laver 10 kg', 1599, 1799, 11],
+    ]);
+  });
+
+  it('names the brand from the image or the link', () => {
+    expect(products.map((p) => p.brand)).toEqual(['Yves Rocher', 'Yves Rocher', 'Darty']);
+    expect(products[2].url).toBe('https://www.prefero.tn/promos/darty/machine-a-laver-55?productId=99');
+  });
+});
+
+describe('fetchDeals', () => {
+  const page = (body: string, status = 200) => Promise.resolve(new Response(body, { status }));
+
+  it('reads both pages', async () => {
+    const urls: string[] = [];
+    const snapshot = await fetchDeals(TODAY, (url) => {
+      urls.push(url);
+      return page(url === CATALOGUES_PAGE ? CATALOGUES_HTML : DISCOUNTS_HTML);
+    });
+    expect(urls).toEqual([CATALOGUES_PAGE, DISCOUNTS_PAGE]);
+    expect(snapshot.catalogues).toHaveLength(4);
+    expect(snapshot.products).toHaveLength(3);
+  });
+
+  it('still shows the catalogues when the discounts page fails', async () => {
+    const snapshot = await fetchDeals(TODAY, (url) => (url === CATALOGUES_PAGE ? page(CATALOGUES_HTML) : page('', 503)));
+    expect(snapshot.catalogues).toHaveLength(4);
+    expect(snapshot.products).toEqual([]);
+  });
+
+  it('fails when prefero is down', async () => {
+    await expect(fetchDeals(TODAY, () => page('', 503))).rejects.toThrow('HTTP 503');
+  });
+
+  it('fails when the pages no longer hold any deal', async () => {
+    await expect(fetchDeals(TODAY, () => page('<p>maintenance</p>'))).rejects.toThrow('nothing found');
+  });
+});

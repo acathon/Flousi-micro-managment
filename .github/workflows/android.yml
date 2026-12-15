@@ -1,0 +1,95 @@
+# Builds the Android app (APK) on GitHub, so no computer is needed.
+#  - Push a tag such as v0.2.0  → builds and publishes a GitHub Release with the APK.
+#  - "Run workflow" in the Actions tab → builds the APK and keeps it as a download on the run.
+#
+# Signing: set the secrets FLOUSI_KEYSTORE_BASE64 and FLOUSI_KEYSTORE_PASSWORD once
+# (see README) so every version is signed with the same key and installs over the last one.
+name: Android app
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            app/android/*.gradle*
+            app/android/app/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Android SDK 37
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null \
+            || echo "::warning::Could not preinstall Android 37; Gradle will try to download it."
+
+      - name: Test and build the app
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npx ng test --watch=false
+          npx ng build
+          npx cap sync android
+
+      - name: Signing key
+        env:
+          FLOUSI_KEYSTORE_BASE64: ${{ secrets.FLOUSI_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$FLOUSI_KEYSTORE_BASE64" ]; then
+            echo "$FLOUSI_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/flousi.p12"
+            echo "FLOUSI_KEYSTORE_FILE=$RUNNER_TEMP/flousi.p12" >> "$GITHUB_ENV"
+          else
+            echo "::warning title=Temporary signing key::No FLOUSI_KEYSTORE_BASE64 secret, so this APK is signed with a one-off key. To install a later version you will have to uninstall this one first (its data goes with it). See README."
+          fi
+
+      - name: Build the APK
+        working-directory: app/android
+        env:
+          FLOUSI_KEYSTORE_PASSWORD: ${{ secrets.FLOUSI_KEYSTORE_PASSWORD }}
+          FLOUSI_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.0.$GITHUB_RUN_NUMBER"; fi
+          export FLOUSI_VERSION_NAME="$VERSION"
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Flousi-$VERSION.apk"
+          echo "APK=Flousi-$VERSION.apk" >> "$GITHUB_ENV"
+          echo "::notice title=APK built::Flousi-$VERSION.apk ($(du -h "$GITHUB_WORKSPACE/Flousi-$VERSION.apk" | cut -f1))"
+
+      - name: Keep the APK on this run
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.APK }}
+          path: ${{ env.APK }}
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK" --title "Flousi $GITHUB_REF_NAME" --notes-file .github/release-notes.md
+          fi

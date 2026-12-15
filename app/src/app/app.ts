@@ -1,0 +1,49 @@
+import { Component, inject, NgZone, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { App as CapApp } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
+import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { URL_SCHEME } from './config';
+import { DealsService } from './core/deals.service';
+import { FlousiStore } from './core/flousi.store';
+
+const ROUTES_FROM_WIDGET: Record<string, string> = {
+  scan: '/add?scan=1',
+  add: '/add',
+  today: '/today',
+  expenses: '/expenses',
+  deals: '/deals',
+};
+
+@Component({
+  selector: 'app-root',
+  imports: [IonApp, IonRouterOutlet],
+  template: `<ion-app><ion-router-outlet /></ion-app>`,
+})
+export class App implements OnInit {
+  private readonly router = inject(Router);
+  private readonly zone = inject(NgZone);
+  private readonly store = inject(FlousiStore);
+  private readonly deals = inject(DealsService);
+
+  async ngOnInit(): Promise<void> {
+    this.deals.load();
+    if (!Capacitor.isNativePlatform()) return;
+    // flousi://scan, flousi://deals … sent by the home-screen widgets
+    CapApp.addListener('appUrlOpen', ({ url }) => this.zone.run(() => this.openLink(url)));
+    CapApp.addListener('resume', () =>
+      this.zone.run(() => {
+        this.store.checkDay();
+        this.deals.load();
+      }),
+    );
+    const launch = await CapApp.getLaunchUrl();
+    if (launch?.url) this.openLink(launch.url);
+  }
+
+  private openLink(url: string): void {
+    if (!url.startsWith(`${URL_SCHEME}://`)) return;
+    const target = ROUTES_FROM_WIDGET[url.slice(URL_SCHEME.length + 3).replace(/\/$/, '')];
+    if (target) this.router.navigateByUrl(target);
+  }
+}

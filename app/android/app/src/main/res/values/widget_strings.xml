@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_name">Flousi · Today</string>
+    <string name="widget_today_desc">What you can still spend today. Resize it to add the month and quick buttons.</string>
+    <string name="widget_month_name">Flousi · Month</string>
+    <string name="widget_month_desc">This month\'s spending by category.</string>
+    <string name="widget_deals_name">Flousi · Deals</string>
+    <string name="widget_deals_desc">Supermarket catalogues that end soonest.</string>
+    <string name="widget_sample_today">Today</string>
+    <string name="widget_sample_amount">21.250</string>
+    <string name="widget_sample_currency">DT</string>
+    <string name="widget_sample_payin">10 d to payday</string>
+    <string name="widget_sample_status">On budget</string>
+    <string name="widget_sample_left">Left</string>
+    <string name="widget_sample_month_amount">403.750</string>
+    <string name="widget_sample_scan">Scan</string>
+    <string name="widget_sample_add">Add</string>
+    <string name="widget_sample_month">Spending this month</string>
+    <string name="widget_sample_used">of budget</string>
+    <string name="widget_sample_deals">Today\'s deals</string>
+    <string name="widget_saved_name">Flousi · Saved</string>
+    <string name="widget_saved_desc">How much your plan has put aside so far.</string>
+    <string name="widget_sample_saved">Saved</string>
+    <string name="widget_deals_empty">Open Flousi to load today\'s deals</string>
+</resources>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flousi · Ton plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0D7A53;text-decoration:none}a:hover{color:#0A5E40}
+.num{font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid #0D7A53;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F2; font-family: Inter, system-ui, sans-serif; color: #14201A; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+
+  <div role="radiogroup" aria-label="Langue" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #E9ECE7; border-radius: 22px; padding: 4px; height: 44px; box-sizing: border-box">
+    <button role="radio" aria-checked="true" style="border: 0; border-radius: 18px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #14201A; box-shadow: 0 1px 2px rgba(20,32,26,0.08)">Français</button>
+    <button role="radio" aria-checked="false" lang="ar" style="border: 0; border-radius: 18px; background: transparent; font: 600 15px 'IBM Plex Sans Arabic', sans-serif; color: #3D4842">العربية</button>
+    <button role="radio" aria-checked="false" style="border: 0; border-radius: 18px; background: transparent; font: 600 14px Inter, sans-serif; color: #3D4842">English</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.4px">Ton salaire, ton plan</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 21px; color: #5C6862">Tout reste sur ton téléphone. Pas de compte, pas de banque connectée.</p>
+  </div>
+
+  <div style="display: flex; gap: 10px">
+    <label style="flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3D4842">
+      Salaire net du mois
+      <span style="display: flex; align-items: center; height: 56px; background: #FFFFFF; border: 1.5px solid #0D7A53; border-radius: 16px; padding: 0 14px; gap: 6px; box-sizing: border-box">
+        <input class="num" value="2 400" inputmode="decimal" style="flex: 1; min-width: 0; width: 100%; border: 0; font: 700 22px Inter, sans-serif; color: #14201A; background: transparent">
+        <span style="font-size: 15px; font-weight: 600; color: #5C6862">DT</span>
+      </span>
+    </label>
+    <label style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3D4842">
+      Prochain salaire
+      <button style="display: flex; align-items: center; justify-content: space-between; height: 56px; background: #FFFFFF; border: 1.5px solid #DDE2DC; border-radius: 16px; padding: 0 14px; font: 600 15px Inter, sans-serif; color: #14201A">
+        25 déc
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      </button>
+    </label>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 13px; font-weight: 600; color: #3D4842">Mettre de côté d'abord</span>
+      <span class="num" style="font-size: 13px; font-weight: 600; color: #0A5E40">240 DT / mois</span>
+    </div>
+    <div role="radiogroup" aria-label="Part d'épargne" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <button role="radio" aria-checked="false" class="num" style="height: 44px; border-radius: 14px; border: 1.5px solid #DDE2DC; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #14201A">5 %</button>
+      <button role="radio" aria-checked="true" class="num" style="height: 44px; border-radius: 14px; border: 1.5px solid #0D7A53; background: #E4F3EB; font: 700 15px Inter, sans-serif; color: #0A5E40">10 %</button>
+      <button role="radio" aria-checked="false" class="num" style="height: 44px; border-radius: 14px; border: 1.5px solid #DDE2DC; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #14201A">15 %</button>
+      <button role="radio" aria-checked="false" class="num" style="height: 44px; border-radius: 14px; border: 1.5px solid #DDE2DC; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #14201A">20 %</button>
+    </div>
+    <span style="font-size: 13px; color: #5C6862">Bloqué dès la paie. Tu ne le vois plus dans ton budget.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 13px; font-weight: 600; color: #3D4842">Factures fixes</span>
+      <span class="num" style="font-size: 13px; font-weight: 600; color: #3D4842">865 DT</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <button aria-pressed="true" class="num" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #14201A; color: #FFFFFF; font: 600 14px Inter, sans-serif">Loyer 650</button>
+      <button aria-pressed="true" class="num" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #14201A; color: #FFFFFF; font: 600 14px Inter, sans-serif">STEG 85</button>
+      <button aria-pressed="true" class="num" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #14201A; color: #FFFFFF; font: 600 14px Inter, sans-serif">SONEDE 25</button>
+      <button aria-pressed="true" class="num" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #14201A; color: #FFFFFF; font: 600 14px Inter, sans-serif">Internet 45</button>
+      <button aria-pressed="true" class="num" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #14201A; color: #FFFFFF; font: 600 14px Inter, sans-serif">Transport 60</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px dashed #AEB7B0; background: transparent; color: #3D4842; font: 600 14px Inter, sans-serif">+ Autre</button>
+    </div>
+  </div>
+
+  <section aria-label="Aperçu du plan" style="margin-top: 4px; background: #FFFFFF; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(20,32,26,0.05)">
+    <span style="font-size: 15px; color: #5C6862">Ton budget libre par jour</span>
+    <div style="display: flex; align-items: baseline; gap: 6px">
+      <span class="num" style="font-size: 36px; font-weight: 700; letter-spacing: -0.8px; color: #0A5E40">43,166</span>
+      <span style="font-size: 17px; font-weight: 600; color: #5C6862">DT</span>
+    </div>
+    <span class="num" style="font-size: 13px; line-height: 18px; color: #5C6862">2 400 − 240 épargne − 865 factures = 1 295 DT pour 30 jours. Ce que tu ne dépenses pas passe au lendemain.</span>
+  </section>
+
+  <a href="Main.dc.html" style="margin-top: auto; height: 52px; flex: none; border-radius: 26px; background: #0D7A53; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Créer mon plan</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

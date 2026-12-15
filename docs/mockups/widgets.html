@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  Mockup of the Android home-screen widgets, drawn to match the real layouts in
+  app/android/app/src/main/res/layout/widget_*.xml (same sizes, colours and texts).
+  Light and dark, as they follow the phone's theme.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flousi · widgets Android</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: #e9efe9; }
+  .sheet { width: 1800px; padding: 72px 80px 80px; display: flex; gap: 64px; align-items: flex-start; }
+  .intro { width: 440px; padding-top: 24px; color: #14201a; }
+  .intro h1 { font-family: Inter, Roboto, sans-serif; font-size: 52px; letter-spacing: -1.2px; margin: 0 0 16px; }
+  .intro p { font-size: 22px; line-height: 1.45; color: #5c6862; margin: 0 0 18px; }
+  .intro ul { padding-left: 22px; margin: 0; font-size: 20px; line-height: 1.6; color: #14201a; }
+  .intro b { color: #0d7a53; }
+  .screen { width: 412px; height: 892px; border-radius: 48px; padding: 56px 16px 16px; position: relative; overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(20, 32, 26, .35), 0 0 0 12px #0f1512; margin: 12px; }
+  .screen.light { background: linear-gradient(160deg, #cfe6d9 0%, #9fcbb5 45%, #5f9c82 100%); }
+  .screen.dark { background: linear-gradient(160deg, #1f3a30 0%, #10241c 55%, #06110c 100%); }
+  .status { position: absolute; top: 18px; left: 28px; right: 28px; display: flex; justify-content: space-between;
+            font-size: 14px; font-weight: 500; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .w { border-radius: 24px; background: var(--bg); color: var(--ink); overflow: hidden; }
+  .light .w { --bg: #fff; --ink: #14201a; --ink2: #3d4842; --soft: #5c6862; --track: #dce8e1; --green: #0d7a53; --green-t: #0a5e40;
+              --on-green: #fff; --amber: #a15c07; --amber-t: #fff1e0; --chip: #f1f3ef; }
+  .dark .w { --bg: #14201a; --ink: #fff; --ink2: #dce3de; --soft: #b9c4be; --track: #2e3d36; --green: #6fd3a5; --green-t: #6fd3a5;
+             --on-green: #0b3b2d; --amber: #f0b35e; --amber-t: #3a2a12; --chip: #22302a; }
+  .s2x2 { grid-column: span 2; height: 176px; padding: 14px; display: flex; flex-direction: column; }
+  .s2x1 { grid-column: span 2; height: 82px; padding: 4px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .s4x2 { grid-column: span 4; height: 176px; }
+  .label { font-size: 12px; color: var(--soft); white-space: nowrap; }
+  .amount { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+  .cur { font-size: 12px; color: var(--soft); margin-left: 4px; }
+  .bar { height: 6px; border-radius: 4px; background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 50%; background: var(--green); border-radius: 4px; }
+  .round { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .round.p { background: var(--green); } .round.l { background: var(--chip); }
+  .round svg { width: 18px; height: 18px; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  .round.p svg { stroke: var(--on-green); } .round.l svg { stroke: var(--ink); }
+  .row { display: flex; align-items: center; }
+  .mark { width: 30px; height: 30px; border-radius: 10px; background: var(--chip); color: var(--green-t); font-size: 11px; font-weight: 700;
+          display: grid; place-items: center; flex: none; }
+  .badge { height: 22px; border-radius: 11px; padding: 0 8px; font-size: 11px; font-weight: 700; display: grid; place-items: center;
+           background: var(--chip); color: var(--ink2); }
+  .badge.u { background: var(--amber-t); color: var(--amber); }
+  .dock { position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; justify-content: space-around; }
+  .dock i { width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.55); }
+  .dark .dock i { background: rgba(255,255,255,.12); }
+  .caption { text-align: center; font: 600 20px Inter, Roboto, sans-serif; color: #14201a; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="intro">
+    <h1>Widgets</h1>
+    <p>Installés avec l'app. Ils suivent la langue de Flousi et le thème du téléphone.</p>
+    <ul>
+      <li><b>Aujourd'hui</b> — 2×1 à 4×2, redimensionnable</li>
+      <li><b>Mois</b> — dépenses par catégorie</li>
+      <li><b>Bons plans</b> — catalogues qui finissent bientôt</li>
+      <li><b>Épargne</b> — ce que le plan a mis de côté</li>
+    </ul>
+  </div>
+  <div><div class="screen light" id="light"></div><div class="caption">Clair</div></div>
+  <div><div class="screen dark" id="dark"></div><div class="caption">Sombre</div></div>
+</div>
+<template id="home">
+  <div class="status"><span>15:30</span><span>4G ▮▮▮ 82%</span></div>
+  <div class="grid">
+    <!-- Today 4×2 (widget_today_wide.xml) -->
+    <div class="w s4x2" style="padding: 12px 16px; display: flex; flex-direction: column">
+      <div class="row"><span class="label" style="flex: 1">Aujourd'hui</span><span style="font-size: 12px; font-weight: 700; color: var(--green-t)">Dans le budget</span></div>
+      <div class="row" style="flex: 1; align-items: flex-end">
+        <div style="flex: 1">
+          <div><span class="amount" style="font-size: 28px">21,250</span><span class="cur">DT</span></div>
+          <div class="bar" style="margin-top: 6px"><i></i></div>
+          <div class="label" style="margin-top: 4px">10 j avant la paie</div>
+        </div>
+        <div style="margin-left: 16px; text-align: end">
+          <div class="label">Reste</div>
+          <div class="amount" style="font-size: 14px">403,750 DT</div>
+          <div class="row" style="margin-top: 6px; gap: 8px">
+            <span class="round p"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg></span>
+            <span class="round l"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Today 2×2 (widget_today_square.xml) -->
+    <div class="w s2x2">
+      <span class="label">Aujourd'hui</span>
+      <span style="flex: 1"></span>
+      <div><span class="amount" style="font-size: 28px">21,250</span><span class="cur">DT</span></div>
+      <div class="bar" style="margin-top: 8px"><i></i></div>
+      <div class="label" style="margin-top: 6px">10 j avant la paie</div>
+    </div>
+    <!-- Saved 2×1 and Today 2×1 -->
+    <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 12px">
+      <div class="w s2x1" style="height: 82px">
+        <span style="font-size: 11px; font-weight: 700; color: var(--green-t)">Épargné</span>
+        <div><span class="amount" style="font-size: 20px">720</span><span class="cur">DT</span></div>
+      </div>
+      <div class="w s2x1" style="height: 82px">
+        <span class="label" style="font-size: 11px">Aujourd'hui</span>
+        <div><span class="amount" style="font-size: 20px">21,250</span><span class="cur">DT</span></div>
+      </div>
+    </div>
+    <!-- Month 4×2 (widget_month.xml) -->
+    <div class="w s4x2" style="padding: 8px 16px; display: flex; align-items: center">
+      <div style="width: 96px; height: 96px; border-radius: 50%; flex: none; display: grid; place-items: center;
+                  background: conic-gradient(var(--green) 0 26%, #7cc39f 26% 36%, var(--ink) 36% 43%, #9aa59e 43% 69%, var(--track) 69% 100%);
+                  -webkit-mask: radial-gradient(circle, transparent 33px, #000 34px); mask: radial-gradient(circle, transparent 33px, #000 34px)"></div>
+      <div style="position: absolute"></div>
+      <div style="margin-left: -96px; width: 96px; text-align: center; flex: none">
+        <div class="amount" style="font-size: 18px">69%</div><div class="label" style="font-size: 9px">du budget</div>
+      </div>
+      <div style="flex: 1; margin-left: 16px">
+        <div class="label">Dépenses du mois</div>
+        <div><span class="amount" style="font-size: 18px">892,000</span><span class="cur">DT</span></div>
+        <div class="row" style="margin-top: 4px; font-size: 12px"><span style="color: var(--green); font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Courses</span><span style="color: var(--soft)">38%</span></div>
+        <div class="row" style="font-size: 12px"><span style="color: #7cc39f; font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Café et sorties</span><span style="color: var(--soft)">14%</span></div>
+        <div class="row" style="font-size: 12px"><span style="color: var(--ink); font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Shopping</span><span style="color: var(--soft)">10%</span></div>
+      </div>
+    </div>
+    <!-- Deals 4×2 (widget_deals.xml) -->
+    <div class="w s4x2" style="padding: 10px 14px">
+      <div class="row"><svg viewBox="0 0 24 24" width="16" height="16" style="fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linejoin: round"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.3" style="fill: var(--green); stroke: none"/></svg>
+        <b style="flex: 1; margin-left: 6px; font-size: 13px">Bons plans du jour</b><span class="label">+ 5</span></div>
+      <div class="row" style="margin-top: 10px; min-height: 34px"><span class="mark">AZ</span>
+        <div style="flex: 1; margin-left: 10px; min-width: 0"><div style="font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Promos de la semaine du 9 décembre</div><div class="label" style="font-size: 11px">Aziza</div></div>
+        <span class="badge u" style="margin-left: 8px">Dernier jour</span></div>
+      <div class="row" style="margin-top: 8px; min-height: 34px"><span class="mark">MG</span>
+        <div style="flex: 1; margin-left: 10px"><div style="font-size: 13px; font-weight: 700">Catalogue 21</div><div class="label" style="font-size: 11px">MG</div></div>
+        <span class="badge u" style="margin-left: 8px">Jusqu'à demain</span></div>
+    </div>
+  </div>
+  <div class="dock"><i></i><i></i><i></i><i></i></div>
+</template>
+<script>
+  for (const id of ['light', 'dark']) document.getElementById(id).append(document.getElementById('home').content.cloneNode(true));
+</script>
+</body>
+</html>

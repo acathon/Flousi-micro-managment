@@ -1,0 +1,180 @@
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { IonContent } from '@ionic/angular';
+import { isValidDayKey } from '../core/dates';
+import { FlousiStore } from '../core/flousi.store';
+import { I18n } from '../core/i18n.service';
+import { Key } from '../core/i18n/fr';
+import { parseAmount } from '../core/money';
+import { CategoryId, CATEGORIES } from '../core/models';
+import { ScannerService } from '../core/scanner.service';
+import { CATEGORY_ICONS, Icon } from '../shared/icon';
+
+type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnly';
+
+@Component({
+  selector: 'app-add',
+  imports: [IonContent, Icon, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ion-content>
+      <form class="page" (submit)="$event.preventDefault(); save()" novalidate>
+        <div class="page-head" style="justify-content: flex-start">
+          <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('add.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
+          <h1 style="font-size: 18px">{{ scan() === 'done' || scan() === 'failed' ? i.t('add.scanned') : i.t('add.title') }}</h1>
+        </div>
+
+        @if (scan() === 'scanning' || photo()) {
+          <div class="receipt-photo" [attr.aria-label]="i.t('add.scanning')">
+            @if (photo()) {
+              <img [src]="photo()" alt="" />
+            } @else {
+              <div class="scan-line" aria-hidden="true"></div>
+            }
+          </div>
+        }
+        @if (scanMessage()) {
+          <p class="small" [class.error]="scan() === 'failed'" [class.muted]="scan() !== 'failed'" role="status" style="margin: 0">{{ scanMessage() }}</p>
+        }
+
+        <section class="card" style="gap: 0; padding-top: 6px">
+          <label class="card-row" style="align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft)">
+            {{ i.t('add.amount') }}
+            <span style="display: inline-flex; align-items: baseline; gap: 6px">
+              <input class="num" inputmode="decimal" autocomplete="off" placeholder="0,000" [value]="amountText()" (input)="amountText.set(value($event))"
+                style="width: 150px; border: 0; outline: none; text-align: end; font: 700 28px Inter, sans-serif; color: var(--ink); background: transparent; letter-spacing: -0.5px" />
+              <span class="strong">{{ i.currency }}</span>
+            </span>
+          </label>
+          <label class="card-row" style="align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft)">
+            {{ i.t('add.storeLabel') }}
+            <input [placeholder]="i.t('add.store')" [value]="storeName()" (input)="storeName.set(value($event))"
+              style="flex: 1; min-width: 0; border: 0; outline: none; text-align: end; font: 600 15px var(--ion-font-family); color: var(--ink); background: transparent" />
+          </label>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px">
+            <span style="font-size: 15px; color: var(--soft)">{{ i.t('add.category') }}</span>
+            <div class="chips" role="radiogroup" [attr.aria-label]="i.t('add.category')">
+              @for (c of categories; track c) {
+                <button type="button" class="chip green" role="radio" [attr.aria-checked]="category() === c" (click)="category.set(c)">
+                  <app-icon [name]="icons[c]" [size]="16" />{{ i.t(catKey(c)) }}
+                </button>
+              }
+            </div>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; font-size: 15px; color: var(--soft)">
+            <span class="field-box" style="min-height: 48px">
+              <input [placeholder]="i.t('add.note')" [value]="note()" (input)="note.set(value($event))" />
+            </span>
+          </label>
+        </section>
+
+        @if (scan() !== 'idle' && scan() !== 'webOnly') {
+          <p class="small muted" style="display: flex; align-items: center; gap: 6px; margin: 0"><app-icon name="lock" [size]="15" />{{ i.t('add.private') }}</p>
+        }
+        @if (invalid()) {
+          <p class="error" role="alert">{{ i.t('add.invalid') }}</p>
+        }
+
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+          <button type="submit" class="btn btn-primary" style="flex: none" [disabled]="scan() === 'scanning'">
+            {{ amount() ? i.t('add.save', { n: i.money(amount()!) }) : i.t('add.saveEmpty') }}
+          </button>
+          @if (scanner.available) {
+            <button type="button" class="btn btn-ghost" style="flex: none" (click)="startScan()" [disabled]="scan() === 'scanning'">
+              <app-icon name="scan" />{{ photo() ? i.t('add.retake') : i.t('action.scan') }}
+            </button>
+          }
+        </div>
+      </form>
+    </ion-content>
+  `,
+})
+export class AddPage implements OnInit {
+  protected readonly i = inject(I18n);
+  protected readonly scanner = inject(ScannerService);
+  private readonly store = inject(FlousiStore);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  protected readonly categories = CATEGORIES;
+  protected readonly icons = CATEGORY_ICONS;
+  protected readonly amountText = signal('');
+  protected readonly storeName = signal('');
+  protected readonly note = signal('');
+  protected readonly category = signal<CategoryId>('groceries');
+  protected readonly scan = signal<ScanState>('idle');
+  protected readonly photo = signal<string | undefined>(undefined);
+  protected readonly invalid = signal(false);
+  private scannedDay?: string;
+  private scannedTime?: string;
+
+  protected readonly amount = computed(() => parseAmount(this.amountText()));
+  protected readonly scanMessage = computed(() => {
+    switch (this.scan()) {
+      case 'scanning': return this.i.t('add.scanning');
+      case 'failed': return this.i.t('add.scanFailed');
+      case 'cancelled': return this.i.t('add.scanCancelled');
+      case 'webOnly': return this.i.t('add.webOnly');
+      default: return '';
+    }
+  });
+
+  ngOnInit(): void {
+    if (this.route.snapshot.queryParamMap.get('scan')) this.startScan();
+  }
+
+  protected catKey(c: CategoryId): Key {
+    return `cat.${c}` as Key;
+  }
+
+  protected value(event: Event): string {
+    return (event.target as HTMLInputElement).value;
+  }
+
+  protected async startScan(): Promise<void> {
+    if (!this.scanner.available) {
+      this.scan.set('webOnly');
+      return;
+    }
+    this.scan.set('scanning');
+    try {
+      const { draft, photo } = await this.scanner.scan();
+      this.photo.set(photo);
+      if (draft.store) this.storeName.set(draft.store);
+      if (draft.store) this.category.set('groceries');
+      // keep the receipt's date only if it is in this salary month (an old receipt would distort today)
+      const plan = this.store.plan();
+      if (draft.day && isValidDayKey(draft.day) && plan && draft.day >= plan.cycleStart && draft.day <= this.store.today()) {
+        this.scannedDay = draft.day;
+        this.scannedTime = draft.time;
+      }
+      if (draft.total) {
+        this.amountText.set(this.i.money(draft.total));
+        this.scan.set('done');
+      } else {
+        this.scan.set('failed');
+      }
+    } catch (err) {
+      const message = String((err as Error)?.message ?? err).toLowerCase();
+      this.scan.set(message.includes('cancel') ? 'cancelled' : 'failed');
+    }
+  }
+
+  protected async save(): Promise<void> {
+    const amount = this.amount();
+    if (!amount) {
+      this.invalid.set(true);
+      return;
+    }
+    await this.store.addExpense({
+      amount,
+      category: this.category(),
+      store: this.storeName(),
+      note: this.note(),
+      day: this.scannedDay,
+      time: this.scannedDay ? this.scannedTime : undefined,
+      source: this.photo() ? 'receipt' : 'manual',
+    });
+    await this.router.navigateByUrl('/today', { replaceUrl: true });
+  }
+}

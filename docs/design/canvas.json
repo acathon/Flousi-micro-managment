@@ -1,0 +1,44 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-15T12:00:00Z" },
+  "title": "Flousi mobile design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Onboarding.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "1 · Set up your salary plan", "is_interactive": true },
+    "Main.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "2 · Today", "is_interactive": true },
+    "Scan.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "3 · Scanned receipt", "is_interactive": true },
+    "Expenses.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "4 · Expenses this month", "is_interactive": true },
+    "Deals.dc.html": { "x": 1880, "y": 0, "w": 390, "h": 844, "title": "5 · Bons plans", "is_interactive": true },
+    "TodayAr.dc.html": { "x": 0, "y": 1264, "w": 390, "h": 844, "title": "6 · Today in Arabic (RTL)" },
+    "Widgets.dc.html": { "x": 470, "y": 1264, "w": 390, "h": 844, "title": "7 · Home-screen widgets" },
+    "WidgetSet.dc.html": { "x": 1880, "y": 1264, "w": 390, "h": 844, "title": "8 · Android widget sizes", "is_interactive": true }
+  },
+  "order": [
+    "Onboarding.dc.html",
+    "Main.dc.html",
+    "Scan.dc.html",
+    "Expenses.dc.html",
+    "Deals.dc.html",
+    "TodayAr.dc.html",
+    "Widgets.dc.html",
+    "WidgetSet.dc.html"
+  ],
+  "notes": {
+    "flowTitle": { "x": 0, "y": -300, "text": "Flousi — main flow (French)", "kind": "title1", "maxW": 2270 },
+    "moreTitle": { "x": 0, "y": 964, "text": "Arabic, Android widgets and motion", "kind": "title1", "maxW": 2270 },
+    "widgetSpec": {
+      "x": 1880, "y": 2228, "w": 420, "size": "m", "fill": "blue",
+      "text": "Android widgets (installed with the app)\n\n• Sizes: 2×1, 2×2, 4×1, 4×2. Each one is resizable and shows more as it grows.\n• Light and dark follow the phone. Optional Material You colours taken from the wallpaper (Android 12+).\n• Taps: the amount opens Today, Scanner opens the camera, a deal opens its catalogue.\n• Refreshed after every expense and at midnight, when the daily budget changes."
+    },
+    "motion": {
+      "x": 940, "y": 1264, "w": 420, "size": "m", "fill": "green",
+      "text": "Subtle motion\n\n• Today's amount counts up from 0 in 600 ms when the app opens, then stays still.\n• Progress bars grow from the start edge (left in FR/EN, right in AR) in 400 ms.\n• New expense: the row slides in from the top, the amount above ticks down.\n• Scan: a soft green line sweeps the receipt once while reading.\n• Screens cross-fade (200 ms). No bounces, no confetti.\n• Reduced-motion setting on the phone turns all of this off."
+    },
+    "system": {
+      "x": 1410, "y": 1264, "w": 420, "size": "m", "fill": "gray",
+      "text": "Look\n\n• Ground #F5F6F2, cards white, ink #14201A, secondary #5C6862.\n• One accent: money green #0D7A53 (tint #E4F3EB). Amber #A15C07 only for 'careful'.\n• Inter for French/English, IBM Plex Sans Arabic for Arabic. Digits always tabular.\n• Money written the Tunisian way: 21,250 DT.\n• Corners 20–24 px, 16 px between cards, 44 px+ touch targets."
+    }
+  },
+  "designSystems": []
+}

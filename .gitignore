@@ -1,0 +1,12 @@
+# signing keys never go in the repo
+*.p12
+*.jks
+*.keystore
+
+# deals written by `npm run deals`
+deals-out/
+app/out/
+
+.DS_Store
+.idea/
+.vscode/

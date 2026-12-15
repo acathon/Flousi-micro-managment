@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Flousi</string>
+    <string name="title_activity_main">Flousi</string>
+    <string name="package_name">tn.flousi.app</string>
+    <string name="custom_url_scheme">tn.flousi.app</string>
+</resources>

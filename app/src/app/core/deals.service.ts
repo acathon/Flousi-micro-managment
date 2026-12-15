@@ -1,0 +1,115 @@
+import { inject, Injectable, signal } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
+import { DEALS_URL } from '../config';
+import { dayKey, diffDays } from './dates';
+import { I18n } from './i18n.service';
+import { DealsSnapshot } from './models';
+import { fetchDeals } from './prefero';
+import { WidgetBridge } from './widget-bridge';
+
+const CACHE_KEY = 'flousi-deals';
+/** Read prefero.tn again after this long (or on pull-to-refresh). Be gentle with their site. */
+const MAX_AGE_MS = 6 * 3_600_000;
+
+export type DealsStatus = 'loading' | 'ready' | 'offline' | 'error';
+
+/**
+ * Today's deals. First the copy GitHub makes twice a day (DEALS_URL); when it is missing or
+ * not from today, the phone reads prefero.tn itself (prefero.ts). The last list is kept on
+ * the phone, so the deals still show offline.
+ */
+@Injectable({ providedIn: 'root' })
+export class DealsService {
+  private readonly i18n = inject(I18n);
+  private readonly widget = inject(WidgetBridge);
+
+  readonly status = signal<DealsStatus>('loading');
+  readonly data = signal<DealsSnapshot | null>(null);
+  private running: Promise<void> | null = null;
+
+  /** Uses the saved list while it is fresh (same day, under 6 h old), unless forced. */
+  load(force = false): Promise<void> {
+    this.running ??= this.run(force).finally(() => (this.running = null));
+    return this.running;
+  }
+
+  private async run(force: boolean): Promise<void> {
+    if (!this.data()) {
+      const { value } = await Preferences.get({ key: CACHE_KEY });
+      if (value) this.data.set(this.current(JSON.parse(value) as DealsSnapshot));
+    }
+    const saved = this.data();
+    const today = dayKey(new Date());
+    const age = saved ? Date.now() - new Date(saved.updated_at).getTime() : Infinity;
+    if (!force && saved && dayKey(new Date(saved.updated_at)) === today && age < MAX_AGE_MS) {
+      this.status.set('ready');
+      this.publishWidget();
+      return;
+    }
+
+    this.status.set('loading');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25_000);
+    try {
+      const snapshot = this.current(await this.fetchToday(today, controller.signal));
+      this.data.set(snapshot);
+      this.status.set('ready');
+      await Preferences.set({ key: CACHE_KEY, value: JSON.stringify(snapshot) });
+    } catch (err) {
+      console.warn('deals not loaded', err);
+      this.status.set(this.data() ? 'offline' : 'error');
+    } finally {
+      clearTimeout(timeout);
+    }
+    this.publishWidget();
+  }
+
+  /** GitHub's copy if it is from today, else prefero.tn directly, else GitHub's older copy. */
+  private async fetchToday(today: string, signal: AbortSignal): Promise<DealsSnapshot> {
+    let shared: DealsSnapshot | null = null;
+    try {
+      const response = await fetch(DEALS_URL, { signal, cache: 'no-cache' });
+      if (response.ok) {
+        const json = (await response.json()) as DealsSnapshot;
+        if (Array.isArray(json?.catalogues) && Array.isArray(json?.products)) shared = json;
+      }
+    } catch (err) {
+      console.warn('shared deals not loaded', err);
+    }
+    if (shared && dayKey(new Date(shared.updated_at)) === today) return shared;
+    try {
+      return await fetchDeals(today, undefined, signal);
+    } catch (err) {
+      if (shared) return shared;
+      throw err;
+    }
+  }
+
+  /** Days left counted from today; catalogues that have ended are dropped. */
+  private current(snapshot: DealsSnapshot): DealsSnapshot {
+    const today = dayKey(new Date());
+    const catalogues = snapshot.catalogues
+      .map((c) => ({ ...c, days_left: diffDays(c.valid_to, today) }))
+      .filter((c) => c.days_left >= 0)
+      .sort((a, b) => a.days_left - b.days_left);
+    return { ...snapshot, catalogues };
+  }
+
+  badge(daysLeft: number, validTo: string): { text: string; urgent: boolean } {
+    if (daysLeft <= 0) return { text: this.i18n.t('deals.lastDay'), urgent: true };
+    if (daysLeft === 1) return { text: this.i18n.t('deals.tomorrow'), urgent: true };
+    return { text: this.i18n.t('deals.until', { date: this.i18n.shortDate(validTo) }), urgent: false };
+  }
+
+  publishWidget(): void {
+    const catalogues = this.data()?.catalogues ?? [];
+    this.widget.update({
+      dealsTitle: this.i18n.t('widget.deals'),
+      deals: catalogues.slice(0, 3).map((c) => {
+        const badge = this.badge(c.days_left, c.valid_to);
+        return { store: c.store_name, title: c.title, badge: badge.text, urgent: badge.urgent, url: c.url };
+      }),
+      dealsMore: Math.max(0, catalogues.length - 2),
+    });
+  }
+}

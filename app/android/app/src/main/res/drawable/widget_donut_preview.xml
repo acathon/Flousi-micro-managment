@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static donut for the widget picker preview (69% of the budget spent). The real one is drawn in WidgetRender.donut(). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48,7 A41,41 0 1,1 48,89 A41,41 0 1,1 48,7"
+        android:strokeColor="@color/widget_track"
+        android:strokeWidth="14" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48,7 A41,41 0 0,1 76.06,77.89"
+        android:strokeColor="@color/widget_green"
+        android:strokeWidth="14" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M76.06,77.89 A41,41 0 0,1 42.86,88.68"
+        android:strokeColor="#7CC39F"
+        android:strokeWidth="14" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42.86,88.68 A41,41 0 0,1 19.94,77.89"
+        android:strokeColor="@color/widget_ink"
+        android:strokeWidth="14" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19.94,77.89 A41,41 0 0,1 9.88,63.09"
+        android:strokeColor="#9AA59E"
+        android:strokeWidth="14" />
+</vector>

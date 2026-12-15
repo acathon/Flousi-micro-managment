@@ -1,0 +1,66 @@
+# Reads today's supermarket deals from prefero.tn and publishes them as deals.json on the
+# `deals-data` branch. The app reads that file first (free and fast), and reads prefero.tn
+# itself when the file is missing or not from today.
+#
+# Free: GitHub Actions costs nothing on public repositories (standard runners).
+# Note: GitHub pauses scheduled workflows after 60 days with no activity in the repository.
+# If that happens, the app keeps working (it reads prefero.tn itself); re-enable the workflow
+# from the Actions tab.
+name: Daily deals
+
+on:
+  schedule:
+    - cron: '23 5 * * *' # about 06:23 in Tunis (GitHub may start it later)
+    - cron: '23 14 * * *' # about 15:23 in Tunis, for catalogues published during the day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - app/src/app/core/prefero.ts
+      - app/scripts/fetch-deals.ts
+      - .github/workflows/deals.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals
+  cancel-in-progress: false
+
+jobs:
+  deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Read prefero.tn
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run deals -- ../deals-out/deals.json
+
+      - name: Publish deals.json
+        working-directory: deals-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > README.md <<'EOF'
+          # Flousi deals
+
+          `deals.json` is rewritten twice a day by the "Daily deals" workflow
+          (`.github/workflows/deals.yml` on `main`). Do not edit this branch by hand.
+          EOF
+          git init -q -b deals-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deals.json README.md
+          git commit -q -m "Deals of $(TZ=Africa/Tunis date +%F)"
+          # one commit only: the branch never grows
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deals-data

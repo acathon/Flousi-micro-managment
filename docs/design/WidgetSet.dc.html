@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flousi · Tailles de widgets Android</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{wallpaper}}; font-family: Inter, system-ui, sans-serif; color: #14201A; padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+
+  <div aria-label="Widget 4×1 : budget du jour et actions rapides" role="group" style="height: 84px; border-radius: 28px; background: #FFFFFF; padding: 0 12px 0 20px; box-sizing: border-box; display: flex; align-items: center; gap: 10px">
+    <a href="Main.dc.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5C6862"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0D7A53"></span>Aujourd'hui</span>
+      <span style="display: flex; align-items: baseline; gap: 4px"><span class="num" style="font-size: 24px; font-weight: 700; letter-spacing: -0.4px">21,250</span><span style="font-size: 13px; font-weight: 600; color: #5C6862">DT</span></span>
+    </a>
+    <a href="Scan.dc.html" aria-label="Scanner un ticket" style="width: 52px; height: 52px; border-radius: 26px; background: #0D7A53; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>
+    </a>
+    <a href="Scan.dc.html" aria-label="Ajouter une dépense" style="width: 52px; height: 52px; border-radius: 26px; background: #F1F3EF; color: #14201A; display: flex; align-items: center; justify-content: center; flex: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+  </div>
+
+  <a href="Expenses.dc.html" aria-label="Widget 4×2 : dépenses du mois par catégorie" style="height: 176px; border-radius: 28px; background: #FFFFFF; padding: 20px; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
+    <div role="img" aria-label="Courses 46 %, Café &amp; resto 19 %, Shopping 11 %, Transport 11 %, Autre 7 %, Santé 6 %" style="width: 128px; height: 128px; border-radius: 64px; flex: none; position: relative; background: conic-gradient(#0D7A53 0deg 165.2deg, #FFFFFF 165.2deg 166.7deg, #7CC39F 166.7deg 233.1deg, #FFFFFF 233.1deg 234.6deg, #14201A 234.6deg 272.9deg, #FFFFFF 272.9deg 274.4deg, #9AA59E 274.4deg 311.7deg, #FFFFFF 311.7deg 313.2deg, #BCC6BF 313.2deg 336.4deg, #FFFFFF 336.4deg 337.9deg, #3F8F9B 337.9deg 358.5deg, #FFFFFF 358.5deg 360deg)">
+      <div style="position: absolute; inset: 20px; border-radius: 44px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <span class="num" style="font-size: 20px; font-weight: 700">69%</span>
+        <span style="font-size: 11px; color: #5C6862">du budget</span>
+      </div>
+    </div>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #5C6862">Dépenses du mois</span>
+      <span style="display: flex; align-items: baseline; gap: 4px"><span class="num" style="font-size: 22px; font-weight: 700; letter-spacing: -0.3px">891,250</span><span style="font-size: 12px; font-weight: 600; color: #5C6862">DT</span></span>
+      <span style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #3D4842; padding-top: 2px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0D7A53"></span><span style="flex: 1">Courses</span><span class="num">46%</span></span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #7CC39F"></span><span style="flex: 1">Café &amp; resto</span><span class="num">19%</span></span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #14201A"></span><span style="flex: 1">Shopping</span><span class="num">11%</span></span>
+      </span>
+    </div>
+  </a>
+
+  <div role="group" aria-label="Widget 4×2 : bons plans du jour" style="height: 176px; border-radius: 28px; background: #FFFFFF; padding: 16px 16px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 6px; padding: 0 4px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D7A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>
+      <span style="flex: 1; font-size: 13px; font-weight: 600">Bons plans du jour</span>
+      <span style="font-size: 12px; color: #5C6862">prefero.tn</span>
+    </div>
+    <a href="Deals.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px">
+      <span style="width: 36px; height: 36px; border-radius: 10px; background: #F1F3EF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #3D4842; flex: none">AZ</span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Promos de la semaine</span>
+        <span style="font-size: 12px; color: #5C6862">Aziza</span>
+      </span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFF1E0; color: #A15C07; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Dernier jour</span>
+    </a>
+    <a href="Deals.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px">
+      <span style="width: 36px; height: 36px; border-radius: 10px; background: #F1F3EF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #3D4842; flex: none">MG</span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Catalogue 21</span>
+        <span style="font-size: 12px; color: #5C6862">MG</span>
+      </span>
+      <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFF1E0; color: #A15C07; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Jusqu'à demain</span>
+    </a>
+    <a href="Deals.dc.html" style="font-size: 12px; font-weight: 600; color: #0A5E40; padding: 0 4px">+ 3 autres catalogues</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <a href="Main.dc.html" aria-label="Widget 2×1 : 21,250 DT à dépenser aujourd'hui" style="height: 80px; border-radius: 24px; background: #FFFFFF; padding: 0 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+      <span style="font-size: 12px; color: #5C6862">Aujourd'hui</span>
+      <span style="display: flex; align-items: baseline; gap: 4px"><span class="num" style="font-size: 22px; font-weight: 700; letter-spacing: -0.3px">21,250</span><span style="font-size: 12px; font-weight: 600; color: #5C6862">DT</span></span>
+    </a>
+    <a href="Main.dc.html" aria-label="Widget 2×1 : 720 DT épargnés en 3 mois" style="height: 80px; border-radius: 24px; background: #0D7A53; color: #FFFFFF; padding: 0 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+      <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #D5EEE1">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Épargné · 3 mois
+      </span>
+      <span style="display: flex; align-items: baseline; gap: 4px"><span class="num" style="font-size: 22px; font-weight: 700; letter-spacing: -0.3px">720</span><span style="font-size: 12px; font-weight: 600; color: #D5EEE1">DT</span></span>
+    </a>
+  </div>
+
+  <div aria-hidden="true" style="margin-top: auto; height: 76px; border-radius: 32px; background: rgba(255,255,255,0.45); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(20,32,26,0.12)"></span>
+    <span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(20,32,26,0.12)"></span>
+    <span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(20,32,26,0.12)"></span>
+    <span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(20,32,26,0.12)"></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"color","default":"#C9D6CD","options":["#C9D6CD","#D9D2C6","#2B3640","#E8E4F0"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { wallpaper: this.props.wallpaper ?? '#C9D6CD' };
+  }
+}
+</script>
+</body>
+</html>

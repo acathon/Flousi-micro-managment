@@ -1,0 +1,130 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Browser } from '@capacitor/browser';
+import { IonContent, IonFooter, IonRefresher, IonRefresherContent } from '@ionic/angular';
+import { DealsService } from '../core/deals.service';
+import { I18n } from '../core/i18n.service';
+import { Catalogue } from '../core/models';
+import { Icon } from '../shared/icon';
+import { TabBar } from '../shared/tab-bar';
+
+@Component({
+  selector: 'app-deals',
+  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, TabBar, Icon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ion-content>
+      <ion-refresher slot="fixed" (ionRefresh)="refresh($event)"><ion-refresher-content /></ion-refresher>
+      <div class="page">
+        <header style="display: flex; flex-direction: column; gap: 2px; min-height: 48px; justify-content: center">
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.3px">{{ i.t('deals.title') }}</h1>
+          @if (updated()) {
+            <span class="small muted">{{ updated() }}</span>
+          }
+        </header>
+
+        <div class="segment" role="tablist" [attr.aria-label]="i.t('deals.title')">
+          <button role="tab" [attr.aria-selected]="tab() === 'cat'" (click)="tab.set('cat')">{{ i.t('deals.catalogues') }}</button>
+          <button role="tab" [attr.aria-selected]="tab() === 'promo'" (click)="tab.set('promo')">{{ i.t('deals.discounts') }}</button>
+        </div>
+
+        @if (deals.status() === 'offline') {
+          <p class="small muted" role="status" style="margin: 0">{{ i.t('deals.offline') }}</p>
+        }
+
+        @if (deals.status() === 'error' && !deals.data()) {
+          <div class="card" style="align-items: center; text-align: center">
+            <p style="margin: 0" class="muted">{{ i.t('deals.unavailable') }}</p>
+            <button class="btn btn-outline" style="flex: none; width: 100%" (click)="deals.load(true)">{{ i.t('deals.retry') }}</button>
+          </div>
+        } @else if (!deals.data()) {
+          <p class="empty" role="status">{{ i.t('deals.loading') }}</p>
+        } @else if (tab() === 'cat') {
+          <div class="tip"><app-icon name="bulb" style="color: var(--green-dark); margin-top: 1px" />{{ i.t('deals.tip') }}</div>
+          <div class="chips scroll" role="group" [attr.aria-label]="i.t('deals.catalogues')">
+            <button class="chip" [attr.aria-pressed]="filter() === null" (click)="filter.set(null)">{{ i.t('deals.all') }}</button>
+            @for (s of stores(); track s) {
+              <button class="chip" [attr.aria-pressed]="filter() === s" (click)="filter.set(s)">{{ s }}</button>
+            }
+          </div>
+          @for (c of catalogues(); track c.url) {
+            <button class="deal" (click)="open(c.url)">
+              <span class="mark">{{ mark(c) }}</span>
+              <span class="row-text">
+                <b>{{ c.title }}</b>
+                <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft)">
+                  {{ c.store_name }}
+                  <span class="badge" [class.urgent]="badge(c).urgent">{{ badge(c).text }}</span>
+                </span>
+              </span>
+              <app-icon name="chevron" [size]="18" [weight]="2.2" [flip]="true" style="color: #8c978f" />
+            </button>
+          } @empty {
+            <p class="empty">{{ i.t('deals.empty') }}</p>
+          }
+        } @else {
+          <span class="small muted">{{ i.t('deals.sorted') }}</span>
+          @for (p of deals.data()!.products; track p.id) {
+            <button class="deal" (click)="open(p.url)">
+              <span class="mark off num">−{{ p.discount_pct }}%</span>
+              <span class="row-text"><b>{{ p.name }}</b><small>{{ p.brand }}</small></span>
+              <span class="price">
+                <span class="num strong">{{ i.money(p.price) }}</span>
+                @if (p.old_price) { <s class="num">{{ i.money(p.old_price) }}</s> }
+              </span>
+            </button>
+          } @empty {
+            <p class="empty">{{ i.t('deals.empty') }}</p>
+          }
+        }
+      </div>
+    </ion-content>
+    <ion-footer><app-tab-bar active="deals" /></ion-footer>
+  `,
+})
+export class DealsPage {
+  protected readonly deals = inject(DealsService);
+  protected readonly i = inject(I18n);
+  protected readonly tab = signal<'cat' | 'promo'>('cat');
+  protected readonly filter = signal<string | null>(null);
+
+  constructor() {
+    this.deals.load();
+  }
+
+  ionViewWillEnter(): void {
+    this.deals.load();
+  }
+
+  protected readonly stores = computed(() => [...new Set((this.deals.data()?.catalogues ?? []).map((c) => c.store_name))]);
+  protected readonly catalogues = computed(() =>
+    (this.deals.data()?.catalogues ?? []).filter((c) => this.filter() === null || c.store_name === this.filter()),
+  );
+  protected readonly updated = computed(() => {
+    const at = this.deals.data()?.updated_at;
+    if (!at) return '';
+    const d = new Date(at);
+    const when = new Intl.DateTimeFormat(this.i.lang() === 'ar' ? 'ar-TN' : this.i.lang() === 'en' ? 'en-GB' : 'fr-TN', {
+      day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).format(d);
+    return this.i.t('deals.updated', { when });
+  });
+
+  protected badge(c: Catalogue) {
+    return this.deals.badge(c.days_left, c.valid_to);
+  }
+
+  protected mark(c: Catalogue): string {
+    const words = c.store_name.split(/\s+/);
+    const mark = words.length > 1 ? words.map((w) => w[0]).join('') : c.store_name;
+    return mark.slice(0, 2).toUpperCase();
+  }
+
+  protected async open(url: string): Promise<void> {
+    await Browser.open({ url });
+  }
+
+  protected async refresh(event: CustomEvent): Promise<void> {
+    await this.deals.load(true);
+    (event.target as HTMLElement & { complete(): void }).complete();
+  }
+}

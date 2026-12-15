@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_name">Flousi · Aujourd\'hui</string>
+    <string name="widget_today_desc">Ce que tu peux encore dépenser aujourd\'hui. Agrandis-le pour voir le mois et les boutons.</string>
+    <string name="widget_month_name">Flousi · Mois</string>
+    <string name="widget_month_desc">Les dépenses du mois par catégorie.</string>
+    <string name="widget_deals_name">Flousi · Bons plans</string>
+    <string name="widget_deals_desc">Les catalogues des supermarchés qui finissent bientôt.</string>
+    <string name="widget_sample_today">Aujourd\'hui</string>
+    <string name="widget_sample_amount">21,250</string>
+    <string name="widget_sample_currency">DT</string>
+    <string name="widget_sample_payin">10 j avant la paie</string>
+    <string name="widget_sample_status">Dans le budget</string>
+    <string name="widget_sample_left">Reste</string>
+    <string name="widget_sample_month_amount">403,750</string>
+    <string name="widget_sample_scan">Scanner</string>
+    <string name="widget_sample_add">Ajouter</string>
+    <string name="widget_sample_month">Dépenses du mois</string>
+    <string name="widget_sample_used">du budget</string>
+    <string name="widget_sample_deals">Bons plans du jour</string>
+    <string name="widget_saved_name">Flousi · Épargne</string>
+    <string name="widget_saved_desc">Ce que ton plan a mis de côté jusqu\'ici.</string>
+    <string name="widget_sample_saved">Épargné</string>
+    <string name="widget_deals_empty">Ouvre Flousi pour charger les bons plans</string>
+</resources>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flousi · Aujourd'hui</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0D7A53;text-decoration:none}a:hover{color:#0A5E40}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F2; font-family: Inter, system-ui, sans-serif; color: #14201A; position: relative; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 10px">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px">
+      <div style="display: flex; flex-direction: column; gap: 0">
+        <span style="font-size: 13px; color: #5C6862">Mardi 15 décembre</span>
+        <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.2px">Bonjour</h1>
+      </div>
+      <button aria-label="Langue : français" style="height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #E3E7E1; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #14201A">FR</button>
+    </div>
+
+    <section aria-label="Budget du jour" style="background: #FFFFFF; border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; gap: 18px; box-shadow: 0 1px 2px rgba(20,32,26,0.05)">
+      <div role="img" aria-label="Il reste 21,250 DT sur 42,500 DT aujourd'hui" style="width: 140px; height: 140px; border-radius: 70px; flex: none; position: relative; background: conic-gradient({{accent}} 0deg 180deg, #E6ECE8 180deg 360deg)">
+        <div style="position: absolute; inset: 16px; border-radius: 54px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span class="num" style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1">21,250</span>
+          <span style="font-size: 12px; color: #5C6862">DT restants</span>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 15px; font-weight: 600">Aujourd'hui</span>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+          <span style="display: flex; justify-content: space-between; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; color: #5C6862"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E6ECE8; box-shadow: inset 0 0 0 1px #C9D2CB"></span>Dépensé</span><span class="num" style="font-weight: 600">21,250</span></span>
+          <span style="display: flex; justify-content: space-between; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; color: #5C6862"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}"></span>Reste</span><span class="num" style="font-weight: 600">21,250</span></span>
+          <span style="display: flex; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid #EEF1EC"><span style="color: #5C6862">Budget du jour</span><span class="num" style="font-weight: 600">42,500</span></span>
+        </div>
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; background: #E4F3EB; color: #0A5E40; font-size: 12px; font-weight: 600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Dans le budget
+        </span>
+      </div>
+    </section>
+
+    <section aria-label="Les 7 derniers jours" style="background: #FFFFFF; border-radius: 24px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(20,32,26,0.05)">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">7 derniers jours</h2>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #5C6862"><span style="width: 14px; border-top: 1.5px dashed #8C978F"></span>Budget 43 DT</span>
+      </div>
+      <div role="img" aria-label="Dépenses des 7 derniers jours : mercredi 39, jeudi 44, vendredi 37, samedi 49, dimanche 35, lundi 40, aujourd'hui 21 dinars. Budget de 43 dinars par jour." style="display: flex; flex-direction: column; gap: 6px">
+        <div style="position: relative; height: 64px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 6px">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 52px; border-top: 1.5px dashed #8C978F"></div>
+          <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+            <div style="width: 26px; height: {{d.h}}px; border-radius: 8px; background: {{d.color}}; box-sizing: border-box; border: {{d.border}}"></div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 0 2px">
+          <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+            <span style="width: 34px; text-align: center; font-size: 11px; color: {{d.ink}}; font-weight: {{d.weight}}">{{d.label}}</span>
+          </sc-for>
+        </div>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3D4842">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0D7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span><strong class="num">4 jours sur 6</strong> dans le budget</span>
+      </span>
+    </section>
+
+    <section aria-label="Ton salaire du mois" style="background: #FFFFFF; border-radius: 24px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(20,32,26,0.05)">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Ton salaire · <span class="num">2 400 DT</span></h2>
+        <span style="font-size: 13px; color: #5C6862">Paie dans 10 j</span>
+      </div>
+      <div role="img" aria-label="Salaire de 2 400 DT : épargne 240, factures 865, dépensé 891, reste 404" style="display: flex; gap: 3px; height: 14px">
+        <div style="width: 10%; border-radius: 7px 3px 3px 7px; background: {{accent}}"></div>
+        <div style="width: 36%; border-radius: 3px; background: #9AA59E"></div>
+        <div style="width: 37%; border-radius: 3px; background: #14201A"></div>
+        <div style="flex: 1; border-radius: 3px 7px 7px 3px; background: #BFE3CF"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 13px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{accent}}; flex: none"></span><span style="flex: 1; color: #5C6862">Épargne</span><span class="num" style="font-weight: 600">240</span></span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #9AA59E; flex: none"></span><span style="flex: 1; color: #5C6862">Factures</span><span class="num" style="font-weight: 600">865</span></span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #14201A; flex: none"></span><span style="flex: 1; color: #5C6862">Dépensé</span><span class="num" style="font-weight: 600">891</span></span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #BFE3CF; box-shadow: inset 0 0 0 1px #8FCBAA; flex: none"></span><span style="flex: 1; color: #14201A; font-weight: 600">Reste</span><span class="num" style="font-weight: 700; color: #0A5E40">404</span></span>
+      </div>
+      <p style="margin: 0; padding-top: 10px; border-top: 1px solid #EEF1EC; font-size: 13px; line-height: 18px; color: #3D4842">À ce rythme : <strong class="num" style="color: #0A5E40">+12 DT</strong> en plus le jour de la paie</p>
+    </section>
+
+    <div style="display: flex; gap: 10px">
+      <a href="Scan.dc.html" style="flex: 1; height: 52px; border-radius: 26px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>
+        Scanner un ticket
+      </a>
+      <a href="Expenses.dc.html" style="flex: 1; height: 52px; border-radius: 26px; border: 1.5px solid #CFD6D0; background: #FFFFFF; color: #14201A; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; box-sizing: border-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Aujourd'hui · 2 dépenses</h2>
+      <div style="display: flex; align-items: center; gap: 12px; height: 54px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14201A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16l-2.5-1.5L14 20l-2-1.5L10 20l-2.5-1.5L5 20z"/><path d="M9 9h6M9 13h4"/></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-size: 15px; font-weight: 600">Aziza · Courses</span>
+          <span style="font-size: 13px; color: #5C6862">12:15 · ticket scanné</span>
+        </div>
+        <span class="num" style="font-size: 15px; font-weight: 600">−18,450</span>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Navigation" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #FFFFFF; border-top: 1px solid #E8EBE6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px 6px; box-sizing: border-box">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #0D7A53; font-size: 11px; font-weight: 600; padding: 6px 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+      Aujourd'hui
+    </a>
+    <a href="Expenses.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5C6862; font-size: 11px; font-weight: 500; padding: 6px 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-5"/></svg>
+      Dépenses
+    </a>
+    <a href="Scan.dc.html" aria-label="Ajouter une dépense" style="justify-self: center; width: 52px; height: 52px; border-radius: 26px; background: #14201A; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+    <a href="Deals.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5C6862; font-size: 11px; font-weight: 500; padding: 6px 0; position: relative">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>
+      Bons plans
+      <span aria-label="2 nouveaux" style="position: absolute; top: 2px; right: calc(50% - 18px); width: 8px; height: 8px; border-radius: 4px; background: #D9480F"></span>
+    </a>
+    <a href="Onboarding.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5C6862; font-size: 11px; font-weight: 500; padding: 6px 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      Réglages
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0D7A53","options":["#0D7A53","#1F5FAD","#7A4BC0","#14201A"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const values = [39, 44, 37, 49, 35, 40, 21.25];
+    const labels = ['mer', 'jeu', 'ven', 'sam', 'dim', 'lun', 'auj'];
+    const budget = 43;
+    const week = values.map((v, i) => {
+      const today = i === values.length - 1;
+      return {
+        label: labels[i],
+        h: Math.round(v * 1.2),
+        color: today ? '#E4F3EB' : v > budget ? '#14201A' : '#9CCBB3',
+        border: today ? '2px solid #0D7A53' : '0',
+        ink: today ? '#0A5E40' : '#5C6862',
+        weight: today ? 700 : 500,
+      };
+    });
+    return { accent: this.props.accent ?? '#0D7A53', week };
+  }
+}
+</script>
+</body>
+</html>

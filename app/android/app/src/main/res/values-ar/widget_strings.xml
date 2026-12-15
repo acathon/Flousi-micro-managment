@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_name">فلوسي · اليوم</string>
+    <string name="widget_today_desc">ما يمكنك صرفه اليوم. كبّره لترى الشهر والأزرار.</string>
+    <string name="widget_month_name">فلوسي · الشهر</string>
+    <string name="widget_month_desc">مصاريف الشهر حسب الصنف.</string>
+    <string name="widget_deals_name">فلوسي · العروض</string>
+    <string name="widget_deals_desc">كتالوجات المغازات التي تنتهي قريبا.</string>
+    <string name="widget_sample_today">اليوم</string>
+    <string name="widget_sample_amount">21,250</string>
+    <string name="widget_sample_currency">د.ت</string>
+    <string name="widget_sample_payin">10 أيام قبل الراتب</string>
+    <string name="widget_sample_status">ضمن الميزانية</string>
+    <string name="widget_sample_left">الباقي</string>
+    <string name="widget_sample_month_amount">403,750</string>
+    <string name="widget_sample_scan">مسح</string>
+    <string name="widget_sample_add">إضافة</string>
+    <string name="widget_sample_month">مصاريف الشهر</string>
+    <string name="widget_sample_used">من الميزانية</string>
+    <string name="widget_sample_deals">عروض اليوم</string>
+    <string name="widget_saved_name">فلوسي · الادخار</string>
+    <string name="widget_saved_desc">ما ادّخرته خطتك حتى الآن.</string>
+    <string name="widget_sample_saved">الادخار</string>
+    <string name="widget_deals_empty">افتح فلوسي لتحميل عروض اليوم</string>
+</resources>
