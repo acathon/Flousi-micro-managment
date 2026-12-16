@@ -19,6 +19,7 @@ Android 8 or later.
 
 - **A budget for today.** Your salary minus savings and fixed bills, spread over the days until payday. Spend less today and tomorrow gets more.
 - **Last 7 days and the salary split** at a glance, plus a warning when your pace won't last until payday.
+- **Coach.** A streak of days under budget, a small challenge for today, and plain remarks on your month (payday forecast, biggest category, week-on-week change, bonus savings). These are simple sums done on the phone: no online AI, nothing is sent.
 - **Receipts.** Photograph a ticket and the total, store and date are read on the phone. This works for French and English tickets, not Arabic script.
 - **Expenses by category**, with a donut chart.
 - **Bons plans.** Supermarket catalogues (Aziza, MG, Carrefour, Monoprix, Géant, Biwai…) that are valid today, plus the biggest discounts.
@@ -77,8 +78,9 @@ npm run deals -- out/deals.json  # what the daily GitHub job runs
 | `app/android/…/widget/` | The 4 home-screen widgets (Java) |
 | `app/src/app/core/` | Budget maths, receipt reading, prefero.tn reader, storage |
 | `docs/mockups/` | Mockup templates: [`phones.html`](docs/mockups/phones.html) frames any screenshots from `docs/screenshots/` in phones; [`widgets.html`](docs/mockups/widgets.html) draws the widgets |
-| `docs/design/` | The original design canvas (made with Claude) |
-| [Figma file](https://www.figma.com/design/MtQgQNT32t4A5N8zMH54YK) | The widgets as editable components (light and dark), home-screen mockups and the Today screen |
+| `docs/brand/` | The brand guidelines, « Mandarine Pop »: [`README.md`](docs/brand/README.md) (logo, colours, type, shadows, components, tone, Arabic), logo SVGs and the brand board |
+| `docs/design/` | The original design canvas (made with Claude), from before Mandarine Pop |
+| [Figma file](https://www.figma.com/design/MtQgQNT32t4A5N8zMH54YK) | The widgets as editable components (light and dark), home-screen mockups and the Today screen, in the earlier green look |
 | `.github/workflows/` | Daily deals and the Android build |
 
 ## Privacy

@@ -8,27 +8,29 @@
 <head>
 <meta charset="utf-8">
 <title>Flousi · widgets Android</title>
+<link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/rubik/index.css">
+<link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: #e9efe9; }
+  body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: #fff6ec; }
   .sheet { width: 1800px; padding: 72px 80px 80px; display: flex; gap: 64px; align-items: flex-start; }
-  .intro { width: 440px; padding-top: 24px; color: #14201a; }
-  .intro h1 { font-family: Inter, Roboto, sans-serif; font-size: 52px; letter-spacing: -1.2px; margin: 0 0 16px; }
-  .intro p { font-size: 22px; line-height: 1.45; color: #5c6862; margin: 0 0 18px; }
-  .intro ul { padding-left: 22px; margin: 0; font-size: 20px; line-height: 1.6; color: #14201a; }
-  .intro b { color: #0d7a53; }
+  .intro { width: 440px; padding-top: 24px; color: #1d1537; }
+  .intro h1 { font: 800 56px/1.05 'Bricolage Grotesque Variable', sans-serif; font-stretch: 88%; letter-spacing: -1.5px; margin: 0 0 16px; }
+  .intro p { font-size: 22px; line-height: 1.45; color: #6e6884; margin: 0 0 18px; }
+  .intro ul { padding-left: 22px; margin: 0; font-size: 20px; line-height: 1.6; color: #1d1537; }
+  .intro b { color: #a63c05; }
   .screen { width: 412px; height: 892px; border-radius: 48px; padding: 56px 16px 16px; position: relative; overflow: hidden;
-            box-shadow: 0 30px 60px -20px rgba(20, 32, 26, .35), 0 0 0 12px #0f1512; margin: 12px; }
-  .screen.light { background: linear-gradient(160deg, #cfe6d9 0%, #9fcbb5 45%, #5f9c82 100%); }
-  .screen.dark { background: linear-gradient(160deg, #1f3a30 0%, #10241c 55%, #06110c 100%); }
+            box-shadow: 0 30px 60px -20px rgba(166, 60, 5, .4), 0 0 0 12px #1d1537; margin: 12px; }
+  .screen.light { background: linear-gradient(160deg, #ffd9bf 0%, #ffb08a 45%, #c96b4a 100%); }
+  .screen.dark { background: linear-gradient(160deg, #2c2357 0%, #17112e 55%, #0b0819 100%); }
   .status { position: absolute; top: 18px; left: 28px; right: 28px; display: flex; justify-content: space-between;
             font-size: 14px; font-weight: 500; color: #fff; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .w { border-radius: 24px; background: var(--bg); color: var(--ink); overflow: hidden; }
-  .light .w { --bg: #fff; --ink: #14201a; --ink2: #3d4842; --soft: #5c6862; --track: #dce8e1; --green: #0d7a53; --green-t: #0a5e40;
-              --on-green: #fff; --amber: #a15c07; --amber-t: #fff1e0; --chip: #f1f3ef; }
-  .dark .w { --bg: #14201a; --ink: #fff; --ink2: #dce3de; --soft: #b9c4be; --track: #2e3d36; --green: #6fd3a5; --green-t: #6fd3a5;
-             --on-green: #0b3b2d; --amber: #f0b35e; --amber-t: #3a2a12; --chip: #22302a; }
+  .light .w { --bg: #fff; --ink: #1d1537; --ink2: #463f5e; --soft: #6e6884; --track: #f3e7da; --green: #ff6a1a; --green-t: #a63c05;
+              --on-green: #1d1537; --amber: #9a5200; --amber-t: #fff0d6; --chip: #fbefe3; }
+  .dark .w { --bg: #1d1537; --ink: #fff; --ink2: #e7e3f5; --soft: #b9b2d6; --track: #342b55; --green: #ff7a2e; --green-t: #ff9a5c;
+             --on-green: #1d1537; --amber: #ffc266; --amber-t: #3a2a12; --chip: #2a2148; }
   .s2x2 { grid-column: span 2; height: 176px; padding: 14px; display: flex; flex-direction: column; }
   .s2x1 { grid-column: span 2; height: 82px; padding: 4px 14px; display: flex; flex-direction: column; justify-content: center; }
   .s4x2 { grid-column: span 4; height: 176px; }
@@ -50,7 +52,7 @@
   .dock { position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; justify-content: space-around; }
   .dock i { width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.55); }
   .dark .dock i { background: rgba(255,255,255,.12); }
-  .caption { text-align: center; font: 600 20px Inter, Roboto, sans-serif; color: #14201a; margin-top: 26px; }
+  .caption { text-align: center; font: 600 20px 'Rubik Variable', Roboto, sans-serif; color: #1d1537; margin-top: 26px; }
 </style>
 </head>
 <body>
@@ -112,7 +114,7 @@
     <!-- Month 4×2 (widget_month.xml) -->
     <div class="w s4x2" style="padding: 8px 16px; display: flex; align-items: center">
       <div style="width: 96px; height: 96px; border-radius: 50%; flex: none; display: grid; place-items: center;
-                  background: conic-gradient(var(--green) 0 26%, #7cc39f 26% 36%, var(--ink) 36% 43%, #9aa59e 43% 69%, var(--track) 69% 100%);
+                  background: conic-gradient(var(--green) 0 26%, #ffb547 26% 36%, #8b5cf6 36% 43%, #3b5bff 43% 69%, var(--track) 69% 100%);
                   -webkit-mask: radial-gradient(circle, transparent 33px, #000 34px); mask: radial-gradient(circle, transparent 33px, #000 34px)"></div>
       <div style="position: absolute"></div>
       <div style="margin-left: -96px; width: 96px; text-align: center; flex: none">
@@ -122,8 +124,8 @@
         <div class="label">Dépenses du mois</div>
         <div><span class="amount" style="font-size: 18px">892,000</span><span class="cur">DT</span></div>
         <div class="row" style="margin-top: 4px; font-size: 12px"><span style="color: var(--green); font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Courses</span><span style="color: var(--soft)">38%</span></div>
-        <div class="row" style="font-size: 12px"><span style="color: #7cc39f; font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Café et sorties</span><span style="color: var(--soft)">14%</span></div>
-        <div class="row" style="font-size: 12px"><span style="color: var(--ink); font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Shopping</span><span style="color: var(--soft)">10%</span></div>
+        <div class="row" style="font-size: 12px"><span style="color: #ffb547; font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Café et sorties</span><span style="color: var(--soft)">14%</span></div>
+        <div class="row" style="font-size: 12px"><span style="color: #8b5cf6; font-size: 10px">●</span><span style="flex: 1; margin-left: 6px; color: var(--ink2)">Shopping</span><span style="color: var(--soft)">10%</span></div>
       </div>
     </div>
     <!-- Deals 4×2 (widget_deals.xml) -->

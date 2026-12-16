@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
   | 'today' | 'expenses' | 'plus' | 'deals' | 'settings' | 'scan' | 'receipt' | 'coffee' | 'bag' | 'bus'
-  | 'heart' | 'dots' | 'check' | 'lock' | 'back' | 'chevron' | 'bulb' | 'trash' | 'close' | 'calendar';
+  | 'heart' | 'dots' | 'check' | 'lock' | 'back' | 'chevron' | 'bulb' | 'trash' | 'close' | 'calendar'
+  | 'spark' | 'trend' | 'trendDown' | 'flame' | 'target' | 'piggy';
 
 /** Line icons drawn for Flousi (24 × 24, stroke = currentColor). */
 @Component({
@@ -33,6 +34,12 @@ export type IconName =
         @case ('bulb') { <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z" /> }
         @case ('trash') { <path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /> }
         @case ('close') { <path d="M6 6l12 12M18 6L6 18" /> }
+        @case ('spark') { <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" /> }
+        @case ('trend') { <path d="M4 17l5.5-5.5 3.5 3.5L20 8" /><path d="M15 8h5v5" /> }
+        @case ('trendDown') { <path d="M4 7l5.5 5.5 3.5-3.5L20 16" /><path d="M15 16h5v-5" /> }
+        @case ('flame') { <path d="M12 21a6 6 0 0 1-6-6c0-3.5 3-5.5 3-9 2.5 1.5 4 3.5 4.5 6 .8-.6 1.3-1.6 1.5-2.6 1.9 1.5 3 3.6 3 5.6a6 6 0 0 1-6 6z" /> }
+        @case ('target') { <circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 12h.01" /> }
+        @case ('piggy') { <path d="M5 11a6 5 0 0 1 6-5h2a6 5 0 0 1 5.6 3.2L21 9v4l-2 .6A6 5 0 0 1 16 16.4V19h-3v-2h-2v2H8v-2.8A5 5 0 0 1 5 12z" /><path d="M15 10.5h.01" /> }
         @case ('calendar') { <rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /> }
       }
     </svg>

@@ -5,12 +5,12 @@ export type CategoryId = 'groceries' | 'cafe' | 'shopping' | 'transport' | 'heal
 export const CATEGORIES: CategoryId[] = ['groceries', 'cafe', 'shopping', 'transport', 'health', 'other'];
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
-  groceries: '#0D7A53',
-  cafe: '#7CC39F',
-  shopping: '#14201A',
-  transport: '#9AA59E',
-  other: '#BCC6BF',
-  health: '#3F8F9B',
+  groceries: '#FF6A1A',
+  cafe: '#FFB547',
+  shopping: '#8B5CF6',
+  transport: '#3B5BFF',
+  other: '#B9B2D6',
+  health: '#14B8A6',
 };
 
 export interface Bill {
