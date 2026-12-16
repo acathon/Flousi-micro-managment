@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Browser } from '@capacitor/browser';
 import { IonContent, IonFooter, IonRefresher, IonRefresherContent } from '@ionic/angular';
 import { DealsService } from '../core/deals.service';
@@ -9,7 +10,7 @@ import { TabBar } from '../shared/tab-bar';
 
 @Component({
   selector: 'app-deals',
-  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, TabBar, Icon],
+  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, RouterLink, TabBar, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ion-content>
@@ -46,22 +47,25 @@ import { TabBar } from '../shared/tab-bar';
               <button class="chip" [attr.aria-pressed]="filter() === s" (click)="filter.set(s)">{{ s }}</button>
             }
           </div>
-          @for (c of catalogues(); track c.url) {
-            <button class="deal" (click)="open(c.url)">
-              @if (c.image && !broken().has(c.image)) {
-                <img class="thumb cover" [src]="c.image" alt="" loading="lazy" (error)="hide(c.image)" />
-              } @else {
-                <span class="mark">{{ mark(c) }}</span>
-              }
-              <span class="row-text">
-                <b>{{ c.title }}</b>
-                <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft)">
-                  {{ c.store_name }}
-                  <span class="badge" [class.urgent]="badge(c).urgent">{{ badge(c).text }}</span>
-                </span>
-              </span>
-              <app-icon name="chevron" [size]="18" [weight]="2.2" [flip]="true" style="color: var(--soft)" />
-            </button>
+          @for (g of groups(); track g.store) {
+            <section class="store-group" [attr.aria-label]="g.store">
+              <h2 class="store-head">{{ g.store }} <span class="muted">{{ g.items.length === 1 ? i.t('deals.countOne') : i.t('deals.count', { n: g.items.length }) }}</span></h2>
+              <div class="cover-grid">
+                @for (c of g.items; track c.url) {
+                  <a class="cover-tile" [routerLink]="['/catalogue', c.id]">
+                    <span class="cover-img">
+                      @if (c.image && !broken().has(c.image)) {
+                        <img [src]="c.image" alt="" loading="lazy" decoding="async" (error)="hide(c.image)" />
+                      } @else {
+                        <span class="mark">{{ mark(c) }}</span>
+                      }
+                      <span class="badge" [class.urgent]="badge(c).urgent">{{ badge(c).text }}</span>
+                    </span>
+                    <b class="clamp-2">{{ c.title }}</b>
+                  </a>
+                }
+              </div>
+            </section>
           } @empty {
             <p class="empty">{{ i.t('deals.empty') }}</p>
           }
@@ -112,6 +116,12 @@ export class DealsPage {
   protected readonly catalogues = computed(() =>
     (this.deals.data()?.catalogues ?? []).filter((c) => this.filter() === null || c.store_name === this.filter()),
   );
+  /** One section per store, in the order of its catalogue that ends soonest. */
+  protected readonly groups = computed(() => {
+    const groups = new Map<string, Catalogue[]>();
+    for (const c of this.catalogues()) groups.set(c.store_name, [...(groups.get(c.store_name) ?? []), c]);
+    return [...groups].map(([store, items]) => ({ store, items }));
+  });
   protected readonly updated = computed(() => {
     const at = this.deals.data()?.updated_at;
     if (!at) return '';

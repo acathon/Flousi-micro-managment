@@ -4,18 +4,18 @@ import { DEALS_URL } from '../config';
 import { dayKey, diffDays } from './dates';
 import { I18n } from './i18n.service';
 import { DealsSnapshot } from './models';
-import { fetchDeals } from './prefero';
+import { fetchCataloguePages, fetchDeals } from './prefero';
 import { WidgetBridge } from './widget-bridge';
 
 const CACHE_KEY = 'flousi-deals';
 /** Read prefero.tn again after this long (or on pull-to-refresh). Be gentle with their site. */
-const MAX_AGE_MS = 6 * 3_600_000;
+const MAX_AGE_MS = 3 * 3_600_000;
 
 export type DealsStatus = 'loading' | 'ready' | 'offline' | 'error';
 
 /**
- * Today's deals. First the copy GitHub makes twice a day (DEALS_URL); when it is missing or
- * not from today, the phone reads prefero.tn itself (prefero.ts). The last list is kept on
+ * Today's deals. First the copy GitHub makes several times a day (DEALS_URL); when it is missing or
+ * more than 3 hours old, the phone reads prefero.tn itself (prefero.ts). The last list is kept on
  * the phone, so the deals still show offline.
  */
 @Injectable({ providedIn: 'root' })
@@ -27,7 +27,7 @@ export class DealsService {
   readonly data = signal<DealsSnapshot | null>(null);
   private running: Promise<void> | null = null;
 
-  /** Uses the saved list while it is fresh (same day, under 6 h old), unless forced. */
+  /** Uses the saved list while it is fresh (same day, under 3 h old), unless forced. */
   load(force = false): Promise<void> {
     this.running ??= this.run(force).finally(() => (this.running = null));
     return this.running;
@@ -76,13 +76,32 @@ export class DealsService {
     } catch (err) {
       console.warn('shared deals not loaded', err);
     }
-    if (shared && dayKey(new Date(shared.updated_at)) === today) return shared;
+    // GitHub's copy is only taken while it is recent: catalogues often go up during the day
+    // (Aziza's new week appears around noon), so an early-morning copy would hide them.
+    if (shared && dayKey(new Date(shared.updated_at)) === today && Date.now() - new Date(shared.updated_at).getTime() < MAX_AGE_MS) {
+      return shared;
+    }
     try {
       return await fetchDeals(today, undefined, signal);
     } catch (err) {
       if (shared) return shared;
       throw err;
     }
+  }
+
+  private readonly pageCache = new Map<string, Promise<string[]>>();
+
+  /** The page pictures of one catalogue, read from prefero.tn on the phone (kept for this session). */
+  pages(url: string): Promise<string[]> {
+    let pages = this.pageCache.get(url);
+    if (!pages) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25_000);
+      pages = fetchCataloguePages(url, undefined, controller.signal).finally(() => clearTimeout(timeout));
+      pages.catch(() => this.pageCache.delete(url));
+      this.pageCache.set(url, pages);
+    }
+    return pages;
   }
 
   /** Days left counted from today; catalogues that have ended are dropped. */

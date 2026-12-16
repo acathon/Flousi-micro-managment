@@ -222,6 +222,41 @@ export function parseProducts(cards: Card[], limit = 120): ProductDeal[] {
     .slice(0, limit);
 }
 
+const PAGE_ALT = /[-–—]\s*Page\s+(\d+)\s*$/i;
+
+/** First address of a srcset ("a.jpg 1x, b.jpg 2x" → the largest). */
+function largestFromSrcset(srcset: string | null): string | null {
+  if (!srcset) return null;
+  const parts = srcset.split(',').map((p) => p.trim().split(/\s+/)).filter((p) => p[0]);
+  if (parts.length === 0) return null;
+  const width = (p: string[]) => Number.parseFloat(p[1] ?? '1') || 1;
+  return parts.reduce((best, p) => (width(p) > width(best) ? p : best))[0];
+}
+
+/**
+ * The page pictures of one catalogue, in order. prefero shows each page as an image whose
+ * alt text ends with "- Page N"; lazy images keep their address in data-src or srcset.
+ */
+export function parseCataloguePages(doc: Document): string[] {
+  const pages = new Map<number, string>();
+  for (const img of Array.from(doc.querySelectorAll('img[alt]'))) {
+    const match = PAGE_ALT.exec(img.getAttribute('alt') ?? '');
+    if (!match) continue;
+    const n = Number(match[1]);
+    if (pages.has(n)) continue;
+    const candidates = [
+      img.getAttribute('data-src'),
+      img.getAttribute('data-lazy-src'),
+      largestFromSrcset(img.getAttribute('data-srcset')),
+      largestFromSrcset(img.getAttribute('srcset')),
+      img.getAttribute('src'),
+    ];
+    const src = candidates.find((c): c is string => !!c && !c.startsWith('data:'));
+    if (src) pages.set(n, absolute(src));
+  }
+  return [...pages.entries()].sort((a, b) => a[0] - b[0]).map(([, src]) => src);
+}
+
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
 async function readPage(fetchFn: Fetch, url: string, signal?: AbortSignal): Promise<Document> {
@@ -245,4 +280,16 @@ export async function fetchDeals(
   }
   if (catalogues.length === 0 && products.length === 0) throw new Error('prefero.tn: nothing found on the pages');
   return { updated_at: new Date().toISOString(), source: 'prefero.tn', catalogues, products };
+}
+
+/** Downloads one catalogue page on prefero.tn and returns its page pictures, in order. */
+export async function fetchCataloguePages(
+  url: string,
+  fetchFn: Fetch = (u, init) => fetch(u, init),
+  signal?: AbortSignal,
+): Promise<string[]> {
+  if (!/^https:\/\/(www\.)?prefero\.tn\/catalogues\//i.test(url)) throw new Error(`not a prefero catalogue: ${url}`);
+  const pages = parseCataloguePages(await readPage(fetchFn, url.split('?')[0], signal));
+  if (pages.length === 0) throw new Error(`${url}: no pages found`);
+  return pages;
 }

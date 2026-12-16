@@ -48,14 +48,23 @@ describe('DealsService', () => {
     vi.unstubAllGlobals();
   });
 
-  it("uses GitHub's copy when it is from today, without going to prefero.tn", async () => {
-    serve(shared('2026-12-15T05:20:00Z'), true);
+  it("uses GitHub's copy when it is recent, without going to prefero.tn", async () => {
+    serve(shared('2026-12-15T08:20:00Z'), true);
     const deals = TestBed.inject(DealsService);
     await deals.load();
     expect(calls).toEqual([DEALS_URL]);
     expect(deals.status()).toBe('ready');
     // the Aziza catalogue ended yesterday: dropped; days left counted from today
     expect(deals.data()?.catalogues.map((c) => [c.store, c.days_left])).toEqual([['monoprix', 5]]);
+  });
+
+  it('reads prefero.tn itself when GitHub\'s copy is from this morning but over 3 hours old', async () => {
+    // a store can publish a new catalogue after GitHub's morning run
+    serve(shared('2026-12-15T05:20:00Z'), true);
+    const deals = TestBed.inject(DealsService);
+    await deals.load();
+    expect(calls).toContain(CATALOGUES_PAGE);
+    expect(deals.data()?.catalogues.map((c) => c.store)).toEqual(['mg']);
   });
 
   it('reads prefero.tn itself when GitHub only has an old copy', async () => {
@@ -76,7 +85,7 @@ describe('DealsService', () => {
   });
 
   it('keeps the saved list for a few hours instead of downloading again', async () => {
-    serve(shared('2026-12-15T05:20:00Z'), true);
+    serve(shared('2026-12-15T08:20:00Z'), true);
     const deals = TestBed.inject(DealsService);
     await deals.load();
     serve(null, false);
