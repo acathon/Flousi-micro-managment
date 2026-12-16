@@ -67,6 +67,11 @@ export class I18n {
     return this.format(day, { weekday: 'short' }).replace('.', '');
   }
 
+  /** "mercredi" / "الأربعاء" */
+  weekdayLong(day: string): string {
+    return this.format(day, { weekday: 'long' });
+  }
+
   /** "aujourd'hui", "hier" or a short date */
   relativeDay(day: string, today: string): string {
     if (day === today) return this.t('today.title');

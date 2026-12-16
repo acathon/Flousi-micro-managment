@@ -19,7 +19,7 @@ import { TabBar } from '../shared/tab-bar';
           <h2>{{ i.t('set.language') }}</h2>
           <div class="segment" role="radiogroup" [attr.aria-label]="i.t('set.language')">
             <button role="radio" [attr.aria-checked]="i.lang() === 'fr'" (click)="store.setLang('fr')">Français</button>
-            <button role="radio" [attr.aria-checked]="i.lang() === 'ar'" (click)="store.setLang('ar')" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif">العربية</button>
+            <button role="radio" [attr.aria-checked]="i.lang() === 'ar'" (click)="store.setLang('ar')" lang="ar">العربية</button>
             <button role="radio" [attr.aria-checked]="i.lang() === 'en'" (click)="store.setLang('en')">English</button>
           </div>
         </section>
@@ -31,7 +31,7 @@ import { TabBar } from '../shared/tab-bar';
             <a class="btn btn-outline" style="flex: none" routerLink="/setup">{{ i.t('set.edit') }}</a>
           </section>
           <section class="card" style="flex-direction: row; align-items: center; justify-content: space-between">
-            <span style="display: inline-flex; align-items: center; gap: 8px"><app-icon name="lock" style="color: var(--green)" />{{ i.t('set.saved') }}</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px"><app-icon name="piggy" style="color: var(--blue-deep)" />{{ i.t('set.saved') }}</span>
             <span><span class="num good" style="font-size: 20px; font-weight: 700">{{ i.dinars(store.saved()) }}</span> {{ i.currency }}</span>
           </section>
         }
@@ -43,7 +43,7 @@ import { TabBar } from '../shared/tab-bar';
         </section>
 
         @if (!confirming()) {
-          <button class="btn btn-ghost" style="flex: none; color: var(--amber)" (click)="confirming.set(true)">{{ i.t('set.reset') }}</button>
+          <button class="btn btn-ghost" style="flex: none; color: var(--careful)" (click)="confirming.set(true)">{{ i.t('set.reset') }}</button>
         } @else {
           <section class="card" role="alertdialog" [attr.aria-label]="i.t('set.reset')">
             <p style="margin: 0">{{ i.t('set.resetConfirm') }}</p>

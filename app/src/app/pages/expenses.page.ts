@@ -90,7 +90,7 @@ const CHART_H = 92;
               <h3 class="day-title">{{ g.label }} · <span class="num">{{ i.money(g.total) }}</span></h3>
               @for (e of g.items; track e.id) {
                 <div class="row">
-                  <span class="row-icon"><app-icon [name]="iconOf(e)" /></span>
+                  <span [class]="'row-icon cat-' + e.category"><app-icon [name]="iconOf(e)" /></span>
                   <span class="row-text">
                     <b>{{ titleOf(e) }}</b>
                     <small><span class="num">{{ e.time }}</span>@if (e.source === 'receipt') { · {{ i.t('today.scannedTag') }} }</small>

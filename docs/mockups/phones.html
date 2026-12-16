@@ -8,25 +8,27 @@
 <head>
 <meta charset="utf-8">
 <title>Flousi · mockup</title>
+<link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/rubik/index.css">
+<link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
 <style>
-  :root { --bezel: #0f1512; --ground: #e9efe9; --ink: #14201a; --soft: #5c6862; --green: #0d7a53; }
+  :root { --bezel: #1d1537; --ground: #fff6ec; --ink: #1d1537; --soft: #6e6884; --brand: #ff6a1a; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--ground); color: var(--ink); }
+  body { margin: 0; font-family: 'Rubik Variable', Rubik, system-ui, sans-serif; background: var(--ground); color: var(--ink); }
   .sheet { width: 1800px; padding: 72px 80px 88px; }
   header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
-  h1 { margin: 0; font-size: 64px; letter-spacing: -1.5px; }
-  h1 span { color: var(--green); }
+  h1 { margin: 0; font: 800 72px/1 'Bricolage Grotesque Variable', sans-serif; font-stretch: 88%; letter-spacing: -2px; }
+  h1 span { color: var(--brand); }
   header p { margin: 8px 0 0; font-size: 24px; color: var(--soft); max-width: 900px; line-height: 1.4; }
   .tags { display: flex; gap: 10px; }
-  .tags span { background: #fff; border-radius: 999px; padding: 10px 18px; font-size: 18px; font-weight: 600; }
+  .tags span { background: #fff; border-radius: 999px; padding: 10px 18px; font-size: 18px; font-weight: 600; box-shadow: 0 1px 2px rgba(29,21,55,.04), 0 12px 28px -14px rgba(166,60,5,.22); }
   .row { display: flex; gap: 48px; justify-content: center; align-items: flex-start; }
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
   figure:nth-child(even) { margin-top: 56px; }
   .phone { width: 360px; height: 778px; border-radius: 54px; background: var(--bezel); padding: 12px;
-           box-shadow: 0 30px 60px -20px rgba(20, 32, 26, .35), inset 0 0 0 2px #2a332e; position: relative; }
+           box-shadow: 0 34px 60px -22px rgba(166, 60, 5, .45), inset 0 0 0 2px #342b55; position: relative; }
   .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 44px; display: block; }
   .phone::after { content: ""; position: absolute; top: 24px; left: 50%; width: 14px; height: 14px; margin-left: -7px;
-                  border-radius: 50%; background: #050807; }
+                  border-radius: 50%; background: #0d0a1c; }
   figcaption { font-size: 22px; font-weight: 600; }
 </style>
 </head>
@@ -35,7 +37,7 @@
   <header>
     <div>
       <h1>Flousi<span>.</span></h1>
-      <p>Salaire, budget du jour, tickets scannés et bons plans des supermarchés tunisiens — tout reste sur le téléphone.</p>
+      <p>Salaire, budget du jour, coach, tickets scannés et bons plans des supermarchés tunisiens — tout reste sur le téléphone.</p>
     </div>
     <div class="tags"><span>Français</span><span>العربية</span><span>English</span></div>
   </header>
@@ -45,7 +47,7 @@
   const SCREENS = [
     ['today', "Aujourd'hui"],
     ['expenses', 'Dépenses du mois'],
-    ['deals', 'Bons plans'],
+    ['coach', 'Coach'],
     ['today-ar', 'En arabe (RTL)'],
   ];
   document.getElementById('row').innerHTML = SCREENS.map(([file, label]) =>

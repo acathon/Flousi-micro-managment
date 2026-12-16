@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonFooter } from '@ionic/angular';
+import { Coach } from '../core/coach';
 import { FlousiStore } from '../core/flousi.store';
 import { I18n } from '../core/i18n.service';
 import { Key } from '../core/i18n/fr';
@@ -36,7 +37,7 @@ const CHART_H = 64;
         }
 
         @if (store.snapshot(); as s) {
-          <section class="card today-card" [attr.aria-label]="i.t('today.budget')">
+          <section class="card hero today-card" [attr.aria-label]="i.t('today.budget')">
             <div class="ring" role="img" [attr.aria-label]="ringLabel()" [style.background]="ringBackground()">
               <div class="ring-hole">
                 <span class="num" [appCountUp]="abs(s.leftToday)" [countFormat]="money"></span>
@@ -47,7 +48,7 @@ const CHART_H = 64;
               <span class="strong">{{ i.t('today.title') }}</span>
               <div class="facts">
                 <span class="fact"><span><i class="dot track"></i>{{ i.t('today.spent') }}</span><span class="num">{{ i.money(s.spentToday) }}</span></span>
-                <span class="fact"><span><i class="dot" [style.background]="'var(--green)'"></i>{{ i.t('today.rest') }}</span><span class="num">{{ i.money(max0(s.leftToday)) }}</span></span>
+                <span class="fact"><span><i class="dot" style="background: var(--brand)"></i>{{ i.t('today.rest') }}</span><span class="num">{{ i.money(max0(s.leftToday)) }}</span></span>
                 <span class="fact total"><span>{{ i.t('today.budget') }}</span><span class="num">{{ i.money(s.dailyBudget) }}</span></span>
               </div>
               <span [class]="'status ' + s.status">
@@ -77,7 +78,7 @@ const CHART_H = 64;
             </div>
             <span class="small" style="display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2)">
               @if (s.daysCounted > 0) {
-                <app-icon name="check" [size]="15" [weight]="2.6" style="color: var(--green)" />
+                <app-icon name="check" [size]="15" [weight]="2.6" style="color: var(--ok)" />
                 <span><strong>{{ i.t('week.under', { a: s.daysUnder, b: s.daysCounted }) }}</strong> {{ i.t('week.underTail') }}</span>
               } @else {
                 {{ i.t('week.first') }}
@@ -91,19 +92,28 @@ const CHART_H = 64;
               <span class="small muted">{{ s.daysLeft === 1 ? i.t('salary.payTomorrow') : i.t('salary.payIn', { n: s.daysLeft }) }}</span>
             </div>
             <div class="split" role="img" [attr.aria-label]="splitLabel()">
-              <div [style.width.%]="splitPct().savings" style="background: var(--green)"></div>
-              <div [style.width.%]="splitPct().bills" style="background: var(--gray)"></div>
+              <div [style.width.%]="splitPct().savings" style="background: var(--blue)"></div>
+              <div [style.width.%]="splitPct().bills" style="background: var(--lavender)"></div>
               <div [style.width.%]="splitPct().spent" style="background: var(--ink)"></div>
-              <div style="background: var(--left)"></div>
+              <div style="background: var(--peach)"></div>
             </div>
             <div class="split-legend">
-              <span><i class="dot" style="background: var(--green)"></i><span class="label">{{ i.t('salary.savings') }}</span><span class="num">{{ i.dinars(s.split.savings) }}</span></span>
-              <span><i class="dot" style="background: var(--gray)"></i><span class="label">{{ i.t('salary.bills') }}</span><span class="num">{{ i.dinars(s.split.bills) }}</span></span>
+              <span><i class="dot" style="background: var(--blue)"></i><span class="label">{{ i.t('salary.savings') }}</span><span class="num">{{ i.dinars(s.split.savings) }}</span></span>
+              <span><i class="dot" style="background: var(--lavender)"></i><span class="label">{{ i.t('salary.bills') }}</span><span class="num">{{ i.dinars(s.split.bills) }}</span></span>
               <span><i class="dot" style="background: var(--ink)"></i><span class="label">{{ i.t('salary.spent') }}</span><span class="num">{{ i.dinars(s.split.spent) }}</span></span>
-              <span><i class="dot" style="background: var(--left); box-shadow: inset 0 0 0 1px #8fcbaa"></i><span class="label strong" style="color: var(--ink)">{{ i.t('salary.left') }}</span><span class="num good" style="font-weight: 700">{{ i.dinars(s.split.left) }}</span></span>
+              <span><i class="dot" style="background: var(--peach);"></i><span class="label strong" style="color: var(--ink)">{{ i.t('salary.left') }}</span><span class="num good" style="font-weight: 700">{{ i.dinars(s.split.left) }}</span></span>
             </div>
             <p class="divided">{{ paceText() }}</p>
           </section>
+
+          <a class="card coach-teaser" routerLink="/coach">
+            <span class="coach-badge"><app-icon name="spark" [size]="22" [weight]="2.2" /></span>
+            <span style="flex: 1; min-width: 0">
+              <b>{{ i.t('coach.teaser') }}</b>
+              <small>{{ coach.headline() }}</small>
+            </span>
+            <app-icon name="chevron" [size]="18" [weight]="2.2" [flip]="true" style="color: var(--soft)" />
+          </a>
 
           <div class="actions">
             <a class="btn btn-primary" routerLink="/add" [queryParams]="{ scan: 1 }"><app-icon name="scan" />{{ i.t('action.scan') }}</a>
@@ -114,7 +124,7 @@ const CHART_H = 64;
             <h2 class="section-title">{{ todayTitle() }}</h2>
             @for (e of store.todayExpenses(); track e.id) {
               <div class="row">
-                <span class="row-icon"><app-icon [name]="iconOf(e)" /></span>
+                <span [class]="'row-icon cat-' + e.category"><app-icon [name]="iconOf(e)" /></span>
                 <span class="row-text">
                   <b>{{ titleOf(e) }}</b>
                   <small><span class="num">{{ e.time }}</span>@if (e.source === 'receipt') { · {{ i.t('today.scannedTag') }} }</small>
@@ -132,6 +142,7 @@ const CHART_H = 64;
 export class TodayPage {
   protected readonly store = inject(FlousiStore);
   protected readonly i = inject(I18n);
+  protected readonly coach = inject(Coach);
   protected readonly chartHeight = CHART_H;
   protected readonly money = (n: number) => this.i.money(n);
   protected readonly abs = Math.abs;
@@ -142,9 +153,9 @@ export class TodayPage {
   protected readonly ringBackground = computed(() => {
     const s = this.store.snapshot();
     if (!s) return '';
-    if (s.leftToday < 0) return 'conic-gradient(var(--amber) 0deg 360deg)';
+    if (s.leftToday < 0) return 'conic-gradient(var(--over-strong) 0deg 360deg)';
     const pct = s.dailyBudget > 0 ? (s.leftToday / s.dailyBudget) * 100 : 0;
-    return `conic-gradient(var(--green) 0% ${pct}%, var(--track) ${pct}% 100%)`;
+    return `conic-gradient(var(--brand) 0% ${pct}%, rgba(255, 255, 255, 0.12) ${pct}% 100%)`;
   });
 
   protected readonly ringLabel = computed(() => {

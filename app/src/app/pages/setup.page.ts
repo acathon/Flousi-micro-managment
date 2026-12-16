@@ -32,7 +32,7 @@ function defaultPayday(today: string): string {
       <form class="page" (submit)="$event.preventDefault(); submit()" novalidate>
         <div class="segment" role="radiogroup" aria-label="Langue / اللغة / Language">
           <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'fr'" (click)="store.setLang('fr')">Français</button>
-          <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'ar'" (click)="store.setLang('ar')" lang="ar" style="font-family: 'IBM Plex Sans Arabic', sans-serif">العربية</button>
+          <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'ar'" (click)="store.setLang('ar')" lang="ar">العربية</button>
           <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'en'" (click)="store.setLang('en')">English</button>
         </div>
 

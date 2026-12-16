@@ -39,7 +39,7 @@ import { TabBar } from '../shared/tab-bar';
         } @else if (!deals.data()) {
           <p class="empty" role="status">{{ i.t('deals.loading') }}</p>
         } @else if (tab() === 'cat') {
-          <div class="tip"><app-icon name="bulb" style="color: var(--green-dark); margin-top: 1px" />{{ i.t('deals.tip') }}</div>
+          <div class="tip"><app-icon name="bulb" style="color: var(--brand-deep); margin-top: 1px" />{{ i.t('deals.tip') }}</div>
           <div class="chips scroll" role="group" [attr.aria-label]="i.t('deals.catalogues')">
             <button class="chip" [attr.aria-pressed]="filter() === null" (click)="filter.set(null)">{{ i.t('deals.all') }}</button>
             @for (s of stores(); track s) {
@@ -60,7 +60,7 @@ import { TabBar } from '../shared/tab-bar';
                   <span class="badge" [class.urgent]="badge(c).urgent">{{ badge(c).text }}</span>
                 </span>
               </span>
-              <app-icon name="chevron" [size]="18" [weight]="2.2" [flip]="true" style="color: #8c978f" />
+              <app-icon name="chevron" [size]="18" [weight]="2.2" [flip]="true" style="color: var(--soft)" />
             </button>
           } @empty {
             <p class="empty">{{ i.t('deals.empty') }}</p>

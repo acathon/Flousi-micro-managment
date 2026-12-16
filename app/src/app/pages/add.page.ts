@@ -42,7 +42,7 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
             {{ i.t('add.amount') }}
             <span style="display: inline-flex; align-items: baseline; gap: 6px">
               <input class="num" inputmode="decimal" autocomplete="off" placeholder="0,000" [value]="amountText()" (input)="amountText.set(value($event))"
-                style="width: 150px; border: 0; outline: none; text-align: end; font: 700 28px Inter, sans-serif; color: var(--ink); background: transparent; letter-spacing: -0.5px" />
+                style="width: 150px; border: 0; outline: none; text-align: end; font: 700 34px var(--font-num); color: var(--ink); background: transparent; letter-spacing: -0.5px" />
               <span class="strong">{{ i.currency }}</span>
             </span>
           </label>
@@ -55,7 +55,7 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
             <span style="font-size: 15px; color: var(--soft)">{{ i.t('add.category') }}</span>
             <div class="chips" role="radiogroup" [attr.aria-label]="i.t('add.category')">
               @for (c of categories; track c) {
-                <button type="button" class="chip green" role="radio" [attr.aria-checked]="category() === c" (click)="category.set(c)">
+                <button type="button" class="chip brand" role="radio" [attr.aria-checked]="category() === c" (click)="category.set(c)">
                   <app-icon [name]="icons[c]" [size]="16" />{{ i.t(catKey(c)) }}
                 </button>
               }
