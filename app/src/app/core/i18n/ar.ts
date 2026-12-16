@@ -2,7 +2,7 @@ import type { Key } from './fr';
 
 export const ar: Record<Key, string> = {
   'nav.today': 'اليوم',
-  'nav.expenses': 'المصاريف',
+  'nav.expenses': 'شهري',
   'nav.add': 'إضافة مصروف',
   'nav.deals': 'العروض',
   'nav.settings': 'الإعدادات',
@@ -92,15 +92,16 @@ export const ar: Record<Key, string> = {
   'add.back': 'رجوع',
   'add.invalid': 'مبلغ غير صحيح',
 
-  'exp.title': 'المصاريف',
+  'exp.title': 'هذا الشهر',
   'exp.spentMonth': 'صرفت هذا الشهر',
   'exp.of': 'من {n} د.ت',
   'exp.byCategory': 'حسب الصنف',
+  'exp.daily': 'يوما بيوم',
   'exp.thisMonth': 'د.ت هذا الشهر',
   'exp.ofAll': '{p} من المصاريف',
   'exp.under': 'ضمن الميزانية',
   'exp.above': 'فوق الميزانية',
-  'exp.perDay': '{n} د.ت في اليوم',
+  'exp.perDay': 'المعدل المخطط {n} د.ت/يوم',
   'exp.list': 'كل المصاريف',
   'exp.empty': 'لا مصاريف بعد هذا الشهر.',
   'exp.delete': 'حذف {what}',
