@@ -6,13 +6,12 @@
 
 ## In this version
 
-- **New look:** the Mandarine Pop design, a new app icon, splash screen and widget colours.
-- **Coach:** your streak of days within budget, tips from your spending and a small daily challenge, all worked out on the phone.
-- **Today:** your daily budget until payday, the last 7 days, and how your salary is split.
-- **Receipts:** scan a supermarket receipt and the total, store and date are read on the phone.
-- **Expenses:** spending by category, with a donut chart.
-- **Bons plans:** today's supermarket catalogues and best discounts. GitHub refreshes them several times a day, and the phone reads prefero.tn itself if that copy is late.
-- **Widgets:** Aujourd'hui (2×1 to 4×2), Mois, Bons plans and Épargne.
-- French, Arabic and English. No account, and your data never leaves the phone.
+- **New colours:** Pop électrique, with electric blue, night blue, lime and violet. New app icon, splash screen and widget colours.
+- **Simpler screens:** each screen answers one question, and totals are in whole dinars. Each expense keeps its millimes.
+- **Today:** what you can still spend today, today's expenses and a line to the Coach.
+- **My month:** how your salary is split, a calendar of your spending day by day (red above the planned average), and the donut by category.
+- **Catalogues:** each store's catalogues as covers, and every page of a catalogue in a grid with a full-screen viewer.
+- **Bons plans:** the shared copy is refreshed five times a day, and the phone reads prefero.tn itself when that copy is more than 3 hours old, so new catalogues such as Aziza's show up sooner.
+- **Coach, receipts and widgets** work as before. French, Arabic and English. No account, and your data never leaves the phone.
 
 If this build was made before the signing key was set up (see the README), installing a later version means uninstalling this one first.
