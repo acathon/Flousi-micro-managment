@@ -58,6 +58,10 @@ export class Coach {
         const day = i.weekdayLong(x.weekday);
         return { icon: 'calendar', tone: 'violet', title: i.t('coach.busy.t', { day: day.charAt(0).toUpperCase() + day.slice(1) }), text: i.t('coach.busy.p', { n: i.dinars(x.average) }) };
       }
+      case 'unusual': {
+        const cat = i.t(`cat.${x.id}` as Key);
+        return { icon: 'flame', tone: 'over', title: i.t('coach.unusual.t', { cat }), text: i.t('coach.unusual.p', { a: i.dinars(x.thisWeek), b: i.dinars(x.usual) }) };
+      }
       case 'saveMore':
         return { icon: 'piggy', tone: 'blue', title: i.t('coach.save.t'), text: i.t('coach.save.p', { n: i.dinars(x.amount) }) };
     }

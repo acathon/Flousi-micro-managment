@@ -1,6 +1,6 @@
 import { addDays } from './dates';
 import { computeSnapshot, rollover, totalSaved } from './budget';
-import { AppData, Expense, Plan } from './models';
+import { AppData, EMPTY_DATA, Expense, Plan } from './models';
 
 const plan: Plan = {
   salary: 2400,
@@ -95,8 +95,24 @@ describe('computeSnapshot', () => {
   });
 });
 
+describe('money put aside for goals', () => {
+  const moves = [
+    { id: 'm1', fundId: 'xbox', amount: 30, day: '2026-12-10', source: 'manual' as const, fromBudget: true },
+    { id: 'm2', fundId: 'xbox', amount: 5, day: '2026-12-15', source: 'challenge' as const, fromBudget: true },
+    { id: 'm3', fundId: 'xbox', amount: 100, day: '2026-12-12', source: 'manual' as const, fromBudget: false },
+  ];
+  const snap = computeSnapshot(plan, expenses, '2026-12-15', moves);
+
+  it('takes it from the budget only when it came from the budget', () => {
+    expect(snap.putAside).toBe(35);
+    expect(snap.dailyBudget).toBe(39.5);
+    expect(snap.leftToday).toBe(13.25);
+    expect(snap.split.savings).toBe(275);
+  });
+});
+
 describe('rollover', () => {
-  const data: AppData = { version: 1, lang: 'fr', plan, expenses, history: [] };
+  const data: AppData = { ...EMPTY_DATA, plan, expenses };
 
   it('does nothing before payday', () => {
     expect(rollover(data, '2026-12-24')).toBe(data);

@@ -52,15 +52,80 @@ export interface PastCycle {
   leftover: number;
 }
 
+export type GoalKind = 'car' | 'console' | 'phone' | 'travel' | 'home' | 'other';
+
+export const GOAL_KINDS: GoalKind[] = ['car', 'console', 'phone', 'travel', 'home', 'other'];
+
+/** Something to buy: an Xbox, a used car. Its money comes from moves (GoalMove). */
+export interface Goal {
+  id: string;
+  name: string;
+  kind: GoalKind;
+  /** price to reach, DT */
+  target: number;
+  /** optional date to have it by, YYYY-MM-DD; without it Flousi aims for the earliest date */
+  deadline?: string;
+  createdAt: string;
+  /** words to look for in the deals, e.g. "xbox series" */
+  watch?: string;
+  /** cheapest matching deal seen so far */
+  best?: { price: number; name: string; url: string; day: string };
+  done?: boolean;
+}
+
+export type SeasonId = 'ramadan' | 'aid' | 'rentree' | 'ete';
+
+export const SEASONS: SeasonId[] = ['ramadan', 'aid', 'rentree', 'ete'];
+
+export interface SeasonFund {
+  id: SeasonId;
+  on: boolean;
+  /** what the season costs on top of a normal month, DT */
+  target: number;
+}
+
+/**
+ * Money put aside for a goal or a season fund. fundId is a goal id or "season:<id>".
+ * fromBudget: taken from this month's spending money (round-ups, a won challenge), so it
+ * lowers the daily budget; otherwise it comes from savings already set aside.
+ */
+export interface GoalMove {
+  id: string;
+  fundId: string;
+  amount: number;
+  day: string;
+  source: 'manual' | 'plan' | 'roundup' | 'challenge';
+  fromBudget: boolean;
+}
+
+export interface RoundUp {
+  on: boolean;
+  fundId: string | null;
+}
+
 export interface AppData {
   version: 1;
   lang: Lang;
   plan: Plan | null;
   expenses: Expense[];
   history: PastCycle[];
+  goals: Goal[];
+  seasons: SeasonFund[];
+  moves: GoalMove[];
+  roundUp: RoundUp;
 }
 
-export const EMPTY_DATA: AppData = { version: 1, lang: 'fr', plan: null, expenses: [], history: [] };
+export const EMPTY_DATA: AppData = {
+  version: 1,
+  lang: 'fr',
+  plan: null,
+  expenses: [],
+  history: [],
+  goals: [],
+  seasons: [],
+  moves: [],
+  roundUp: { on: false, fundId: null },
+};
 
 export interface Catalogue {
   id: string;

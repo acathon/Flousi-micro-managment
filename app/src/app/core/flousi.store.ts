@@ -1,10 +1,12 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { computeSnapshot, inCycle, rollover, Snapshot, totalSaved } from './budget';
-import { dayKey, timeKey } from './dates';
+import { computeSnapshot, inCycle, rollover, savingsOf, Snapshot, totalSaved } from './budget';
+import { addDays as addDaysKey, dayKey, timeKey } from './dates';
 import { I18n } from './i18n.service';
 import { round3 } from './money';
-import { AppData, CategoryId, CATEGORY_COLORS, EMPTY_DATA, Expense, Lang, Plan } from './models';
+import { cheapestMatch, planFunds, roundUpOf } from './goals';
+import { AppData, CategoryId, CATEGORY_COLORS, EMPTY_DATA, Expense, Goal, GoalMove, Lang, Plan, ProductDeal, RoundUp, SeasonFund, SeasonId } from './models';
+import { seasonView } from './seasons';
 import { WidgetBridge } from './widget-bridge';
 
 const STORAGE_KEY = 'flousi-data';
@@ -34,7 +36,7 @@ export class FlousiStore {
   readonly plan = computed(() => this.data().plan);
   readonly snapshot = computed<Snapshot | null>(() => {
     const plan = this.plan();
-    return plan ? computeSnapshot(plan, this.data().expenses, this.today()) : null;
+    return plan ? computeSnapshot(plan, this.data().expenses, this.today(), this.data().moves) : null;
   });
   readonly cycleExpenses = computed(() => {
     const plan = this.plan();
@@ -51,6 +53,7 @@ export class FlousiStore {
     try {
       const { value } = await Preferences.get({ key: STORAGE_KEY });
       if (value) data = { ...EMPTY_DATA, ...JSON.parse(value) };
+      data = { ...data, roundUp: { ...EMPTY_DATA.roundUp, ...data.roundUp } };
     } catch (err) {
       console.error('could not read saved data', err);
     }
@@ -71,7 +74,7 @@ export class FlousiStore {
     const rolled = rollover(this.data(), this.today());
     if (rolled !== this.data()) {
       this.newCycle.set(true);
-      await this.commit(rolled);
+      await this.commit(this.shareSavings(rolled));
     } else if (before !== this.today()) {
       this.publishWidget();
     }
@@ -86,6 +89,92 @@ export class FlousiStore {
     await this.commit({ ...this.data(), lang });
   }
 
+  /**
+   * Salary day: share the money set aside between the season funds and the goals (goals.ts),
+   * as moves dated the first day of the new salary month.
+   */
+  private shareSavings(data: AppData): AppData {
+    if (!data.plan) return data;
+    const day = data.plan.cycleStart;
+    if (data.moves.some((m) => m.source === 'plan' && m.day === day)) return data;
+    const funds = fundsOf(data, day);
+    if (funds.length === 0) return data;
+    const plans = planFunds(funds, savingsOf(data.plan), day);
+    const moves: GoalMove[] = plans
+      .filter((p) => p.nextShare > 0)
+      .map((p) => ({ id: crypto.randomUUID(), fundId: p.id, amount: p.nextShare, day, source: 'plan', fromBudget: false }));
+    return { ...data, moves: [...data.moves, ...moves] };
+  }
+
+  async addGoal(goal: Omit<Goal, 'id' | 'createdAt'>, alreadySaved = 0): Promise<Goal> {
+    const created: Goal = { ...goal, id: crypto.randomUUID(), createdAt: this.today() };
+    const moves = alreadySaved > 0 ? [this.move(created.id, alreadySaved, 'manual', false)] : [];
+    await this.commit({ ...this.data(), goals: [...this.data().goals, created], moves: [...this.data().moves, ...moves] });
+    return created;
+  }
+
+  async updateGoal(goal: Goal): Promise<void> {
+    await this.commit({ ...this.data(), goals: this.data().goals.map((g) => (g.id === goal.id ? goal : g)) });
+  }
+
+  async removeGoal(id: string): Promise<void> {
+    const d = this.data();
+    await this.commit({
+      ...d,
+      goals: d.goals.filter((g) => g.id !== id),
+      moves: d.moves.filter((m) => m.fundId !== id),
+      roundUp: d.roundUp.fundId === id ? { on: false, fundId: null } : d.roundUp,
+    });
+  }
+
+  /** Move goal `id` one place up or down: the order decides which goal is finished first. */
+  async moveGoal(id: string, by: -1 | 1): Promise<void> {
+    const goals = [...this.data().goals];
+    const i = goals.findIndex((g) => g.id === id);
+    const j = i + by;
+    if (i < 0 || j < 0 || j >= goals.length) return;
+    [goals[i], goals[j]] = [goals[j], goals[i]];
+    await this.commit({ ...this.data(), goals });
+  }
+
+  async putAside(fundId: string, amount: number, source: GoalMove['source'], fromBudget: boolean): Promise<void> {
+    if (amount <= 0) return;
+    await this.commit({ ...this.data(), moves: [...this.data().moves, this.move(fundId, amount, source, fromBudget)] });
+  }
+
+  async setSeason(id: SeasonId, change: Partial<SeasonFund>): Promise<void> {
+    const seasons = [...this.data().seasons];
+    const i = seasons.findIndex((x) => x.id === id);
+    const next = { ...(i >= 0 ? seasons[i] : { id, on: false, target: 0 }), ...change };
+    if (i >= 0) seasons[i] = next;
+    else seasons.push(next);
+    await this.commit({ ...this.data(), seasons });
+  }
+
+  async setRoundUp(roundUp: RoundUp): Promise<void> {
+    await this.commit({ ...this.data(), roundUp });
+  }
+
+  /** Keeps each goal's cheapest matching deal (from today's deals list). */
+  async watchDeals(products: ProductDeal[]): Promise<void> {
+    const today = this.today();
+    let changed = false;
+    const goals = this.data().goals.map((g) => {
+      if (!g.watch || g.done) return g;
+      const hit = cheapestMatch(g.watch, products);
+      if (!hit) return g;
+      const stale = !g.best || g.best.day < addDaysKey(today, -30);
+      if (!stale && g.best && hit.price >= g.best.price) return g;
+      changed = true;
+      return { ...g, best: { price: hit.price, name: hit.name, url: hit.url, day: today } };
+    });
+    if (changed) await this.commit({ ...this.data(), goals });
+  }
+
+  private move(fundId: string, amount: number, source: GoalMove['source'], fromBudget: boolean): GoalMove {
+    return { id: crypto.randomUUID(), fundId, amount: round3(amount), day: this.today(), source, fromBudget };
+  }
+
   async addExpense(input: NewExpense): Promise<Expense> {
     const now = new Date();
     const expense: Expense = {
@@ -98,7 +187,11 @@ export class FlousiStore {
       note: input.note?.trim() || undefined,
       source: input.source,
     };
-    await this.commit({ ...this.data(), expenses: [...this.data().expenses, expense] });
+    const moves = [...this.data().moves];
+    const ru = this.data().roundUp;
+    const extra = roundUpOf(expense.amount);
+    if (ru.on && ru.fundId && extra > 0 && expense.day === this.today()) moves.push(this.move(ru.fundId, extra, 'roundup', true));
+    await this.commit({ ...this.data(), expenses: [...this.data().expenses, expense], moves });
     return expense;
   }
 
@@ -163,4 +256,25 @@ export class FlousiStore {
       addLabel: i.t('action.add'),
     });
   }
+}
+
+/**
+ * The funds to share savings between: the season funds switched on (deadline = the season's
+ * start) and the open goals, in the user's order.
+ */
+export function fundsOf(data: AppData, today: string): { id: string; target: number; saved: number; deadline?: string }[] {
+  const seasons = data.seasons
+    .filter((x) => x.on && x.target > 0)
+    .map((x) => seasonView(x, data.moves, today))
+    .filter((v) => !v.now)
+    .map((v) => ({ id: `season:${v.id}`, target: v.target, saved: v.saved, deadline: v.start }));
+  const goals = data.goals
+    .filter((g) => !g.done)
+    .map((g) => ({
+      id: g.id,
+      target: g.target,
+      saved: round3(data.moves.filter((m) => m.fundId === g.id).reduce((s, m) => s + m.amount, 0)),
+      deadline: g.deadline,
+    }));
+  return [...seasons, ...goals];
 }

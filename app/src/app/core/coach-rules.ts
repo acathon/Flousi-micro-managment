@@ -16,7 +16,8 @@ export type Insight =
   | { kind: 'topCategory'; id: CategoryId; share: number; amount: number }
   | { kind: 'weekTrend'; change: number; thisWeek: number; lastWeek: number }
   | { kind: 'busyDay'; weekday: string; average: number }
-  | { kind: 'saveMore'; amount: number };
+  | { kind: 'saveMore'; amount: number }
+  | { kind: 'unusual'; id: CategoryId; thisWeek: number; usual: number };
 
 export interface Challenge {
   /** spend at most this today (rounded down to the dinar) */
@@ -85,6 +86,9 @@ export function coachReport(plan: Plan, expenses: Expense[], today: string, snap
     }
   }
 
+  const odd = unusualCategory(expenses, today);
+  if (odd) insights.push({ kind: 'unusual', ...odd });
+
   if (snap.projection > 20) insights.push({ kind: 'saveMore', amount: Math.floor(snap.projection / 2 / 5) * 5 });
 
   // Today's challenge: 15 % under today's budget, if there is still room today.
@@ -93,4 +97,34 @@ export function coachReport(plan: Plan, expenses: Expense[], today: string, snap
   if (cap > 0 && snap.spentToday < cap) challenge = { cap, gain: round3(snap.dailyBudget - cap) };
 
   return { streak, streakCount, insights, challenge };
+}
+
+/**
+ * A category that is far above its usual week: this week's total (the last 7 days) compared with
+ * the weeks before it (up to 8). Flags it when it is at least 1.5 standard deviations above the
+ * mean (z-score), at least 10 DT above it, and there are 4 or more weeks to compare.
+ */
+export function unusualCategory(expenses: Expense[], today: string): { id: CategoryId; thisWeek: number; usual: number } | null {
+  const weekOf = (day: string) => Math.floor(diffDays(today, day) / 7); // 0 = the last 7 days
+  const first = expenses.reduce<string | null>((m, e) => (!m || e.day < m ? e.day : m), null);
+  if (!first) return null;
+  const weeks = Math.min(8, weekOf(first));
+  if (weeks < 4) return null;
+  let best: { id: CategoryId; thisWeek: number; usual: number; z: number } | null = null;
+  for (const id of ['groceries', 'cafe', 'shopping', 'transport', 'health', 'other'] as CategoryId[]) {
+    const totals = new Array(weeks + 1).fill(0);
+    for (const e of expenses) {
+      if (e.category !== id || e.day > today) continue;
+      const w = weekOf(e.day);
+      if (w <= weeks) totals[w] += e.amount;
+    }
+    const past = totals.slice(1);
+    const mean = past.reduce((a, b) => a + b, 0) / past.length;
+    const sd = Math.sqrt(past.reduce((a, b) => a + (b - mean) ** 2, 0) / past.length);
+    const now = totals[0];
+    if (sd <= 0 || now - mean < 10) continue;
+    const z = (now - mean) / sd;
+    if (z >= 1.5 && (!best || z > best.z)) best = { id, thisWeek: round3(now), usual: round3(mean), z };
+  }
+  return best && { id: best.id, thisWeek: best.thisWeek, usual: best.usual };
 }

@@ -6,12 +6,13 @@
 
 ## In this version
 
-- **New colours:** Pop électrique, with electric blue, night blue, lime and violet. New app icon, splash screen and widget colours.
-- **Simpler screens:** each screen answers one question, and totals are in whole dinars. Each expense keeps its millimes.
-- **Today:** what you can still spend today, today's expenses and a line to the Coach.
-- **My month:** how your salary is split, a calendar of your spending day by day (red above the planned average), and the donut by category.
-- **Catalogues:** each store's catalogues as covers, and every page of a catalogue in a grid with a full-screen viewer.
-- **Bons plans:** the shared copy is refreshed five times a day, and the phone reads prefero.tn itself when that copy is more than 3 hours old, so new catalogues such as Aziza's show up sooner.
-- **Coach, receipts and widgets** work as before. French, Arabic and English. No account, and your data never leaves the phone.
+- **Goals tab:** say what you want to buy (a console, a car down payment, a trip). Flousi shares your monthly savings between your goals, shows the month each one is ready, and suggests small cuts to get there sooner.
+- **Season funds:** Ramadan, Eid al-Adha, back to school and summer, dated with the Hijri calendar. Last year's extra spending is offered as a target.
+- **Price watch:** give a goal a few words and Flousi shows the lowest price it finds in the deals.
+- **Real cost of a car:** credit, fuel, vignette 2026 and insurance, checked against the Tunisian rules (legal rate limit, bank practice on down payment and length, voiture populaire). Sources are listed on the screen.
+- **Jam3iya simulator:** when you take the pot, and what an early turn saves compared with a bank loan.
+- **Round-up and challenges:** each expense can be rounded up to the dinar for a goal, and the coach's daily challenge can put its gain aside.
+- **Settings** moves from the tab bar to a button on Today.
+- French, Arabic and English. No account, and your data never leaves the phone.
 
 If this build was made before the signing key was set up (see the README), installing a later version means uninstalling this one first.

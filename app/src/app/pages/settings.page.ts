@@ -13,7 +13,10 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head"><h1>{{ i.t('set.title') }}</h1></header>
+        <header class="page-head" style="justify-content: flex-start">
+          <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('coach.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
+          <h1>{{ i.t('set.title') }}</h1>
+        </header>
 
         <section class="card" [attr.aria-label]="i.t('set.language')">
           <h2>{{ i.t('set.language') }}</h2>
@@ -55,7 +58,7 @@ import { TabBar } from '../shared/tab-bar';
         }
       </div>
     </ion-content>
-    <ion-footer><app-tab-bar active="settings" /></ion-footer>
+    <ion-footer><app-tab-bar active="none" /></ion-footer>
   `,
 })
 export class SettingsPage {
