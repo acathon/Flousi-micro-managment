@@ -1,4 +1,4 @@
-import { CATALOGUES_PAGE, DISCOUNTS_PAGE, fetchDeals, parseCatalogues, parseMoney, parseProducts, readCards } from './prefero';
+import { CATALOGUES_PAGE, DISCOUNTS_PAGE, fetchCataloguePages, fetchDeals, parseCatalogues, parseCataloguePages, parseMoney, parseProducts, readCards } from './prefero';
 
 // Texts copied from prefero.tn on 15 Dec 2026, in the shape of its pages.
 const CATALOGUES_HTML = `
@@ -190,5 +190,42 @@ describe('fetchDeals', () => {
 
   it('fails when the pages no longer hold any deal', async () => {
     await expect(fetchDeals(TODAY, () => page('<p>maintenance</p>'))).rejects.toThrow('nothing found');
+  });
+});
+
+const CATALOGUE_HTML = `
+<main>
+  <img alt="Carrefour" src="https://media.prefero.tn/logos/carrefour.png">
+  <img alt="Catalogue Carrefour Recettes été 2026 - Page 2" src="data:image/gif;base64,R0lGOD" data-src="https://media.prefero.tn/cat/789/p2.webp">
+  <img alt="Catalogue Carrefour Recettes été 2026 - Page 1" src="https://media.prefero.tn/cat/789/p1.webp">
+  <div class="ad"><img alt="Publicité" src="/ads/a.png"></div>
+  <img alt="Catalogue Carrefour Recettes été 2026 - Page 3" srcset="/cat/789/p3-400.webp 400w, /cat/789/p3-1200.webp 1200w">
+  <img alt="Catalogue Carrefour Recettes été 2026 - Page 1" src="https://media.prefero.tn/cat/789/p1-copy.webp">
+</main>`;
+
+describe('catalogue pages', () => {
+  it('lists the page pictures in order, skipping logos, ads and placeholders', () => {
+    expect(parseCataloguePages(doc(CATALOGUE_HTML))).toEqual([
+      'https://media.prefero.tn/cat/789/p1.webp',
+      'https://media.prefero.tn/cat/789/p2.webp',
+      'https://www.prefero.tn/cat/789/p3-1200.webp',
+    ]);
+  });
+
+  it('reads the catalogue without its page number and only on prefero', async () => {
+    const asked: string[] = [];
+    const fetchFn = async (url: string) => {
+      asked.push(url);
+      return new Response(CATALOGUE_HTML, { status: 200 });
+    };
+    const pages = await fetchCataloguePages('https://www.prefero.tn/catalogues/carrefour/recettes-789?pageId=3', fetchFn);
+    expect(pages).toHaveLength(3);
+    expect(asked).toEqual(['https://www.prefero.tn/catalogues/carrefour/recettes-789']);
+    await expect(fetchCataloguePages('https://example.com/catalogues/x', fetchFn)).rejects.toThrow();
+  });
+
+  it('fails when the page shows no catalogue pages', async () => {
+    const fetchFn = async () => new Response('<p>nothing</p>', { status: 200 });
+    await expect(fetchCataloguePages('https://www.prefero.tn/catalogues/aziza/x-823', fetchFn)).rejects.toThrow();
   });
 });
