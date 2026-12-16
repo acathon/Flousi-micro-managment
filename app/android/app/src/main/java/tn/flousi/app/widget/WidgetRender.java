@@ -61,7 +61,7 @@ final class WidgetRender {
         paint.setStrokeWidth(stroke);
         RectF box = new RectF(stroke / 2, stroke / 2, size - stroke / 2, size - stroke / 2);
 
-        paint.setColor(isNight(context) ? Color.parseColor("#342B55") : Color.parseColor("#F3E7DA"));
+        paint.setColor(isNight(context) ? Color.parseColor("#2A3060") : Color.parseColor("#E9ECFB"));
         canvas.drawArc(box, 0, 360, false, paint);
 
         float start = -90;
@@ -76,8 +76,8 @@ final class WidgetRender {
                 continue;
             }
             int fallback = Color.GRAY;
-            int col = color(c.optString("color", "#B9B2D6"), fallback);
-            if (isNight(context) && col == Color.parseColor("#1D1537")) col = Color.parseColor("#E7E3F5");
+            int col = color(c.optString("color", "#B6BBD8"), fallback);
+            if (isNight(context) && col == Color.parseColor("#11163A")) col = Color.parseColor("#E3E6F7");
             paint.setColor(col);
             canvas.drawArc(box, start, sweep - gap, false, paint);
             start += sweep;

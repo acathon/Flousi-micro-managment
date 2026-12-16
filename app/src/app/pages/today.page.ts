@@ -104,7 +104,7 @@ export class TodayPage {
     if (!s) return '';
     if (s.leftToday < 0) return 'conic-gradient(var(--over-strong) 0deg 360deg)';
     const pct = s.dailyBudget > 0 ? (s.leftToday / s.dailyBudget) * 100 : 0;
-    return `conic-gradient(var(--brand) 0% ${pct}%, rgba(255, 255, 255, 0.12) ${pct}% 100%)`;
+    return `conic-gradient(var(--lime) 0% ${pct}%, rgba(255, 255, 255, 0.22) ${pct}% 100%)`;
   });
 
   protected readonly ringLabel = computed(() => {

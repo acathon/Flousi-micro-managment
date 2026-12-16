@@ -2,20 +2,20 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Flousi — Mandarine Pop</title>
+<title>Flousi — Pop électrique</title>
 <!-- Fonts come from the app's npm packages: run npm ci in app/ first. -->
 <link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/rubik/index.css">
 <link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
 <style>
-  :root { --ink:#1D1537; --brand:#FF6A1A; --ground:#FFF6EC; --blue:#3B5BFF; --lime:#C8F169; --soft:#6E6884;
-    --shadow-card: 0 1px 2px rgba(29,21,55,.04), 0 12px 28px -14px rgba(166,60,5,.22);
-    --shadow-ink: 0 2px 6px rgba(29,21,55,.18), 0 22px 40px -18px rgba(29,21,55,.6);
-    --shadow-brand: 0 10px 22px -8px rgba(255,106,26,.6), inset 0 -3px 0 rgba(29,21,55,.1); }
+  :root { --ink:#11163A; --brand:#3B5BFF; --ground:#F3F5FF; --blue:#3B5BFF; --lime:#C8F169; --soft:#646A8F;
+    --shadow-card: 0 1px 2px rgba(17,22,58,.04), 0 12px 28px -14px rgba(42,63,209,.22);
+    --shadow-ink: 0 2px 6px rgba(17,22,58,.18), 0 22px 40px -18px rgba(17,22,58,.6);
+    --shadow-brand: 0 10px 22px -8px rgba(59,91,255,.6), inset 0 -3px 0 rgba(17,22,58,.1); }
   * { box-sizing: border-box; }
   body { margin: 0; width: 1600px; background: var(--ground); color: var(--ink); font-family: 'Rubik Variable', sans-serif; padding: 64px; }
   .num, h1, .big { font-family: 'Bricolage Grotesque Variable', sans-serif; font-stretch: 88%; }
   header { display: flex; align-items: center; gap: 28px; margin-bottom: 44px; }
-  header svg { width: 120px; height: 120px; filter: drop-shadow(0 14px 22px rgba(166,60,5,.3)); }
+  header svg { width: 120px; height: 120px; filter: drop-shadow(0 14px 22px rgba(42,63,209,.3)); }
   h1 { font-size: 88px; font-weight: 800; letter-spacing: -2px; margin: 0; line-height: 1; }
   h1 i { font-style: normal; color: var(--brand); }
   header p { margin: 8px 0 0; font-size: 22px; color: var(--soft); }
@@ -28,13 +28,13 @@
   .sw2 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
   .sw2 div { height: 54px; border-radius: 14px; }
   .type .big { font-size: 96px; font-weight: 700; letter-spacing: -3px; line-height: .9; }
-  .type .row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #F5ECE2; padding: 12px 0; }
+  .type .row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E7EAFA; padding: 12px 0; }
   .type .ar { font-size: 26px; direction: rtl; }
-  .hero { background: var(--ink); color: #fff; box-shadow: var(--shadow-ink); position: relative; overflow: hidden; display: flex; gap: 22px; align-items: center; }
-  .hero::after { content:''; position:absolute; right:-60px; top:-70px; width:200px; height:200px; border-radius:50%; background: radial-gradient(circle, rgba(255,106,26,.35), transparent 70%); }
-  .ring { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--brand) 0 62%, rgba(255,255,255,.12) 62% 100%); position: relative; flex: none; }
-  .ring b { position: absolute; inset: 14px; border-radius: 50%; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 30px 'Bricolage Grotesque Variable'; font-stretch: 92%; }
-  .ring b small { font: 400 12px 'Rubik Variable'; color: #B9B2D6; margin-top: 4px; }
+  .hero { background: var(--brand); color: #fff; box-shadow: 0 2px 4px rgba(17,22,58,.06), 0 20px 40px -16px rgba(59,91,255,.38); position: relative; overflow: hidden; display: flex; gap: 22px; align-items: center; }
+  .hero::after { content:''; position:absolute; right:-60px; top:-70px; width:200px; height:200px; border-radius:50%; background: radial-gradient(circle, rgba(200,241,105,.4), transparent 70%); }
+  .ring { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--lime) 0 62%, rgba(255,255,255,.22) 62% 100%); position: relative; flex: none; }
+  .ring b { position: absolute; inset: 14px; border-radius: 50%; background: var(--brand); display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 30px 'Bricolage Grotesque Variable'; font-stretch: 92%; }
+  .ring b small { font: 400 12px 'Rubik Variable'; color: rgba(255,255,255,.82); margin-top: 4px; }
   .pill { display: inline-flex; padding: 6px 12px; border-radius: 14px; font-size: 13px; font-weight: 600; }
   .btn { height: 54px; border-radius: 27px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; font-weight: 600; font-size: 16px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
@@ -48,27 +48,27 @@
 </head>
 <body>
   <header>
-    <svg viewBox="18 18 72 72"><defs><clipPath id="c"><rect x="18" y="18" width="72" height="72" rx="18"/></clipPath></defs><g clip-path="url(#c)"><rect width="108" height="108" fill="#1D1537"/><path d="M78.15 47.53 A25 25 0 1 1 54.00 29.00" fill="none" stroke="#FF6A1A" stroke-width="8.5" stroke-linecap="round"/>
-<circle cx="54.00" cy="29.00" r="5.6" fill="#C8F169"/>
+    <svg viewBox="18 18 72 72"><defs><clipPath id="c"><rect x="18" y="18" width="72" height="72" rx="18"/></clipPath></defs><g clip-path="url(#c)"><rect width="108" height="108" fill="#3B5BFF"/><path d="M78.15 47.53 A25 25 0 1 1 54.00 29.00" fill="none" stroke="#C8F169" stroke-width="8.5" stroke-linecap="round"/>
+<circle cx="54.00" cy="29.00" r="5.6" fill="#11163A"/>
 <path d="M50.5 68 V48 a7.5 7.5 0 0 1 7.5-7.5 h3.5" fill="none" stroke="#FFFFFF" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M44 54 H59" fill="none" stroke="#FFFFFF" stroke-width="6.8" stroke-linecap="round"/></g></svg>
-    <div><h1>Flousi<i>.</i></h1><p>Mandarine Pop — ton argent au quotidien, calculé sur ton téléphone.</p></div>
+    <div><h1>Flousi<i>.</i></h1><p>Pop électrique — ton argent au quotidien, calculé sur ton téléphone.</p></div>
   </header>
 
   <div class="grid">
     <section class="card">
       <h2>Couleurs</h2>
       <div class="sw">
-        <div style="background:#FF6A1A">Mandarine<small>#FF6A1A</small></div>
-        <div style="background:#1D1537;color:#fff">Nuit indigo<small>#1D1537</small></div>
-        <div style="background:#FFF6EC;box-shadow:inset 0 0 0 1px #EADBCB">Crème<small>#FFF6EC</small></div>
         <div style="background:#3B5BFF;color:#fff">Électrique<small>#3B5BFF</small></div>
-        <div style="background:#C8F169">Citron vert<small>#C8F169</small></div>
-        <div style="background:#FFE4D1">Pêche pâle<small>#FFE4D1</small></div>
+        <div style="background:#11163A;color:#fff">Bleu nuit<small>#11163A</small></div>
+        <div style="background:#F3F5FF;box-shadow:inset 0 0 0 1px #D5DBF5">Brume<small>#F3F5FF</small></div>
+        <div style="background:#C8F169">Citron<small>#C8F169</small></div>
+        <div style="background:#8B5CF6;color:#fff">Violet<small>#8B5CF6</small></div>
+        <div style="background:#E3E8FF">Électrique pâle<small>#E3E8FF</small></div>
       </div>
       <div class="sw2">
-        <div style="background:#FF6A1A"></div><div style="background:#FFB547"></div><div style="background:#8B5CF6"></div>
-        <div style="background:#3B5BFF"></div><div style="background:#14B8A6"></div><div style="background:#B9B2D6"></div>
+        <div style="background:#3B5BFF"></div><div style="background:#FFB547"></div><div style="background:#8B5CF6"></div>
+        <div style="background:#9BD23C"></div><div style="background:#14B8A6"></div><div style="background:#B6BBD8"></div>
       </div>
       <p style="font-size:13px;color:var(--soft);margin:10px 0 0">Catégories : courses, café, shopping, transport, santé, autre</p>
     </section>
@@ -85,21 +85,21 @@
       <div class="ring"><b>26,883<small>DT restants</small></b></div>
       <div style="position:relative;z-index:1">
         <div style="font-weight:600;font-size:18px;margin-bottom:10px">Aujourd'hui</div>
-        <div style="color:#B9B2D6;font-size:14px;line-height:1.9">Dépensé <b class="num" style="color:#fff">22,450</b><br>Budget <b class="num" style="color:#fff">49,333</b></div>
+        <div style="color:rgba(255,255,255,.82);font-size:14px;line-height:1.9">Dépensé <b class="num" style="color:#fff">22,450</b><br>Budget <b class="num" style="color:#fff">49,333</b></div>
         <span class="pill" style="background:var(--lime);color:var(--ink);margin-top:10px">✓ Dans le budget</span>
       </div>
     </section>
 
     <section class="card span2">
-      <h2>Ombres chaudes, en couches</h2>
+      <h2>Ombres froides, en couches</h2>
       <div class="shadows">
         <div style="box-shadow:var(--shadow-card)">--shadow-card</div>
-        <div style="box-shadow:0 2px 4px rgba(29,21,55,.06),0 20px 40px -16px rgba(255,106,26,.38)">--shadow-pop</div>
+        <div style="box-shadow:0 2px 4px rgba(17,22,58,.06),0 20px 40px -16px rgba(59,91,255,.38)">--shadow-pop</div>
         <div style="box-shadow:var(--shadow-ink);background:var(--ink);color:#fff">--shadow-ink</div>
         <div style="box-shadow:var(--shadow-brand);background:var(--brand)">--shadow-brand</div>
       </div>
       <div class="chips" style="margin-top:26px">
-        <span class="btn" style="background:var(--brand);box-shadow:var(--shadow-brand)">Scanner un ticket</span>
+        <span class="btn" style="background:var(--brand);color:#fff;box-shadow:var(--shadow-brand)">Scanner un ticket</span>
         <span class="btn" style="background:#fff;box-shadow:var(--shadow-card)">Ajouter</span>
         <span class="chip" style="background:var(--ink);color:#fff">Tous</span>
         <span class="chip">MG</span><span class="chip">Aziza</span>

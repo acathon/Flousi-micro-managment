@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mandarine Pop (docs/brand/README.md). "green" names are kept for the brand role so the
-     layouts and Java code stay unchanged: widget_green = Mandarine, widget_amber = careful. -->
+<!-- Pop électrique (docs/brand/README.md). "green" names are kept for the brand role so the
+     layouts and Java code stay unchanged: widget_green = Électrique, widget_amber = careful. -->
 <resources>
     <color name="widget_bg">#FFFFFF</color>
-    <color name="widget_ink">#1D1537</color>
-    <color name="widget_ink_2">#463F5E</color>
-    <color name="widget_soft">#6E6884</color>
-    <color name="widget_track">#F3E7DA</color>
-    <color name="widget_green">#FF6A1A</color>
-    <color name="widget_green_text">#A63C05</color>
-    <color name="widget_on_green">#1D1537</color>
+    <color name="widget_ink">#11163A</color>
+    <color name="widget_ink_2">#3A3F66</color>
+    <color name="widget_soft">#646A8F</color>
+    <color name="widget_track">#E9ECFB</color>
+    <color name="widget_green">#3B5BFF</color>
+    <color name="widget_green_text">#2A3FD1</color>
+    <color name="widget_on_green">#FFFFFF</color>
     <color name="widget_amber">#9A5200</color>
     <color name="widget_amber_tint">#FFF0D6</color>
-    <color name="widget_chip">#FBEFE3</color>
-    <color name="widget_divider">#F5ECE2</color>
+    <color name="widget_chip">#EEF1FE</color>
+    <color name="widget_divider">#E7EAFA</color>
 </resources>

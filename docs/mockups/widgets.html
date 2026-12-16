@@ -12,25 +12,25 @@
 <link rel="stylesheet" href="../../app/node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: #fff6ec; }
+  body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: #f3f5ff; }
   .sheet { width: 1800px; padding: 72px 80px 80px; display: flex; gap: 64px; align-items: flex-start; }
-  .intro { width: 440px; padding-top: 24px; color: #1d1537; }
+  .intro { width: 440px; padding-top: 24px; color: #11163a; }
   .intro h1 { font: 800 56px/1.05 'Bricolage Grotesque Variable', sans-serif; font-stretch: 88%; letter-spacing: -1.5px; margin: 0 0 16px; }
-  .intro p { font-size: 22px; line-height: 1.45; color: #6e6884; margin: 0 0 18px; }
-  .intro ul { padding-left: 22px; margin: 0; font-size: 20px; line-height: 1.6; color: #1d1537; }
-  .intro b { color: #a63c05; }
+  .intro p { font-size: 22px; line-height: 1.45; color: #646a8f; margin: 0 0 18px; }
+  .intro ul { padding-left: 22px; margin: 0; font-size: 20px; line-height: 1.6; color: #11163a; }
+  .intro b { color: #2a3fd1; }
   .screen { width: 412px; height: 892px; border-radius: 48px; padding: 56px 16px 16px; position: relative; overflow: hidden;
-            box-shadow: 0 30px 60px -20px rgba(166, 60, 5, .4), 0 0 0 12px #1d1537; margin: 12px; }
-  .screen.light { background: linear-gradient(160deg, #ffd9bf 0%, #ffb08a 45%, #c96b4a 100%); }
-  .screen.dark { background: linear-gradient(160deg, #2c2357 0%, #17112e 55%, #0b0819 100%); }
+            box-shadow: 0 30px 60px -20px rgba(42, 63, 209, .4), 0 0 0 12px #11163a; margin: 12px; }
+  .screen.light { background: linear-gradient(160deg, #d3dcff 0%, #8ea2ff 45%, #3b5bff 100%); }
+  .screen.dark { background: linear-gradient(160deg, #2a3060 0%, #161b44 55%, #0b0f2a 100%); }
   .status { position: absolute; top: 18px; left: 28px; right: 28px; display: flex; justify-content: space-between;
             font-size: 14px; font-weight: 500; color: #fff; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .w { border-radius: 24px; background: var(--bg); color: var(--ink); overflow: hidden; }
-  .light .w { --bg: #fff; --ink: #1d1537; --ink2: #463f5e; --soft: #6e6884; --track: #f3e7da; --green: #ff6a1a; --green-t: #a63c05;
-              --on-green: #1d1537; --amber: #9a5200; --amber-t: #fff0d6; --chip: #fbefe3; }
-  .dark .w { --bg: #1d1537; --ink: #fff; --ink2: #e7e3f5; --soft: #b9b2d6; --track: #342b55; --green: #ff7a2e; --green-t: #ff9a5c;
-             --on-green: #1d1537; --amber: #ffc266; --amber-t: #3a2a12; --chip: #2a2148; }
+  .light .w { --bg: #fff; --ink: #11163a; --ink2: #3a3f66; --soft: #646a8f; --track: #e9ecfb; --green: #3b5bff; --green-t: #2a3fd1;
+              --on-green: #fff; --amber: #9a5200; --amber-t: #fff0d6; --chip: #eef1fe; }
+  .dark .w { --bg: #11163a; --ink: #fff; --ink2: #e3e6f7; --soft: #aeb4d8; --track: #2a3060; --green: #6f87ff; --green-t: #9fb0ff;
+             --on-green: #11163a; --amber: #ffc266; --amber-t: #3a2a12; --chip: #1d2350; }
   .s2x2 { grid-column: span 2; height: 176px; padding: 14px; display: flex; flex-direction: column; }
   .s2x1 { grid-column: span 2; height: 82px; padding: 4px 14px; display: flex; flex-direction: column; justify-content: center; }
   .s4x2 { grid-column: span 4; height: 176px; }
@@ -52,7 +52,7 @@
   .dock { position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; justify-content: space-around; }
   .dock i { width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.55); }
   .dark .dock i { background: rgba(255,255,255,.12); }
-  .caption { text-align: center; font: 600 20px 'Rubik Variable', Roboto, sans-serif; color: #1d1537; margin-top: 26px; }
+  .caption { text-align: center; font: 600 20px 'Rubik Variable', Roboto, sans-serif; color: #11163a; margin-top: 26px; }
 </style>
 </head>
 <body>
