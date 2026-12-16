@@ -67,6 +67,11 @@ export class I18n {
     return this.format(day, { weekday: 'short' }).replace('.', '');
   }
 
+  /** "L" / "M" / "ن": one letter for a calendar header */
+  weekdayNarrow(day: string): string {
+    return this.format(day, { weekday: 'narrow' });
+  }
+
   /** "mercredi" / "الأربعاء" */
   weekdayLong(day: string): string {
     return this.format(day, { weekday: 'long' });

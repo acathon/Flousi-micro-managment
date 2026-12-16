@@ -78,8 +78,8 @@ npm run deals -- out/deals.json  # what the daily GitHub job runs
 | `app/android/…/widget/` | The 4 home-screen widgets (Java) |
 | `app/src/app/core/` | Budget maths, receipt reading, prefero.tn reader, storage |
 | `docs/mockups/` | Mockup templates: [`phones.html`](docs/mockups/phones.html) frames any screenshots from `docs/screenshots/` in phones; [`widgets.html`](docs/mockups/widgets.html) draws the widgets |
-| `docs/brand/` | The brand guidelines, « Mandarine Pop »: [`README.md`](docs/brand/README.md) (logo, colours, type, shadows, components, tone, Arabic), logo SVGs and the brand board |
-| `docs/design/` | The original design canvas (made with Claude), from before Mandarine Pop |
+| `docs/brand/` | The brand guidelines, « Pop électrique »: [`README.md`](docs/brand/README.md) (logo, colours, type, shadows, components, tone, Arabic), logo SVGs and the brand board |
+| `docs/design/` | The original design canvas (made with Claude), from before the 0.2.0 redesign |
 | [Figma file](https://www.figma.com/design/MtQgQNT32t4A5N8zMH54YK) | The widgets as editable components (light and dark), home-screen mockups and the Today screen, in the earlier green look |
 | `.github/workflows/` | Daily deals and the Android build |
 

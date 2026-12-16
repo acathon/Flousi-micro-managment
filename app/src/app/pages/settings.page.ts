@@ -31,7 +31,7 @@ import { TabBar } from '../shared/tab-bar';
             <a class="btn btn-outline" style="flex: none" routerLink="/setup">{{ i.t('set.edit') }}</a>
           </section>
           <section class="card" style="flex-direction: row; align-items: center; justify-content: space-between">
-            <span style="display: inline-flex; align-items: center; gap: 8px"><app-icon name="piggy" style="color: var(--blue-deep)" />{{ i.t('set.saved') }}</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px"><app-icon name="piggy" style="color: var(--violet-deep)" />{{ i.t('set.saved') }}</span>
             <span><span class="num good" style="font-size: 20px; font-weight: 700">{{ i.dinars(store.saved()) }}</span> {{ i.currency }}</span>
           </section>
         }

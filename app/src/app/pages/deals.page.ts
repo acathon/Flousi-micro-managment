@@ -5,12 +5,11 @@ import { IonContent, IonFooter, IonRefresher, IonRefresherContent } from '@ionic
 import { DealsService } from '../core/deals.service';
 import { I18n } from '../core/i18n.service';
 import { Catalogue } from '../core/models';
-import { Icon } from '../shared/icon';
 import { TabBar } from '../shared/tab-bar';
 
 @Component({
   selector: 'app-deals',
-  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, RouterLink, TabBar, Icon],
+  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, RouterLink, TabBar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ion-content>
@@ -40,13 +39,6 @@ import { TabBar } from '../shared/tab-bar';
         } @else if (!deals.data()) {
           <p class="empty" role="status">{{ i.t('deals.loading') }}</p>
         } @else if (tab() === 'cat') {
-          <div class="tip"><app-icon name="bulb" style="color: var(--brand-deep); margin-top: 1px" />{{ i.t('deals.tip') }}</div>
-          <div class="chips scroll" role="group" [attr.aria-label]="i.t('deals.catalogues')">
-            <button class="chip" [attr.aria-pressed]="filter() === null" (click)="filter.set(null)">{{ i.t('deals.all') }}</button>
-            @for (s of stores(); track s) {
-              <button class="chip" [attr.aria-pressed]="filter() === s" (click)="filter.set(s)">{{ s }}</button>
-            }
-          </div>
           @for (g of groups(); track g.store) {
             <section class="store-group" [attr.aria-label]="g.store">
               <h2 class="store-head">{{ g.store }} <span class="muted">{{ g.items.length === 1 ? i.t('deals.countOne') : i.t('deals.count', { n: g.items.length }) }}</span></h2>
@@ -100,7 +92,6 @@ export class DealsPage {
   protected readonly deals = inject(DealsService);
   protected readonly i = inject(I18n);
   protected readonly tab = signal<'cat' | 'promo'>('cat');
-  protected readonly filter = signal<string | null>(null);
   /** Pictures that failed to load (offline, moved): those rows show the letters or the discount instead. */
   protected readonly broken = signal<ReadonlySet<string>>(new Set());
 
@@ -112,14 +103,10 @@ export class DealsPage {
     this.deals.load();
   }
 
-  protected readonly stores = computed(() => [...new Set((this.deals.data()?.catalogues ?? []).map((c) => c.store_name))]);
-  protected readonly catalogues = computed(() =>
-    (this.deals.data()?.catalogues ?? []).filter((c) => this.filter() === null || c.store_name === this.filter()),
-  );
   /** One section per store, in the order of its catalogue that ends soonest. */
   protected readonly groups = computed(() => {
     const groups = new Map<string, Catalogue[]>();
-    for (const c of this.catalogues()) groups.set(c.store_name, [...(groups.get(c.store_name) ?? []), c]);
+    for (const c of this.deals.data()?.catalogues ?? []) groups.set(c.store_name, [...(groups.get(c.store_name) ?? []), c]);
     return [...groups].map(([store, items]) => ({ store, items }));
   });
   protected readonly updated = computed(() => {

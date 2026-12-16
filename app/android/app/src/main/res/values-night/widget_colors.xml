@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mandarine Pop, night: Nuit indigo surface, brighter mandarine. -->
+<!-- Pop électrique, night: bleu nuit surface, brighter blue. -->
 <resources>
-    <color name="widget_bg">#1D1537</color>
+    <color name="widget_bg">#11163A</color>
     <color name="widget_ink">#FFFFFF</color>
-    <color name="widget_ink_2">#E7E3F5</color>
-    <color name="widget_soft">#B9B2D6</color>
-    <color name="widget_track">#342B55</color>
-    <color name="widget_green">#FF7A2E</color>
-    <color name="widget_green_text">#FF9A5C</color>
-    <color name="widget_on_green">#1D1537</color>
+    <color name="widget_ink_2">#E3E6F7</color>
+    <color name="widget_soft">#AEB4D8</color>
+    <color name="widget_track">#2A3060</color>
+    <color name="widget_green">#6F87FF</color>
+    <color name="widget_green_text">#9FB0FF</color>
+    <color name="widget_on_green">#11163A</color>
     <color name="widget_amber">#FFC266</color>
     <color name="widget_amber_tint">#3A2A12</color>
-    <color name="widget_chip">#2A2148</color>
-    <color name="widget_divider">#342B55</color>
+    <color name="widget_chip">#1D2350</color>
+    <color name="widget_divider">#2A3060</color>
 </resources>

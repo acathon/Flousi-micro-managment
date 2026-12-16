@@ -1,10 +1,10 @@
-# Flousi — charte graphique « Mandarine Pop »
+# Flousi — charte graphique « Pop électrique »
 
 ![Planche de la marque](brand-board.png)
 
 Flousi est un outil personnel de micro-finance au quotidien : on entre son salaire, l'app calcule un budget par jour, suit les dépenses, lit les tickets de caisse et donne des conseils simples, calculés sur le téléphone. Cette charte décrit comment l'app doit avoir l'air et parler. Elle s'applique à l'app, aux widgets Android, à l'icône et aux visuels du dépôt.
 
-Inspirations retenues : la carte sombre et les aplats vifs de « Pop violet », le bleu franc de « Bleu électrique », la couleur mandarine et les ombres chaudes de « Mandarine ». Rien n'est copié d'un projet existant.
+Inspirations retenues : les deux directions choisies au premier tour, « Bleu électrique » (grands aplats bleu franc, très grands chiffres) et « Pop violet » (bleu nuit, citron, violet, formes rondes). Elle remplace « Mandarine Pop » (version 0.2.0). Rien n'est copié d'un projet existant.
 
 ---
 
@@ -36,15 +36,15 @@ Inspirations retenues : la carte sombre et les aplats vifs de « Pop violet », 
 
 ![Logo](logo-tile-512.png)
 
-**Construction.** Le symbole reprend l'élément central de l'app : l'anneau du budget du jour (mandarine), le point du jour (citron vert) au bout de l'anneau, et un « f » blanc qui sort de l'ouverture. Fond Nuit indigo.
+**Construction.** Le symbole reprend l'élément central de l'app : l'anneau du budget du jour (citron), le point du jour (bleu nuit) au bout de l'anneau, et un « f » blanc qui sort de l'ouverture. Fond Électrique.
 
 - Fichiers : [`icon-foreground.svg`](icon-foreground.svg) (symbole seul, grille 108 × 108 des icônes adaptatives Android), [`icon-full-square.svg`](icon-full-square.svg) (avec fond), [`logo-tile.svg`](logo-tile.svg) (tuile arrondie), [`logo-tile-512.png`](logo-tile-512.png).
 - **Zone de sécurité Android** : tout le symbole tient dans le cercle central de 66 dp ; l'anneau a un rayon extérieur de 29 dp.
 - **Marge** autour de la tuile : au moins un quart de sa largeur.
 - **Taille minimale** : 24 px pour la tuile. En dessous, utiliser l'anneau seul.
-- **Logotype** : « Flousi. » en Bricolage Grotesque ExtraBold (800), largeur 88 %, Nuit indigo, le point final en mandarine.
+- **Logotype** : « Flousi. » en Bricolage Grotesque ExtraBold (800), largeur 75 %, Bleu nuit, le point final en Électrique.
 
-**À ne pas faire** : changer les couleurs du symbole, ajouter un contour, tourner l'anneau, mettre la tuile sur un fond mandarine, écrire « FLOUSI » en capitales.
+**À ne pas faire** : changer les couleurs du symbole, ajouter un contour, tourner l'anneau, mettre la tuile sur un fond bleu vif, écrire « FLOUSI » en capitales.
 
 ---
 
@@ -56,57 +56,55 @@ Les jetons vivent dans `app/src/styles.scss` (`:root`). Les widgets utilisent le
 
 | Nom | Hex | Jeton | Rôle |
 | --- | --- | --- | --- |
-| Mandarine | `#FF6A1A` | `--brand` | Actions, anneau du jour, onglet actif, barre d'aujourd'hui. |
-| Nuit indigo | `#1D1537` | `--ink` | Texte, carte héros, segment choisi, dépenses au-dessus du budget. |
-| Crème | `#FFF6EC` | `--ground` | Fond de l'app et de l'écran de démarrage. |
-| Électrique | `#3B5BFF` | `--blue` | Épargne, tout ce qui est « à l'abri ». |
-| Citron vert | `#C8F169` | `--lime` | Petites victoires : statut « dans le budget » sur fond sombre, série, bandeau de nouveau mois. |
+| Électrique | `#3B5BFF` | `--brand` | Carte héros, actions, onglet actif, dépensé, case du jour du calendrier. |
+| Bleu nuit | `#11163A` | `--ink` | Texte, segment choisi, contour du jour dans le calendrier. |
+| Brume | `#F3F5FF` | `--ground` | Fond de l'app et de l'écran de démarrage. |
+| Citron | `#C8F169` | `--lime` | Anneau du jour, statut « dans le budget », série du Coach, remises. |
+| Violet | `#8B5CF6` | `--violet` | Épargne, catégorie Shopping, jour choisi dans le calendrier. |
 
 ### Couleurs de soutien
 
 | Nom | Hex | Jeton | Rôle |
 | --- | --- | --- | --- |
-| Mandarine foncée | `#A63C05` | `--brand-deep` | Texte mandarine sur fond clair (le mandarine pur ne passe pas en texte). |
-| Pêche pâle | `#FFE4D1` | `--brand-tint` | Astuces, fonds d'icônes. |
-| Pêche | `#FFC7A3` | `--peach`, `--under` | Jours sous le budget, reste du salaire. |
-| Électrique foncé | `#2A3FD1` | `--blue-deep`, `--ok` | Texte « bon » (montants épargnés, statut OK sur fond clair). |
-| Violet | `#8B5CF6` | `--violet` | Catégorie Shopping, accent secondaire. |
-| Lavande | `#B9B2D6` | `--lavender` | Factures, texte secondaire sur fond sombre. |
-| Encre 2 / Doux | `#463F5E` / `#6E6884` | `--ink-2`, `--soft` | Texte secondaire. |
-| Lignes | `#F5ECE2` / `#EADBCB` | `--line`, `--border` | Séparateurs. |
+| Électrique foncé | `#2A3FD1` | `--brand-deep`, `--ok` | Texte bleu sur fond clair. |
+| Électrique pâle | `#E3E8FF` | `--brand-tint` | Astuces, fonds d'icônes, lien vers le Coach. |
+| Ciel | `#B9C6FF` | `--sky`, `--under` | Jours sous le budget, pointillés du défi. |
+| Violet foncé / pâle | `#5B34C9` / `#EDE6FF` | `--violet-deep`, `--violet-tint` | Texte et fonds violets. |
+| Lavande | `#B6BBD8` | `--lavender` | Factures. |
+| Encre 2 / Doux | `#3A3F66` / `#646A8F` | `--ink-2`, `--soft` | Texte secondaire. |
+| Lignes | `#E7EAFA` / `#D5DBF5` | `--line`, `--border` | Séparateurs. |
 
 ### États
 
 | État | Texte | Fond |
 | --- | --- | --- |
-| Dans le budget | `#2A3FD1` | `#E3E8FF` (sur carte sombre : Nuit sur Citron vert) |
+| Dans le budget | `#2A3FD1` | `#E3E8FF` (sur la carte bleue : Bleu nuit sur Citron) |
 | Attention (trop dépensé aujourd'hui) | `#9A5200` | `#FFF0D6` |
-| Dépassé (budget du mois) | `#B4233F` | `#FFE3E8` ; anneau `#E5384F` |
+| Dépassé (budget du mois) | `#B4233F` | `#FFE3E8` ; anneau et cases `#E5384F` |
 
 ### Catégories (graphiques et widget du mois)
 
 | Catégorie | Couleur | Tuile d'icône |
 | --- | --- | --- |
-| Courses | `#FF6A1A` | `#FFE4D1` / `#A63C05` |
+| Courses | `#3B5BFF` | `#E3E8FF` / `#2A3FD1` |
 | Café & resto | `#FFB547` | `#FFEFD6` / `#8A5300` |
 | Shopping | `#8B5CF6` | `#EDE6FF` / `#5B34C9` |
-| Transport | `#3B5BFF` | `#E3E8FF` / `#2A3FD1` |
+| Transport | `#9BD23C` | `#E6F7C9` / `#3F5A00` |
 | Santé | `#14B8A6` | `#D9F5F1` / `#0B766B` |
-| Autre | `#B9B2D6` | `#EFEDF6` / `#463F5E` |
+| Autre | `#B6BBD8` | `#ECEEF8` / `#3A3F66` |
 
 ### Contrastes vérifiés (WCAG 2.1)
 
 | Paire | Rapport |
 | --- | --- |
-| Nuit sur Crème | 16,2 : 1 |
-| Nuit sur Mandarine (boutons) | 6,0 : 1 |
-| Blanc sur Mandarine | 2,9 : 1 — **interdit pour du texte** |
-| Mandarine foncée sur Crème | 5,1 : 1 |
-| Doux sur blanc | 5,3 : 1 |
+| Bleu nuit sur Brume | 16,1 : 1 |
+| Blanc sur Électrique (boutons, carte héros) | 5,1 : 1 |
+| Bleu nuit sur Citron (statut, remises) | 13,5 : 1 |
+| Électrique foncé sur blanc | 7,7 : 1 |
+| Doux sur blanc | 5,2 : 1 |
 | Électrique foncé sur Électrique pâle | 6,3 : 1 |
-| Blanc sur Nuit | 17,3 : 1 |
 
-Règle : sur un bouton mandarine, le texte est toujours **Nuit indigo**, jamais blanc.
+Règle : sur un aplat Électrique, le texte est blanc ; sur du Citron, il est Bleu nuit.
 
 ---
 
@@ -134,21 +132,21 @@ Classe utilitaire : `.num` (Bricolage, chiffres tabulaires, toujours de gauche �
 
 ## 5. Profondeur, formes, mouvement
 
-### Ombres chaudes, en couches
+### Ombres froides, en couches
 
-Les ombres sont teintées mandarine ou indigo, jamais grises. Chacune a deux couches : une ombre courte et nette, une ombre longue et diffuse.
+Les ombres sont teintées bleu ou bleu nuit, jamais grises. Chacune a deux couches : une ombre courte et nette, une ombre longue et diffuse.
 
 | Jeton | Valeur | Usage |
 | --- | --- | --- |
-| `--shadow-card` | `0 1px 2px rgba(29,21,55,.04), 0 12px 28px -14px rgba(166,60,5,.22)` | Cartes, puces, champs, lignes de liste. |
-| `--shadow-pop` | `0 2px 4px rgba(29,21,55,.06), 0 20px 40px -16px rgba(255,106,26,.38)` | Éléments mis en avant. |
-| `--shadow-ink` | `0 2px 6px rgba(29,21,55,.18), 0 22px 40px -18px rgba(29,21,55,.6)` | Carte héros, badge du Coach. |
-| `--shadow-brand` | `0 10px 22px -8px rgba(255,106,26,.6), inset 0 -3px 0 rgba(29,21,55,.1)` | Boutons et puces mandarine (lueur + petite épaisseur). |
+| `--shadow-card` | `0 1px 2px rgba(17,22,58,.04), 0 12px 28px -14px rgba(42,63,209,.22)` | Cartes, puces, champs, lignes de liste. |
+| `--shadow-pop` | `0 2px 4px rgba(17,22,58,.06), 0 20px 40px -16px rgba(59,91,255,.38)` | Carte héros, éléments mis en avant. |
+| `--shadow-ink` | `0 2px 6px rgba(17,22,58,.18), 0 22px 40px -18px rgba(17,22,58,.6)` | Badge du Coach, bouton sombre. |
+| `--shadow-brand` | `0 10px 22px -8px rgba(59,91,255,.6), inset 0 -3px 0 rgba(17,22,58,.14)` | Boutons et puces bleus (lueur + petite épaisseur). |
 
 ### Rayons
 
 - Cartes : 28 px (`--r-card`). Lignes de liste : 20 px. Tuiles et champs : 16–18 px. Boutons et puces : en pilule.
-- Barre d'onglets flottante : 28 px, avec un bouton « + » mandarine qui dépasse de 14 px.
+- Barre d'onglets flottante : 28 px, avec un bouton « + » bleu qui dépasse de 14 px.
 
 ### Mouvement
 
@@ -162,23 +160,24 @@ Les ombres sont teintées mandarine ou indigo, jamais grises. Chacune a deux cou
 
 | Composant | Règle |
 | --- | --- |
-| **Carte héros** (`.card.hero`) | Une seule par écran, fond Nuit, halo mandarine en haut à droite. Porte le chiffre principal (budget du jour, série du Coach). |
+| **Carte héros** (`.card.hero`) | Une seule par écran, aplat Électrique, texte blanc, halo citron en haut à droite. Porte le chiffre principal (budget du jour, série du Coach). |
 | **Carte** (`.card`) | Blanc, rayon 28, `--shadow-card`, pas de bordure. |
-| **Bouton principal** (`.btn-primary`) | Mandarine, texte Nuit, `--shadow-brand`. Un seul par écran. |
+| **Bouton principal** (`.btn-primary`) | Électrique, texte blanc, `--shadow-brand`. Un seul par écran. |
 | **Bouton secondaire** (`.btn-outline`) | Blanc avec ombre de carte. `.btn-dark` pour une action forte sur fond clair. |
-| **Puces** (`.chip`) | Blanches avec ombre ; choisie = Nuit. Catégories choisies : `.chip.brand` (mandarine). |
-| **Segment** (`.segment`) | Fond sable `#F6E9DC`, option choisie en Nuit avec texte blanc. |
-| **Champs** (`.field-box`) | Blancs, ombre de carte, bord mandarine de 2 px au focus. |
+| **Puces** (`.chip`) | Blanches avec ombre ; choisie = Bleu nuit. Catégories choisies : `.chip.brand` (Électrique). |
+| **Segment** (`.segment`) | Fond `#E6EAFB`, option choisie en Bleu nuit avec texte blanc. |
+| **Champs** (`.field-box`) | Blancs, ombre de carte, bord Électrique de 2 px au focus. |
 | **Statut** (`.status`) | Pilule ; couleurs de la section États. |
 | **Lignes de dépense** (`.row`) | Chaque ligne est une petite carte ; tuile d'icône teintée par catégorie (`.cat-*`). |
-| **Barre d'onglets** | Flottante, blanche, ombre indigo. Onglet actif : texte Nuit gras + trait mandarine au-dessus. |
-| **Coach** | Accroche en dégradé pêche → bleu pâle sur l'écran du jour ; écran dédié avec série, défi du jour (carte en pointillés pêche) et remarques. |
+| **Barre d'onglets** | Flottante, blanche, ombre bleu nuit. Onglet actif : texte Bleu nuit gras + trait Électrique au-dessus. |
+| **Coach** | Une ligne sur l'écran du jour ; écran dédié avec série, défi du jour (carte en pointillés Ciel) et remarques. |
 
 ### Graphiques
 
-- Anneau du jour : mandarine sur piste blanche à 12 % (carte sombre). Dépassement : anneau plein `#E5384F`.
-- Barres : pêche = sous le budget, Nuit = au-dessus, mandarine avec lueur = aujourd'hui, pointillés = hors du mois.
-- Répartition du salaire : Électrique (épargne), Lavande (factures), Nuit (dépensé), Pêche (reste).
+- Anneau du jour : Citron sur piste blanche à 22 % (carte bleue). Dépassement : anneau plein `#E5384F`.
+- Calendrier des dépenses (Mon mois) : une case par jour du mois de paie, lundi en premier. Plus on dépense, plus le bleu est foncé (`#D3DCFF`, `#8EA2FF`, `#3B5BFF`) ; rouge `#E5384F` au-dessus de la moyenne prévue ; cases à venir en contour. Aujourd'hui est entouré de Bleu nuit, le jour touché de Violet.
+- Donut par catégorie : couleurs des catégories ; la catégorie choisie est pleine, les autres à 45 %.
+- Répartition du salaire : Violet (épargne), Lavande (factures), Électrique (dépensé), piste (reste).
 
 ### Icônes
 
@@ -197,10 +196,10 @@ Icônes au trait maison, grille 24 × 24, trait 2 px (2,2 pour les actions), bou
 
 ## 8. Widgets et icône Android
 
-- Icône adaptative : fond `#1D1537` (`values/ic_launcher_background.xml`), symbole `mipmap-*/ic_launcher_foreground.png` (et sa version vectorielle `drawable-v24/ic_launcher_foreground.xml`), calque monochrome `drawable/ic_launcher_monochrome.xml` pour les icônes à thème d'Android 13+.
+- Icône adaptative : fond `#3B5BFF` (`values/ic_launcher_background.xml`), symbole `mipmap-*/ic_launcher_foreground.png` (et sa version vectorielle `drawable-v24/ic_launcher_foreground.xml`), calque monochrome `drawable/ic_launcher_monochrome.xml` pour les icônes à thème d'Android 13+.
 - Icônes anciennes : `mipmap-*/ic_launcher.png` (tuile arrondie) et `ic_launcher_round.png` (rond).
-- Écran de démarrage : crème, tuile + logotype, `drawable*/splash.png`.
-- Widgets : les noms de couleurs `widget_green*` sont gardés pour ne pas toucher aux mises en page ; ils portent maintenant le mandarine. Mode nuit : fond Nuit indigo, mandarine plus clair `#FF7A2E`.
+- Écran de démarrage : Brume, tuile + logotype, `drawable*/splash.png`.
+- Widgets : les noms de couleurs `widget_green*` sont gardés pour ne pas toucher aux mises en page ; ils portent maintenant l'Électrique. Mode nuit : fond Bleu nuit, bleu plus clair `#6F87FF`.
 
 ---
 
