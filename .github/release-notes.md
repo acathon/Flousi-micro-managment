@@ -6,6 +6,8 @@
 
 ## In this version
 
+- **New look:** the Mandarine Pop design, a new app icon, splash screen and widget colours.
+- **Coach:** your streak of days within budget, tips from your spending and a small daily challenge, all worked out on the phone.
 - **Today:** your daily budget until payday, the last 7 days, and how your salary is split.
 - **Receipts:** scan a supermarket receipt and the total, store and date are read on the phone.
 - **Expenses:** spending by category, with a donut chart.
