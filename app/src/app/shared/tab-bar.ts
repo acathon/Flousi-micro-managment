@@ -4,7 +4,7 @@ import { DealsService } from '../core/deals.service';
 import { I18n } from '../core/i18n.service';
 import { Icon } from './icon';
 
-export type Tab = 'today' | 'expenses' | 'deals' | 'settings';
+export type Tab = 'today' | 'expenses' | 'deals' | 'goals' | 'none';
 
 @Component({
   selector: 'app-tab-bar',
@@ -27,8 +27,8 @@ export type Tab = 'today' | 'expenses' | 'deals' | 'settings';
           <span class="tab-dot" [attr.aria-label]="i.t('deals.lastDay')"></span>
         }
       </a>
-      <a routerLink="/settings" [class.active]="active() === 'settings'" [attr.aria-current]="active() === 'settings' ? 'page' : null">
-        <app-icon name="settings" [size]="22" />{{ i.t('nav.settings') }}
+      <a routerLink="/goals" [class.active]="active() === 'goals'" [attr.aria-current]="active() === 'goals' ? 'page' : null">
+        <app-icon name="target" [size]="22" />{{ i.t('nav.goals') }}
       </a>
     </nav>
   `,

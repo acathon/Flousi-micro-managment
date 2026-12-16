@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonFooter } from '@ionic/angular';
+import { Companion } from '../core/companion';
 import { Coach } from '../core/coach';
 import { FlousiStore } from '../core/flousi.store';
 import { I18n } from '../core/i18n.service';
@@ -49,6 +50,15 @@ import { TabBar } from '../shared/tab-bar';
                   <p><strong>{{ i.t('coach.challengeText', { cap: i.dinars(c.cap) }) }}</strong> {{ i.t('coach.challengeGain', { n: i.money(c.gain) }) }}</p>
                 </span>
               </div>
+              @if (comp.main(); as g) {
+                @if (lockedToday()) {
+                  <p class="small muted" style="margin: 0">{{ i.t('coach.locked', { goal: g.goal.name }) }}</p>
+                } @else if (c.gain >= 1) {
+                  <button class="btn btn-outline lock-btn" type="button" (click)="lock(g.goal.id, c.gain)">
+                    <app-icon name="piggy" [size]="18" />{{ i.t('coach.lock', { n: i.dinars(c.gain), goal: g.goal.name }) }}
+                  </button>
+                }
+              }
             </section>
           }
 
@@ -78,6 +88,14 @@ export class CoachPage {
   protected readonly coach = inject(Coach);
   protected readonly store = inject(FlousiStore);
   protected readonly i = inject(I18n);
+  protected readonly comp = inject(Companion);
+  protected readonly lockedToday = computed(() =>
+    this.store.data().moves.some((m) => m.source === 'challenge' && m.day === this.store.today()),
+  );
+
+  protected lock(goalId: string, gain: number): void {
+    this.store.putAside(goalId, Math.floor(gain), 'challenge', true);
+  }
 
   protected readonly baseDaily = computed(() => this.store.snapshot()?.baseDaily ?? 0);
 

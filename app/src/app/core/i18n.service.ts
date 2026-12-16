@@ -22,6 +22,12 @@ export class I18n {
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
 
+  /** A rate like 11.23 written the local way: 11,23 in French and Arabic, 11.23 in English. */
+  pct(value: number): string {
+    const text = String(value);
+    return this.lang() === 'en' ? text : text.replace('.', ',');
+  }
+
   t(key: Key, params?: Params): string {
     let text: string = DICTS[this.lang()][key] ?? fr[key] ?? key;
     if (params) {
@@ -60,6 +66,11 @@ export class I18n {
   /** "25 déc." */
   shortDate(day: string): string {
     return this.format(day, { day: 'numeric', month: 'short' });
+  }
+
+  /** "févr. 2027" */
+  monthYear(day: string): string {
+    return this.format(day, { month: 'short', year: 'numeric' });
   }
 
   /** "mer." / "الأربعاء" */

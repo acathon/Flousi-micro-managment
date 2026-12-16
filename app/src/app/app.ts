@@ -1,4 +1,4 @@
-import { Component, inject, NgZone, OnInit } from '@angular/core';
+import { Component, effect, inject, NgZone, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
@@ -13,6 +13,7 @@ const ROUTES_FROM_WIDGET: Record<string, string> = {
   today: '/today',
   expenses: '/expenses',
   deals: '/deals',
+  goals: '/goals',
 };
 
 @Component({
@@ -25,6 +26,14 @@ export class App implements OnInit {
   private readonly zone = inject(NgZone);
   private readonly store = inject(FlousiStore);
   private readonly deals = inject(DealsService);
+
+  constructor() {
+    // Price watch: each new deals list is checked against the goals' words.
+    effect(() => {
+      const products = this.deals.data()?.products;
+      if (products?.length) this.store.watchDeals(products);
+    });
+  }
 
   async ngOnInit(): Promise<void> {
     this.deals.load();

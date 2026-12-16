@@ -14,6 +14,10 @@ export const routes: Routes = [
   { path: 'expenses', canActivate: [hasPlan], loadComponent: () => import('./pages/expenses.page').then((m) => m.ExpensesPage) },
   { path: 'deals', loadComponent: () => import('./pages/deals.page').then((m) => m.DealsPage) },
   { path: 'catalogue/:id', loadComponent: () => import('./pages/catalogue.page').then((m) => m.CataloguePage) },
+  { path: 'goals', canActivate: [hasPlan], loadComponent: () => import('./pages/goals.page').then((m) => m.GoalsPage) },
+  { path: 'goals/:id', canActivate: [hasPlan], loadComponent: () => import('./pages/goal.page').then((m) => m.GoalPage) },
+  { path: 'tools/car', loadComponent: () => import('./pages/car.page').then((m) => m.CarPage) },
+  { path: 'tools/jam3iya', loadComponent: () => import('./pages/jam3iya.page').then((m) => m.Jam3iyaPage) },
   { path: 'settings', canActivate: [hasPlan], loadComponent: () => import('./pages/settings.page').then((m) => m.SettingsPage) },
   { path: '**', redirectTo: 'today' },
 ];

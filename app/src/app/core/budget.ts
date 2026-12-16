@@ -10,7 +10,7 @@
 
 import { addDays, addMonths, diffDays } from './dates';
 import { round3 } from './money';
-import { AppData, CategoryId, CATEGORIES, Expense, Plan } from './models';
+import { AppData, CategoryId, CATEGORIES, Expense, GoalMove, Plan } from './models';
 
 export type Status = 'ok' | 'careful' | 'over';
 
@@ -40,6 +40,8 @@ export interface Snapshot {
   spentCycle: number;
   spentToday: number;
   spentBeforeToday: number;
+  /** money moved from this month's budget to goals (round-ups, won challenges) */
+  putAside: number;
   /** flexible / daysTotal: the plan's even daily budget */
   baseDaily: number;
   /** today's budget, with rollover */
@@ -72,7 +74,7 @@ export function inCycle(plan: Plan, e: Expense): boolean {
   return e.day >= plan.cycleStart && e.day < plan.nextPayday;
 }
 
-export function computeSnapshot(plan: Plan, expenses: Expense[], today: string): Snapshot {
+export function computeSnapshot(plan: Plan, expenses: Expense[], today: string, moves: GoalMove[] = []): Snapshot {
   const savings = savingsOf(plan);
   const billsTotal = billsOf(plan);
   const flexible = flexibleOf(plan);
@@ -86,16 +88,23 @@ export function computeSnapshot(plan: Plan, expenses: Expense[], today: string):
   const spentToday = sum(cycle.filter((e) => e.day === today));
   const spentBeforeToday = sum(cycle.filter((e) => e.day < today));
 
+  // Money put aside from the budget counts like spending for the budget, not in the charts.
+  const budgetMoves = moves.filter((m) => m.fromBudget && m.day >= plan.cycleStart && m.day < plan.nextPayday);
+  const movedSum = (list: GoalMove[]) => round3(list.reduce((s, m) => s + m.amount, 0));
+  const putAside = movedSum(budgetMoves);
+  const movedToday = movedSum(budgetMoves.filter((m) => m.day === today));
+  const movedBefore = movedSum(budgetMoves.filter((m) => m.day < today));
+
   const baseDaily = round3(flexible / daysTotal);
-  const dailyBudget = Math.max(0, round3((flexible - spentBeforeToday) / daysLeft));
-  const leftToday = round3(dailyBudget - spentToday);
-  const leftCycle = round3(flexible - spentCycle);
+  const dailyBudget = Math.max(0, round3((flexible - spentBeforeToday - movedBefore) / daysLeft));
+  const leftToday = round3(dailyBudget - spentToday - movedToday);
+  const leftCycle = round3(flexible - spentCycle - putAside);
 
   const status: Status = leftCycle < 0 ? 'over' : leftToday < 0 ? 'careful' : 'ok';
 
   const pace = elapsed > 0 ? spentBeforeToday / elapsed : flexible / daysTotal;
   const todayExpected = Math.max(spentToday, pace);
-  const projection = round3(flexible - spentBeforeToday - todayExpected - pace * (daysLeft - 1));
+  const projection = round3(flexible - putAside - spentBeforeToday - todayExpected - pace * (daysLeft - 1));
 
   const perDay = new Map<string, number>();
   for (const e of cycle) perDay.set(e.day, round3((perDay.get(e.day) ?? 0) + e.amount));
@@ -127,6 +136,7 @@ export function computeSnapshot(plan: Plan, expenses: Expense[], today: string):
     spentCycle,
     spentToday,
     spentBeforeToday,
+    putAside,
     baseDaily,
     dailyBudget,
     leftToday,
@@ -137,7 +147,7 @@ export function computeSnapshot(plan: Plan, expenses: Expense[], today: string):
     daysUnder,
     daysCounted,
     byCategory,
-    split: { savings, bills: billsTotal, spent: spentCycle, left: Math.max(0, leftCycle) },
+    split: { savings: round3(savings + putAside), bills: billsTotal, spent: spentCycle, left: Math.max(0, leftCycle) },
   };
 }
 

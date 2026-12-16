@@ -587,3 +587,74 @@ ion-footer::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Companion: goals, seasons, round-up, tools ---------- */
+.goal-hero { text-decoration: none; gap: 14px; }
+.goal-hero > *, .card.hero > .facts { position: relative; z-index: 1; }
+.goal-hero-top { display: flex; align-items: center; gap: 12px; }
+.goal-hero-ico {
+  width: 46px; height: 46px; border-radius: 16px; flex: none; background: var(--lime); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+}
+.goal-hero .row-text b, .goal-hero .row-text small { white-space: normal; }
+.hero-muted { color: rgba(255, 255, 255, 0.82); }
+.goal-hero .card-row { color: #fff; }
+
+.progress { display: block; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin-top: 4px; }
+.progress i { display: block; height: 100%; max-width: 100%; border-radius: 4px; background: var(--violet); transition: width 500ms ease; }
+.progress.on-brand { height: 10px; background: rgba(255, 255, 255, 0.24); }
+.progress.on-brand i { background: var(--lime); }
+
+.watch-line {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+}
+
+.goal-ico { background: var(--violet-tint); color: var(--violet-deep); }
+.goal-ico.done { background: var(--lime); color: var(--ink); }
+.goal-row { flex: 1; min-width: 0; color: inherit; text-decoration: none; min-height: 56px; }
+.order-btns { display: flex; flex: none; }
+
+.goal-line {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px;
+  background: var(--card); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none;
+}
+.goal-line .num { font-size: 16px; }
+.empty-goal { background: transparent; box-shadow: none; border: 1.5px dashed var(--border); }
+.empty-goal .row-text b, .empty-goal .row-text small { white-space: normal; }
+
+.season { display: flex; flex-direction: column; gap: 10px; }
+.season + .season { padding-top: 6px; border-top: 1px solid var(--line); }
+.season-body { display: flex; align-items: flex-end; gap: 12px; }
+.season-facts { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; min-width: 110px; }
+.season-ramadan { background: #ede6ff; color: #5b34c9; }
+.season-aid { background: #e6f7c9; color: #3f5a00; }
+.season-rentree { background: #e3e8ff; color: #2a3fd1; }
+.season-ete { background: #ffefd6; color: #8a5300; }
+
+.switch {
+  width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 0; flex: none; cursor: pointer;
+  background: var(--lavender); position: relative; transition: background 200ms ease;
+}
+.switch i {
+  position: absolute; top: 4px; inset-inline-start: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(17, 22, 58, 0.2); transition: inset-inline-start 200ms ease;
+}
+.switch[aria-checked='true'] { background: var(--brand); }
+.switch[aria-checked='true'] i { inset-inline-start: 24px; }
+.switch:disabled { opacity: 0.45; cursor: default; }
+
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tool { gap: 6px; text-decoration: none; color: var(--ink); padding: 16px; }
+.tool b { font-size: 15px; font-weight: 600; line-height: 19px; margin-top: 6px; }
+.tool small { font-size: 12px; line-height: 16px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.warn-tip { background: var(--careful-tint); color: var(--careful); }
+.small-box { min-height: 46px; }
+.small-box input { font-size: 16px; }
+.range { width: 100%; accent-color: var(--brand); height: 28px; margin: 0; }
+.sources { display: flex; flex-direction: column; gap: 6px; line-height: 18px; margin: 0 4px; }
+.sources b { color: var(--ink-2); }
+.goal-hero .row-text small.hero-muted { color: rgba(255, 255, 255, 0.86); }
+.lock-btn { height: auto; min-height: 48px; padding: 10px 16px; font-size: 15px; line-height: 20px; gap: 8px; }

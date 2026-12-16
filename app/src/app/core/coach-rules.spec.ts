@@ -1,5 +1,5 @@
 import { computeSnapshot } from './budget';
-import { coachReport } from './coach-rules';
+import { coachReport, unusualCategory } from './coach-rules';
 import { addDays } from './dates';
 import { Expense, Plan } from './models';
 
@@ -59,5 +59,29 @@ describe('coachReport', () => {
     const r = coachReport(plan, heavy, today, s);
     expect(r.insights[0].kind).toBe('overshoot');
     expect(r.streakCount).toBe(0);
+  });
+});
+
+describe('unusualCategory', () => {
+  const day = '2026-12-16';
+  const usual: Expense[] = Array.from({ length: 8 }, (_, w) => ({
+    id: `w${w}`,
+    amount: 20 + (w % 2) * 4,
+    category: 'shopping' as const,
+    day: addDays(day, -7 * (w + 1)),
+    time: '18:00',
+    source: 'manual' as const,
+  }));
+
+  it('spots a week far above the usual', () => {
+    const spike: Expense = { id: 's', amount: 90, category: 'shopping', day, time: '18:00', source: 'manual' };
+    const x = unusualCategory([...usual, spike], day);
+    expect(x?.id).toBe('shopping');
+    expect(x?.thisWeek).toBe(90);
+  });
+
+  it('stays quiet on a normal week', () => {
+    const normal: Expense = { id: 'n', amount: 22, category: 'shopping', day, time: '18:00', source: 'manual' };
+    expect(unusualCategory([...usual, normal], day)).toBeNull();
   });
 });

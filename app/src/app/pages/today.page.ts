@@ -7,7 +7,8 @@ import { I18n } from '../core/i18n.service';
 import { Key } from '../core/i18n/fr';
 import { Expense } from '../core/models';
 import { CountUp } from '../shared/count-up';
-import { CATEGORY_ICONS, Icon, IconName } from '../shared/icon';
+import { CATEGORY_ICONS, GOAL_ICONS, Icon, IconName } from '../shared/icon';
+import { Companion } from '../core/companion';
 import { TabBar } from '../shared/tab-bar';
 
 
@@ -24,6 +25,7 @@ import { TabBar } from '../shared/tab-bar';
             <small>{{ i.longDate(store.today()) }}</small>
             <h1>{{ i.t('greet') }}</h1>
           </div>
+          <a class="round-btn icon-only" routerLink="/settings" [attr.aria-label]="i.t('nav.settings')"><app-icon name="settings" /></a>
         </header>
 
         @if (store.newCycle() && store.plan(); as plan) {
@@ -81,6 +83,24 @@ import { TabBar } from '../shared/tab-bar';
             <span>{{ coach.headline() }}</span>
             <app-icon name="chevron" [size]="16" [weight]="2.2" [flip]="true" />
           </a>
+
+          @if (companion.main(); as g) {
+            <a class="goal-line" routerLink="/goals">
+              <span class="row-icon goal-ico"><app-icon [name]="goalIcon(g.goal.kind)" /></span>
+              <span class="row-text">
+                <b>{{ g.goal.name }}</b>
+                <small>{{ g.plan?.eta ? i.t('goal.readyIn', { date: i.monthYear(g.plan!.eta!) }) : i.t('goal.noEta') }}</small>
+                <span class="progress" role="img" [attr.aria-label]="i.t('goal.progressLabel', { pct: pct(g.progress) })"><i [style.width.%]="g.progress * 100"></i></span>
+              </span>
+              <span class="num strong">{{ pct(g.progress) }} %</span>
+            </a>
+          } @else {
+            <a class="goal-line empty-goal" routerLink="/goals/new">
+              <span class="row-icon goal-ico"><app-icon name="target" /></span>
+              <span class="row-text"><b>{{ i.t('goal.firstTitle') }}</b><small>{{ i.t('goal.firstText') }}</small></span>
+              <app-icon name="chevron" [size]="16" [weight]="2.2" [flip]="true" />
+            </a>
+          }
         }
       </div>
     </ion-content>
@@ -91,6 +111,15 @@ export class TodayPage {
   protected readonly store = inject(FlousiStore);
   protected readonly i = inject(I18n);
   protected readonly coach = inject(Coach);
+  protected readonly companion = inject(Companion);
+
+  protected goalIcon(kind: string): IconName {
+    return GOAL_ICONS[kind] ?? 'target';
+  }
+
+  protected pct(p: number): number {
+    return Math.floor(p * 100);
+  }
   protected readonly whole = (n: number) => this.i.money(n, 0);
 
   /** Whole dinars: what is left is rounded down, an overspend rounded up, so the screen never flatters. */
