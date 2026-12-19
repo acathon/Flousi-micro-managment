@@ -1,0 +1,1318 @@
+{
+ "updated_at": "2026-12-19T10:52:03.406Z",
+ "source": "prefero.tn",
+ "catalogues": [
+  {
+   "id": "823",
+   "store": "aziza",
+   "store_name": "Aziza",
+   "title": "Promos de la semaine du 16 décembre au 22 décembre",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-22",
+   "days_left": 3,
+   "url": "https://www.prefero.tn/catalogues/aziza/promos-de-la-semaine-du-16-decembre-au-22-decembre-823",
+   "image": "https://media.prefero.tn/brands/aziza/cover/2026/12/16/cover-1797410295083ce7wkwh8k.webp"
+  },
+  {
+   "id": "827",
+   "store": "carrefour",
+   "store_name": "Carrefour",
+   "title": "Catalogue Carrefour Sfax et Sousse - Fête de fin d'année",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour/catalogue-carrefour-sfax-et-sousse-fete-de-fin-d-annee-du-2026-12-16-au-2026-12-31-827",
+   "image": "https://media.prefero.tn/brands/carrefour/cover/2026/12/17/cover-1797494621702jpqfknf2i.webp"
+  },
+  {
+   "id": "826",
+   "store": "carrefour",
+   "store_name": "Carrefour",
+   "title": "Catalogue Carrefour - fête de fin d'année",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour/catalogue-carrefour-fete-de-fin-d-annee-du-2026-12-16-au-2026-12-31-826",
+   "image": "https://media.prefero.tn/brands/carrefour/cover/2026/12/17/cover-17974945112444qcv6cj7v.webp"
+  },
+  {
+   "id": "830",
+   "store": "carrefour-express",
+   "store_name": "Carrefour Express",
+   "title": "Catalogue Carrefour Express - Fête de fin d'année",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour-express/catalogue-carrefour-express-fete-de-fin-d-annee-du-2026-12-16-au-2026-12-31-830",
+   "image": "https://media.prefero.tn/brands/carrefour-express/cover/2026/12/17/cover-1797495166729he1d7eaaf.webp"
+  },
+  {
+   "id": "829",
+   "store": "carrefour-market",
+   "store_name": "Carrefour Market",
+   "title": "Catalogue Carrefour et Carrefour Market - Super promos",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour-market/catalogue-carrefour-et-carrefour-market-super-promos-du-2026-12-16-au-2026-12-31-829",
+   "image": "https://media.prefero.tn/brands/carrefour-market/cover/2026/12/17/cover-1797494940203h4wpnzkoy.webp"
+  },
+  {
+   "id": "828",
+   "store": "carrefour-market",
+   "store_name": "Carrefour Market",
+   "title": "Catalogue Carrefour Market - Fête de fin d'année",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour-market/catalogue-carrefour-market-fete-de-fin-d-annee-du-2026-12-16-au-2026-12-31-828",
+   "image": "https://media.prefero.tn/brands/carrefour-market/cover/2026/12/17/cover-1797494776089tp1016xwk.webp"
+  },
+  {
+   "id": "818",
+   "store": "carrefour-market",
+   "store_name": "Carrefour Market",
+   "title": "Leaflet MDD Carrefour & Carrefour market",
+   "valid_from": "2026-12-02",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour-market/leaflet-mdd-carrefour-carrefour-market-du-2026-12-02-au-2026-12-31-818",
+   "image": "https://media.prefero.tn/brands/carrefour-market/cover/2026/11/30/cover-1796057565718bl3ydkrdr.webp"
+  },
+  {
+   "id": "806",
+   "store": "carrefour-market",
+   "store_name": "Carrefour Market",
+   "title": "Catalogue Carrefour Market - Tout pour la maison",
+   "valid_from": "2026-11-18",
+   "valid_to": "2026-12-31",
+   "days_left": 12,
+   "url": "https://www.prefero.tn/catalogues/carrefour-market/catalogue-carrefour-market-tout-pour-la-maison-du-2026-11-18-au-2026-12-31-806",
+   "image": "https://media.prefero.tn/brands/carrefour-market/cover/2026/11/17/cover-17949343486883da3xpj5p.webp"
+  },
+  {
+   "id": "813",
+   "store": "mg",
+   "store_name": "MG",
+   "title": "flyer chauffage",
+   "valid_from": "2026-11-20",
+   "valid_to": "2027-01-03",
+   "days_left": 15,
+   "url": "https://www.prefero.tn/catalogues/magasin-generale/flyer-chauffage-813",
+   "image": "https://media.prefero.tn/brands/magasin-generale/cover/2026/11/25/cover-1795611927210ijbfp43yd.webp"
+  },
+  {
+   "id": "824",
+   "store": "monoprix",
+   "store_name": "Monoprix",
+   "title": "Catalogue Monoprix OC19 du 14/12/2026 au 03/01/2027",
+   "valid_from": "2026-12-14",
+   "valid_to": "2027-01-03",
+   "days_left": 15,
+   "url": "https://www.prefero.tn/catalogues/monoprix/catalogue-monoprix-oc19-du-14-12-2026-au-03-01-2027-824",
+   "image": "https://media.prefero.tn/brands/monoprix/cover/2026/12/16/cover-1797411899674tspzdasrf.webp"
+  }
+ ],
+ "products": [
+  {
+   "id": "24924",
+   "name": "Ecouteurs avec micro SHE3555 PHILIPS",
+   "brand": "PHILIPS",
+   "price": 14.99,
+   "old_price": 35,
+   "discount_pct": 57,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-son-casques-et-enceintes-324?productId=24924",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/10/27/image-5-1793115528384.jpg"
+  },
+  {
+   "id": "25568",
+   "name": "Masque Protecteur Brillance",
+   "brand": "Yves Rocher",
+   "price": 25.5,
+   "old_price": 51,
+   "discount_pct": 50,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25568",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080492162.jpg"
+  },
+  {
+   "id": "23725",
+   "name": "CASQUE SANS FIL M238BC MUSE",
+   "brand": "Muse",
+   "price": 149,
+   "old_price": 299.99,
+   "discount_pct": 50,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-son-casques-et-enceintes-324?productId=23725",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/05/01/image-11-1777649934341.jpg"
+  },
+  {
+   "id": "24582",
+   "name": "Smart TV 50 SAMSUNG QLED QA50Q60DAU",
+   "brand": "Samsung",
+   "price": 1419,
+   "old_price": 2459,
+   "discount_pct": 42,
+   "url": "https://www.prefero.tn/promos/darty/offre-darty-ecouteurs-casques-smartphones-et-smart-tv-467?productId=24582",
+   "image": "https://media.prefero.tn/brands/darty/products/2026/08/15/image-2-1786790708713.jpg"
+  },
+  {
+   "id": "25569",
+   "name": "équilibre Sérum Cuir Chevelu",
+   "brand": "Yves Rocher",
+   "price": 58.8,
+   "old_price": 84,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25569",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080504892.jpg"
+  },
+  {
+   "id": "24464",
+   "name": "Casque Alpine Muffy anti-bruit enfant CE certifié, protège l’audition des enfants",
+   "brand": "Fnac",
+   "price": 69,
+   "old_price": 97.99,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-son-casques-et-enceintes-324?productId=24464",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/08/02/image-8-1785685086634.jpg"
+  },
+  {
+   "id": "24573",
+   "name": "Casque Alpine Muffy anti-bruit enfant CE certifié, protège l’audition des enfants",
+   "brand": "Fnac",
+   "price": 69.99,
+   "old_price": 99.99,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-son-casques-et-enceintes-324?productId=24573",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/08/12/image-8-1786549085423.jpg"
+  },
+  {
+   "id": "25572",
+   "name": "Anti Age Global Concentré Anti-taches 14ml",
+   "brand": "Yves Rocher",
+   "price": 78.4,
+   "old_price": 112,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25572",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080530522.jpg"
+  },
+  {
+   "id": "25571",
+   "name": "Anti Age Global Crème Correctrice Confort Nuit",
+   "brand": "Yves Rocher",
+   "price": 84.7,
+   "old_price": 121,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25571",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080529117.jpg"
+  },
+  {
+   "id": "25570",
+   "name": "Anti Age Global Radiance L'emulsion Illuminatrice Spf30",
+   "brand": "Yves Rocher",
+   "price": 86.8,
+   "old_price": 124,
+   "discount_pct": 30,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25570",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080527828.jpg"
+  },
+  {
+   "id": "23880",
+   "name": "SMARTPHONE SAMSUNG GALAXY A07 LIGHT VIOLET 4/128",
+   "brand": "Samsung",
+   "price": 379.99,
+   "old_price": 479.99,
+   "discount_pct": 21,
+   "url": "https://www.prefero.tn/promos/darty/offre-darty-ecouteurs-casques-smartphones-et-smart-tv-467?productId=23880",
+   "image": "https://media.prefero.tn/brands/darty/products/2026/05/16/image-1-1778928316664.jpg"
+  },
+  {
+   "id": "25390",
+   "name": "Nutrition Shampooing Nourrissant",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25390",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302935390.jpg"
+  },
+  {
+   "id": "25386",
+   "name": "Shampooing Reconstituant Reparation 300ml",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25386",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302925914.jpg"
+  },
+  {
+   "id": "25383",
+   "name": "Couleur Shampooing Illuminateur Sans Sulfate",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25383",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302919805.jpg"
+  },
+  {
+   "id": "25382",
+   "name": "Brillance Shampooing Protecteur",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25382",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302917950.jpg"
+  },
+  {
+   "id": "25381",
+   "name": "Fraicheur Aprés-shampooing",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25381",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302916067.jpg"
+  },
+  {
+   "id": "25379",
+   "name": "Aprés-shampooing Brillance Protecteur",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25379",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302910001.jpg"
+  },
+  {
+   "id": "25378",
+   "name": "Fraicheur Shampooing Purifiant 300 Ml",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25378",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302907924.jpg"
+  },
+  {
+   "id": "25376",
+   "name": "Shampooing Lissage 300ml",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25376",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302904154.jpg"
+  },
+  {
+   "id": "25375",
+   "name": "Aprés-shampooing Boucles",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25375",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302902052.jpg"
+  },
+  {
+   "id": "25374",
+   "name": "Shampooing Boucles 300ml",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25374",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302900111.jpg"
+  },
+  {
+   "id": "25373",
+   "name": "Aprés-shampooing Douceur",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25373",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302898096.jpg"
+  },
+  {
+   "id": "25372",
+   "name": "Shampooing Douceur 300ml",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25372",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302896215.jpg"
+  },
+  {
+   "id": "25371",
+   "name": "Après-shampooing Reparation",
+   "brand": "Yves Rocher",
+   "price": 22.4,
+   "old_price": 28,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25371",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302894110.jpg"
+  },
+  {
+   "id": "25388",
+   "name": "Shampooing Traitant Anti-pelliculaire",
+   "brand": "Yves Rocher",
+   "price": 28.8,
+   "old_price": 36,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25388",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302931068.jpg"
+  },
+  {
+   "id": "25380",
+   "name": "Shampooing Fortifiant Anti-chute Sans Sulfate",
+   "brand": "Yves Rocher",
+   "price": 28.8,
+   "old_price": 36,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25380",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302914139.jpg"
+  },
+  {
+   "id": "25377",
+   "name": "Après-shampooing Fortifiant Anti-chute",
+   "brand": "Yves Rocher",
+   "price": 28.8,
+   "old_price": 36,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25377",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302905960.jpg"
+  },
+  {
+   "id": "25540",
+   "name": "Brume Corps & Cheveux Bois De Myrtilles",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25540",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994069458.jpg"
+  },
+  {
+   "id": "25539",
+   "name": "Brume Corps & Cheveux Miel De Poire",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25539",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994067245.jpg"
+  },
+  {
+   "id": "25538",
+   "name": "Brume Corps & Cheveux Karité Marron Glacé",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25538",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994064165.jpg"
+  },
+  {
+   "id": "25536",
+   "name": "Brume Parfumée Corps & Cheveux Mangue & Coriandre",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25536",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994056735.jpg"
+  },
+  {
+   "id": "25534",
+   "name": "Brume Parfumée Corps & Cheveux Framboise & Menthe Poivrée",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25534",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994053378.jpg"
+  },
+  {
+   "id": "25532",
+   "name": "Brume Parfumée Corps & Cheveux Vanille Bourbon",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25532",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994048701.jpg"
+  },
+  {
+   "id": "25530",
+   "name": "Brume Parfumée Corps&cheveux Cheveux Noix De Coco",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25530",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994044104.jpg"
+  },
+  {
+   "id": "25528",
+   "name": "Brume Parfumée Corps&cheveux Fleur Des Prés & Bruyère",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25528",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994036335.jpg"
+  },
+  {
+   "id": "25527",
+   "name": "Brume Parfumée Corps & Cheveux Argan & Pétales De Rose",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25527",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994034009.jpg"
+  },
+  {
+   "id": "25526",
+   "name": "Brume Parfumée Corps&cheveux Algue Sauvage & Criste Marine",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25526",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994031947.jpg"
+  },
+  {
+   "id": "25407",
+   "name": "Masque Hydro-repulpant (57776)",
+   "brand": "Yves Rocher",
+   "price": 30.4,
+   "old_price": 38,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25407",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796303024950.jpg"
+  },
+  {
+   "id": "23661",
+   "name": "CEINTURE COLMI SILICONE NOIR",
+   "brand": "Fnac",
+   "price": 31.2,
+   "old_price": 39,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23661",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-1-1776267601395.webp"
+  },
+  {
+   "id": "23632",
+   "name": "Suport voiture yesido (rearview mirror ) c192",
+   "brand": "Fnac",
+   "price": 31.2,
+   "old_price": 39,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23632",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-8-1776267552293.webp"
+  },
+  {
+   "id": "23631",
+   "name": "PAPIER PHOTO PORTABLE IMPRIMANTE XIAOMI",
+   "brand": "Fnac",
+   "price": 31.2,
+   "old_price": 39,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23631",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-7-1776267552183.webp"
+  },
+  {
+   "id": "25395",
+   "name": "Eco-recharge Shampooing Doux",
+   "brand": "Yves Rocher",
+   "price": 32,
+   "old_price": 40,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25395",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302950518.jpg"
+  },
+  {
+   "id": "25394",
+   "name": "Eco-recharge Shampooing Nourrissant",
+   "brand": "Yves Rocher",
+   "price": 32,
+   "old_price": 40,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25394",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302946664.jpg"
+  },
+  {
+   "id": "25392",
+   "name": "Shampooing Crème Ultra-nourrissant",
+   "brand": "Yves Rocher",
+   "price": 32,
+   "old_price": 40,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25392",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302942365.jpg"
+  },
+  {
+   "id": "25369",
+   "name": "Le Shampooing Solide Douceur 60g",
+   "brand": "Yves Rocher",
+   "price": 33.6,
+   "old_price": 42,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25369",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302890037.jpg"
+  },
+  {
+   "id": "25401",
+   "name": "Shampooing-douche Evidence Homme",
+   "brand": "Yves Rocher",
+   "price": 34.4,
+   "old_price": 43,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25401",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302988891.jpg"
+  },
+  {
+   "id": "25400",
+   "name": "Shampo-douche Bois De Sauge 200ml",
+   "brand": "Yves Rocher",
+   "price": 34.4,
+   "old_price": 43,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25400",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302985945.jpg"
+  },
+  {
+   "id": "25387",
+   "name": "Fraicheur Shampooing Sec Purifiant",
+   "brand": "Yves Rocher",
+   "price": 34.4,
+   "old_price": 43,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25387",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302928841.jpg"
+  },
+  {
+   "id": "25397",
+   "name": "Masque Ultra-nourrissant",
+   "brand": "Yves Rocher",
+   "price": 40.8,
+   "old_price": 51,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25397",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302954396.jpg"
+  },
+  {
+   "id": "25385",
+   "name": "Masque Reconstituant Profond",
+   "brand": "Yves Rocher",
+   "price": 40.8,
+   "old_price": 51,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25385",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302923784.jpg"
+  },
+  {
+   "id": "25368",
+   "name": "Sérum Fortifiant Thermoprotecteur",
+   "brand": "Yves Rocher",
+   "price": 40.8,
+   "old_price": 51,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25368",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302887598.jpg"
+  },
+  {
+   "id": "25396",
+   "name": "Boucles Créme De Définition 150ml",
+   "brand": "Yves Rocher",
+   "price": 41.6,
+   "old_price": 52,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25396",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302952557.jpg"
+  },
+  {
+   "id": "25384",
+   "name": "Après-shampooing Solide",
+   "brand": "Yves Rocher",
+   "price": 43.2,
+   "old_price": 54,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25384",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302921793.jpg"
+  },
+  {
+   "id": "25393",
+   "name": "Baume Botanique Reparation",
+   "brand": "Yves Rocher",
+   "price": 47.2,
+   "old_price": 59,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25393",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302944463.jpg"
+  },
+  {
+   "id": "25399",
+   "name": "Masque Cheveux Hydratant 3 En 1 Monoï",
+   "brand": "Yves Rocher",
+   "price": 48.8,
+   "old_price": 61,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25399",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302958555.jpg"
+  },
+  {
+   "id": "25424",
+   "name": "Riche Crème Anti-rides Bienfai 14ml",
+   "brand": "Yves Rocher",
+   "price": 50.4,
+   "old_price": 63,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25424",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/04/carousel-image-1-1796389413382.jpg"
+  },
+  {
+   "id": "25422",
+   "name": "Lift Pro Soin Regard Anti-ride 14ml",
+   "brand": "Yves Rocher",
+   "price": 52.8,
+   "old_price": 66,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25422",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/04/carousel-image-1-1796389405505.jpg"
+  },
+  {
+   "id": "25531",
+   "name": "Eau De Toilette Baies D'hiver -",
+   "brand": "Yves Rocher",
+   "price": 60,
+   "old_price": 75,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25531",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994046713.jpg"
+  },
+  {
+   "id": "25525",
+   "name": "Eau Fraîche Chèvrefeuille 100ml",
+   "brand": "Yves Rocher",
+   "price": 60,
+   "old_price": 75,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25525",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994029569.jpg"
+  },
+  {
+   "id": "25520",
+   "name": "Eau Fraîche Muguet 100ml",
+   "brand": "Yves Rocher",
+   "price": 60,
+   "old_price": 75,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25520",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994011273.jpg"
+  },
+  {
+   "id": "25391",
+   "name": "Fraicheur Masque Exfoliant 2en1 Pré-shampooing",
+   "brand": "Yves Rocher",
+   "price": 64,
+   "old_price": 80,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25391",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302937329.jpg"
+  },
+  {
+   "id": "25423",
+   "name": "Riche Créme Anti-rides Bienfai Nuit50ml",
+   "brand": "Yves Rocher",
+   "price": 68,
+   "old_price": 85,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25423",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/04/carousel-image-1-1796389410309.jpg"
+  },
+  {
+   "id": "25370",
+   "name": "Nutrition Huile Ultra-nourrissante",
+   "brand": "Yves Rocher",
+   "price": 68,
+   "old_price": 85,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25370",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302892087.jpg"
+  },
+  {
+   "id": "23634",
+   "name": "Charge rapide sans fil XIAOMI Mi 20W Charging Stan",
+   "brand": "Xiaomi",
+   "price": 71.2,
+   "old_price": 89,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23634",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-12-1776267552498.webp"
+  },
+  {
+   "id": "23633",
+   "name": "SMART TAG SAMSUNG T5300",
+   "brand": "Samsung",
+   "price": 71.2,
+   "old_price": 89,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23633",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-11-1776267552403.webp"
+  },
+  {
+   "id": "25421",
+   "name": "Lift Pro Creme Anti-rides Lift Nuit",
+   "brand": "Yves Rocher",
+   "price": 72.8,
+   "old_price": 91,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25421",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/04/carousel-image-1-1796389397992.jpg"
+  },
+  {
+   "id": "23638",
+   "name": "MONTRE CONNECTEE COLMI P81 GRIS",
+   "brand": "COLMI",
+   "price": 79.2,
+   "old_price": 99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23638",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-4-1776267557881.webp"
+  },
+  {
+   "id": "23637",
+   "name": "MONTRE CONNECTEE COLMI P81 BLEU",
+   "brand": "COLMI",
+   "price": 79.2,
+   "old_price": 99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23637",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-3-1776267557770.webp"
+  },
+  {
+   "id": "23636",
+   "name": "MONTRE CONNECTEE COLMI P81 NOIR",
+   "brand": "COLMI",
+   "price": 79.2,
+   "old_price": 99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23636",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-2-1776267557648.webp"
+  },
+  {
+   "id": "23635",
+   "name": "MONTRE CONNECTEE COLMI P81 ROSE",
+   "brand": "COLMI",
+   "price": 79.2,
+   "old_price": 99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23635",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-1-1776267557522.webp"
+  },
+  {
+   "id": "23640",
+   "name": "BRACELET CONNECTE XIAOMI BAND 9 ACTIVE BEIGE WHITE",
+   "brand": "Xiaomi",
+   "price": 79.99,
+   "old_price": 99.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23640",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-6-1776267558097.webp"
+  },
+  {
+   "id": "23639",
+   "name": "BRACELET CONNECTE XIAOMI BAND 9 ACTIVE BLACK",
+   "brand": "Xiaomi",
+   "price": 79.99,
+   "old_price": 99.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23639",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-5-1776267557982.webp"
+  },
+  {
+   "id": "25405",
+   "name": "Grand Soin Régénérant 75ml",
+   "brand": "Yves Rocher",
+   "price": 80.8,
+   "old_price": 101,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25405",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796303003915.jpg"
+  },
+  {
+   "id": "25565",
+   "name": "Eau De Parfum Tendres Instants 50ml",
+   "brand": "Yves Rocher",
+   "price": 89.6,
+   "old_price": 112,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25565",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080452469.jpg"
+  },
+  {
+   "id": "25564",
+   "name": "Eau De Parfum Ondes Positives 50 Ml",
+   "brand": "Yves Rocher",
+   "price": 89.6,
+   "old_price": 112,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25564",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080451276.jpg"
+  },
+  {
+   "id": "25563",
+   "name": "Eau De Parfum Calme Absolu 50 Ml",
+   "brand": "Yves Rocher",
+   "price": 89.6,
+   "old_price": 112,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25563",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080449861.jpg"
+  },
+  {
+   "id": "25537",
+   "name": "Eau Fraiche Poudrée Coffret",
+   "brand": "Yves Rocher",
+   "price": 96,
+   "old_price": 120,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25537",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994058818.jpg"
+  },
+  {
+   "id": "25535",
+   "name": "Eau Fraiche Pétillante Coffret",
+   "brand": "Yves Rocher",
+   "price": 96,
+   "old_price": 120,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25535",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994055574.jpg"
+  },
+  {
+   "id": "25533",
+   "name": "Eau Fraiche Aérienne Coffret",
+   "brand": "Yves Rocher",
+   "price": 96,
+   "old_price": 120,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25533",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994050937.jpg"
+  },
+  {
+   "id": "25359",
+   "name": "Eau De Parfum Evidence",
+   "brand": "Yves Rocher",
+   "price": 100,
+   "old_price": 125,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25359",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302863054.jpg"
+  },
+  {
+   "id": "25524",
+   "name": "Eau De Parfum Mon Rouge Bloom In Love 50ml",
+   "brand": "Yves Rocher",
+   "price": 101.6,
+   "old_price": 127,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25524",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994024867.jpg"
+  },
+  {
+   "id": "25522",
+   "name": "Eau De Parfum Mon Rouge 50ml Mon Rouge",
+   "brand": "Yves Rocher",
+   "price": 101.6,
+   "old_price": 127,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25522",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994017931.jpg"
+  },
+  {
+   "id": "23641",
+   "name": "MONTRE CONNECTEE XIAOMI REDMI WATCH 5 ACTIVE BLACK",
+   "brand": "Xiaomi",
+   "price": 103.2,
+   "old_price": 129,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23641",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-10-1776267558189.webp"
+  },
+  {
+   "id": "25361",
+   "name": "Eau De Parfum Mon Evidence 50ml",
+   "brand": "Yves Rocher",
+   "price": 108,
+   "old_price": 135,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25361",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302868028.jpg"
+  },
+  {
+   "id": "25360",
+   "name": "Eau De Parfum Comme Une Evidence Intense",
+   "brand": "Yves Rocher",
+   "price": 108,
+   "old_price": 135,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25360",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302866749.jpg"
+  },
+  {
+   "id": "25358",
+   "name": "Eau De Parfum - L'evidence 50ml",
+   "brand": "Yves Rocher",
+   "price": 108,
+   "old_price": 135,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25358",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302861648.jpg"
+  },
+  {
+   "id": "23642",
+   "name": "Montre connectée HONOR WATCH 2i INFOWEAR BLACK",
+   "brand": "HONOR",
+   "price": 111.99,
+   "old_price": 139.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23642",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-11-1776267558334.webp"
+  },
+  {
+   "id": "25523",
+   "name": "Bois De Sauge Eau De Toilette 100ml",
+   "brand": "Yves Rocher",
+   "price": 116,
+   "old_price": 145,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25523",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994021632.jpg"
+  },
+  {
+   "id": "25521",
+   "name": "Granit Bleu-eau De Toilette",
+   "brand": "Yves Rocher",
+   "price": 116,
+   "old_price": 145,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25521",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994013747.jpg"
+  },
+  {
+   "id": "25519",
+   "name": "Eau De Toilette Ambre Noir 100ml",
+   "brand": "Yves Rocher",
+   "price": 116,
+   "old_price": 145,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25519",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994007767.jpg"
+  },
+  {
+   "id": "25338",
+   "name": "Eau De Toilette Hoggar-100ml",
+   "brand": "Yves Rocher",
+   "price": 116,
+   "old_price": 145,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25338",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/03/carousel-image-1-1796302806115.jpg"
+  },
+  {
+   "id": "25567",
+   "name": "Sur La Lande Coffret Cadeau",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25567",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080463639.jpg"
+  },
+  {
+   "id": "25550",
+   "name": "Sur La Lande - Eau De Parfum",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25550",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994103508.jpg"
+  },
+  {
+   "id": "25549",
+   "name": "Plein Soleil - Eau De Parfum",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25549",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994098893.jpg"
+  },
+  {
+   "id": "25545",
+   "name": "Eau De Parfum Cuir De Nuit 100 Ml",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25545",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994080899.jpg"
+  },
+  {
+   "id": "25544",
+   "name": "Eau De Parfum Sel D'azur 100 Ml",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25544",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994079271.jpg"
+  },
+  {
+   "id": "25543",
+   "name": "Eau De Parfum Garden Party 100 Ml",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25543",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994076953.jpg"
+  },
+  {
+   "id": "25542",
+   "name": "Eau De Parfum Matin Blanc 100 Ml",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25542",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994075398.jpg"
+  },
+  {
+   "id": "25541",
+   "name": "Eau De Parfum Sable Fauve 100 Ml",
+   "brand": "Yves Rocher",
+   "price": 128,
+   "old_price": 160,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25541",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994071653.jpg"
+  },
+  {
+   "id": "23643",
+   "name": "REDMI WATCH 3 ACTIVE \"GRAY\" XIAOMI",
+   "brand": "Xiaomi",
+   "price": 135.2,
+   "old_price": 169,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23643",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-11-1776267563376.webp"
+  },
+  {
+   "id": "25562",
+   "name": "Coffret Eau De Toilette Granit Bleu 46767",
+   "brand": "Yves Rocher",
+   "price": 148,
+   "old_price": 185,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25562",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/12/carousel-image-1-1797080420436.jpg"
+  },
+  {
+   "id": "25552",
+   "name": "L'evidence Coffret Cadeau",
+   "brand": "Yves Rocher",
+   "price": 152,
+   "old_price": 190,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25552",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994108262.jpg"
+  },
+  {
+   "id": "25551",
+   "name": "Comme Une Evidence - Eau De Parfum Collector",
+   "brand": "Yves Rocher",
+   "price": 156,
+   "old_price": 195,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/yves-rocher/catalogue-yves-rocher-parfums-cheveux-idees-cadeaux-337?productId=25551",
+   "image": "https://media.prefero.tn/brands/yves-rocher/products/2026/12/11/carousel-image-1-1796994105880.jpg"
+  },
+  {
+   "id": "23644",
+   "name": "SUPPORT VOITURE AVEC CHARGEUR XIAOMI",
+   "brand": "Xiaomi",
+   "price": 156,
+   "old_price": 195,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23644",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-5-1776267573426.webp"
+  },
+  {
+   "id": "23646",
+   "name": "MONTRE CONNECTEE COLMI C63 BLEU",
+   "brand": "COLMI",
+   "price": 159.2,
+   "old_price": 199,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23646",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-7-1776267573659.webp"
+  },
+  {
+   "id": "23645",
+   "name": "MONTRE CONNECTEE COLMI C63 ROSE",
+   "brand": "COLMI",
+   "price": 159.2,
+   "old_price": 199,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23645",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-6-1776267573551.webp"
+  },
+  {
+   "id": "23648",
+   "name": "MONTRE CONNECTEE XIAOMI REDMI WATCH 5 LITE LIGHT G",
+   "brand": "Xiomi",
+   "price": 159.99,
+   "old_price": 199.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23648",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-9-1776267573870.webp"
+  },
+  {
+   "id": "23647",
+   "name": "MONTRE CONNECTEE XIAOMI REDMI WATCH 5 LITE BLACK",
+   "brand": "Xiomi",
+   "price": 159.99,
+   "old_price": 199.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23647",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-8-1776267573763.webp"
+  },
+  {
+   "id": "23649",
+   "name": "LUNETTES SMART E10 COLMI",
+   "brand": "COLMI",
+   "price": 199.2,
+   "old_price": 249,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23649",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-5-1776267578902.webp"
+  },
+  {
+   "id": "23650",
+   "name": "SAMSUNG GALAXY FIT 3 GRAY",
+   "brand": "Fnac",
+   "price": 207.2,
+   "old_price": 259,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23650",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-7-1776267579007.webp"
+  },
+  {
+   "id": "23651",
+   "name": "MONTRE CONNECTEE REDMI WATCH 5 SILVER GRAY",
+   "brand": "Xiaomi",
+   "price": 335.99,
+   "old_price": 419.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23651",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-12-1776267579099.webp"
+  },
+  {
+   "id": "23652",
+   "name": "HUAWEI WATCH FIT 3 BLACK",
+   "brand": "Huawei",
+   "price": 519.2,
+   "old_price": 649,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23652",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-5-1776267584086.webp"
+  },
+  {
+   "id": "23654",
+   "name": "MONTRE CONNECTEE XIAOMI WATCH S4 SILVER",
+   "brand": "Xiaomi",
+   "price": 543.99,
+   "old_price": 679.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23654",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-9-1776267584318.webp"
+  },
+  {
+   "id": "23653",
+   "name": "MONTRE CONNECTEE XIAOMI WATCH S4 BLACK",
+   "brand": "Xiaomi",
+   "price": 543.99,
+   "old_price": 679.99,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23653",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-8-1776267584211.webp"
+  },
+  {
+   "id": "23655",
+   "name": "SAMSUNG GALAXY WATCH 7 FE 40M BLACK",
+   "brand": "Samsung",
+   "price": 679.2,
+   "old_price": 849,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23655",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-10-1776267584449.webp"
+  },
+  {
+   "id": "23658",
+   "name": "SAMSUNG GALAXY WATCH 7 40M GREEN -",
+   "brand": "Samsung",
+   "price": 959.2,
+   "old_price": 1199,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23658",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-6-1776267589645.webp"
+  },
+  {
+   "id": "23657",
+   "name": "SAMSUNG GALAXY WATCH 5 44mm SAPHIRE",
+   "brand": "Samsung",
+   "price": 959.2,
+   "old_price": 1199,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23657",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-5-1776267589524.webp"
+  },
+  {
+   "id": "23656",
+   "name": "SAMSUNG GALAXY WATCH 8 40 mm GRAPHITE",
+   "brand": "Fnac",
+   "price": 959.2,
+   "old_price": 1199,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23656",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-4-1776267589426.webp"
+  },
+  {
+   "id": "23659",
+   "name": "SAMSUNG GALAXY WATCH 7 44M GREEN",
+   "brand": "Samsung",
+   "price": 1039.2,
+   "old_price": 1299,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23659",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-10-1776267589752.webp"
+  },
+  {
+   "id": "23660",
+   "name": "SAMSUNG GALAXY WATCH 8 CLASSIC 46 mm BLACK",
+   "brand": "Fnac",
+   "price": 1359.2,
+   "old_price": 1699,
+   "discount_pct": 20,
+   "url": "https://www.prefero.tn/promos/fnac/catalogue-fnac-promotions-et-ventes-flash-316?productId=23660",
+   "image": "https://media.prefero.tn/brands/fnac/products/2026/04/15/image-1-1776267594501.webp"
+  }
+ ]
+}
