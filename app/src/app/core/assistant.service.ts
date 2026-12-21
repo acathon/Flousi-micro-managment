@@ -1,7 +1,18 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Companion } from './companion';
 import { FlousiStore } from './flousi.store';
-import { budgetContext, BudgetContext, cleanKey, errorKind, GEMINI_BASE, GEMINI_MODEL, GeminiError, generateRequest, readAnswer, Turn } from './gemini';
+import {
+  budgetContext,
+  BudgetContext,
+  cleanKey,
+  errorKind,
+  GEMINI_BASE,
+  GEMINI_MODEL,
+  GeminiError,
+  generateRequest,
+  readAnswer,
+  Turn,
+} from './gemini';
 import { I18n } from './i18n.service';
 import { Vault } from './vault';
 
@@ -96,7 +107,12 @@ export class Assistant {
     this.busy.set(true);
     try {
       const body = generateRequest(this.i18n.lang(), context, history, q);
-      const res = await this.call('POST', `${GEMINI_BASE}/models/${GEMINI_MODEL}:generateContent`, this.key, body);
+      const res = await this.call(
+        'POST',
+        `${GEMINI_BASE}/models/${GEMINI_MODEL}:generateContent`,
+        this.key,
+        body,
+      );
       this.turns.update((t) => [...t, { role: 'model', text: readAnswer(res) }]);
     } catch (err) {
       // take the question back so it can be sent again
@@ -118,7 +134,12 @@ export class Assistant {
   }
 
   /** The key goes in a header, never in the URL, so it does not end up in logs. */
-  private async call(method: 'GET' | 'POST', url: string, key: string, body?: unknown): Promise<unknown> {
+  private async call(
+    method: 'GET' | 'POST',
+    url: string,
+    key: string,
+    body?: unknown,
+  ): Promise<unknown> {
     let res: Response;
     try {
       res = await fetch(url, {

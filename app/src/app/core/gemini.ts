@@ -64,7 +64,14 @@ export interface BudgetContext {
   spentByCategory: Partial<Record<CategoryId, number>>;
   /** this salary month, day by day (days without spending are left out) */
   spentByDay: Record<string, number>;
-  pastMonths: { start: string; end: string; salary: number; saved: number; spent: number; leftover: number }[];
+  pastMonths: {
+    start: string;
+    end: string;
+    salary: number;
+    saved: number;
+    spent: number;
+    leftover: number;
+  }[];
   goals: GoalSummary[];
   savedTotal: number;
 }
@@ -114,13 +121,26 @@ export function budgetContext(input: {
     },
     spentByCategory,
     spentByDay,
-    pastMonths: input.history.slice(-6).map((h) => ({ start: h.start, end: h.end, salary: h.salary, saved: h.saved, spent: h.spent, leftover: h.leftover })),
+    pastMonths: input.history
+      .slice(-6)
+      .map((h) => ({
+        start: h.start,
+        end: h.end,
+        salary: h.salary,
+        saved: h.saved,
+        spent: h.spent,
+        leftover: h.leftover,
+      })),
     goals: input.goals,
     savedTotal: input.savedTotal,
   };
 }
 
-const LANG_NAME: Record<Lang, string> = { fr: 'French', ar: 'Arabic (Modern Standard, a few Tunisian words are welcome)', en: 'English' };
+const LANG_NAME: Record<Lang, string> = {
+  fr: 'French',
+  ar: 'Arabic (Modern Standard, a few Tunisian words are welcome)',
+  en: 'English',
+};
 
 export function systemPrompt(lang: Lang, context: BudgetContext): string {
   return [
@@ -145,7 +165,12 @@ export interface Turn {
 }
 
 /** Body for POST models/{model}:generateContent. */
-export function generateRequest(lang: Lang, context: BudgetContext, history: Turn[], question: string) {
+export function generateRequest(
+  lang: Lang,
+  context: BudgetContext,
+  history: Turn[],
+  question: string,
+) {
   const turns = [...history.slice(-HISTORY_TURNS), { role: 'user' as const, text: question }];
   return {
     systemInstruction: { parts: [{ text: systemPrompt(lang, context) }] },
@@ -159,10 +184,14 @@ export function generateRequest(lang: Lang, context: BudgetContext, history: Tur
   };
 }
 
-export type GeminiErrorKind = 'badKey' | 'quota' | 'busy' | 'blocked' | 'empty' | 'offline' | 'other';
+export type GeminiErrorKind =
+  'badKey' | 'quota' | 'busy' | 'blocked' | 'empty' | 'offline' | 'other';
 
 export class GeminiError extends Error {
-  constructor(readonly kind: GeminiErrorKind, message?: string) {
+  constructor(
+    readonly kind: GeminiErrorKind,
+    message?: string,
+  ) {
     super(message ?? kind);
   }
 }
@@ -179,7 +208,8 @@ interface GenerateResponse {
 /** The answer's text, without thought summaries. Throws GeminiError when there is none. */
 export function readAnswer(body: unknown): string {
   const res = (body ?? {}) as GenerateResponse;
-  if (res.promptFeedback?.blockReason) throw new GeminiError('blocked', res.promptFeedback.blockReason);
+  if (res.promptFeedback?.blockReason)
+    throw new GeminiError('blocked', res.promptFeedback.blockReason);
   const cand = res.candidates?.[0];
   const text = (cand?.content?.parts ?? [])
     .filter((p) => !p.thought && typeof p.text === 'string')
@@ -187,7 +217,11 @@ export function readAnswer(body: unknown): string {
     .join('')
     .trim();
   if (text) return cleanText(text);
-  if (cand?.finishReason && ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'].includes(cand.finishReason)) throw new GeminiError('blocked', cand.finishReason);
+  if (
+    cand?.finishReason &&
+    ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'].includes(cand.finishReason)
+  )
+    throw new GeminiError('blocked', cand.finishReason);
   throw new GeminiError('empty', cand?.finishReason);
 }
 
@@ -203,9 +237,14 @@ export function cleanText(text: string): string {
 
 /** Sorts an HTTP error from the Gemini API into something the screen can explain. */
 export function errorKind(status: number, body: unknown): GeminiErrorKind {
-  const err = (body as { error?: { status?: string; message?: string; details?: { reason?: string }[] } } | null)?.error;
+  const err = (
+    body as {
+      error?: { status?: string; message?: string; details?: { reason?: string }[] };
+    } | null
+  )?.error;
   const reasons = (err?.details ?? []).map((d) => d?.reason ?? '');
-  if (reasons.some((r) => r.startsWith('API_KEY')) || status === 401 || status === 403) return 'badKey';
+  if (reasons.some((r) => r.startsWith('API_KEY')) || status === 401 || status === 403)
+    return 'badKey';
   if (status === 400 && /api key/i.test(err?.message ?? '')) return 'badKey';
   if (status === 429 || err?.status === 'RESOURCE_EXHAUSTED') return 'quota';
   if (status >= 500) return 'busy';
