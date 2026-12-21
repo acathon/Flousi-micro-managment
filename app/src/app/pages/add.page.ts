@@ -20,10 +20,13 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
   template: `
     <ion-content>
       <form class="page" (submit)="$event.preventDefault(); save()" novalidate>
-        <div class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <div class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('add.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <h1 style="font-size: 18px">{{ scan() === 'done' || scan() === 'failed' || scan() === 'rejected' || scan() === 'withdrawal' ? i.t('add.scanned') : i.t('add.title') }}</h1>
         </div>
+        </div>
+        <div class="sheet kit-sheet">
 
         @if (scan() === 'scanning' || photo()) {
           <div class="receipt-photo" [attr.aria-label]="i.t('add.scanning')">
@@ -85,6 +88,7 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
               <app-icon name="scan" />{{ photo() ? i.t('add.retake') : i.t('action.scan') }}
             </button>
           }
+        </div>
         </div>
       </form>
     </ion-content>

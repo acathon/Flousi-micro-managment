@@ -20,10 +20,13 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/goals" [attr.aria-label]="i.t('coach.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <h1>{{ view() && !editing() ? view()!.goal.name : isNew() ? i.t('goal.newTitle') : i.t('goal.editTitle') }}</h1>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         @if (editing()) {
           <form class="form" (submit)="$event.preventDefault(); save()" novalidate>
@@ -144,6 +147,7 @@ import { TabBar } from '../shared/tab-bar';
         } @else {
           <p class="empty">{{ i.t('goal.missing') }}</p>
         }
+        </div>
       </div>
     </ion-content>
     <ion-footer><app-tab-bar active="goals" /></ion-footer>

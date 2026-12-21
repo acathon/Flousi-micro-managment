@@ -24,12 +24,15 @@ interface HeatCell {
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <h1>{{ i.t('exp.title') }}</h1>
           @if (store.plan(); as plan) {
             <span class="round-btn" style="cursor: default">{{ i.shortDate(plan.cycleStart) }} – {{ i.shortDate(plan.nextPayday) }}</span>
           }
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         @if (store.snapshot(); as s) {
           <section class="card" [attr.aria-label]="i.t('salary.title')">
@@ -127,6 +130,7 @@ interface HeatCell {
             }
           </section>
         }
+        </div>
       </div>
     </ion-content>
     <ion-footer><app-tab-bar active="expenses" /></ion-footer>
