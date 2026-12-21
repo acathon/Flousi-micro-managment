@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Browser } from '@capacitor/browser';
 import { IonContent, IonFooter } from '@ionic/angular';
+import { Assistant } from '../core/assistant.service';
+import { GEMINI_KEY_PAGE, GeminiError } from '../core/gemini';
+import { Key } from '../core/i18n/fr';
 import { FlousiStore } from '../core/flousi.store';
 import { I18n } from '../core/i18n.service';
 import { Icon } from '../shared/icon';
@@ -40,6 +44,39 @@ import { TabBar } from '../shared/tab-bar';
           </section>
         }
 
+        <section class="card" id="ai" [attr.aria-label]="i.t('set.ai')">
+          <h2 style="display: flex; align-items: center; gap: 8px"><app-icon name="spark" />{{ i.t('set.ai') }}</h2>
+          @if (!ai.hasKey()) {
+            <span class="small muted" style="line-height: 18px">{{ i.t('set.ai.p') }}</span>
+            <label class="field">
+              {{ i.t('set.ai.label') }}
+              <span class="field-box">
+                <input type="password" autocomplete="off" autocapitalize="off" spellcheck="false" [value]="keyText()"
+                  (input)="keyText.set(value($event))" placeholder="AIza…" />
+              </span>
+            </label>
+            <div class="actions">
+              <button class="btn btn-outline" type="button" (click)="openKeyPage()">{{ i.t('set.ai.getKey') }}</button>
+              <button class="btn btn-primary" type="button" [disabled]="aiBusy() || !keyText().trim()" (click)="saveKey()">
+                {{ aiBusy() ? i.t('set.ai.checking') : i.t('set.ai.save') }}
+              </button>
+            </div>
+          } @else {
+            <span class="small">{{ i.t('set.ai.saved', { end: ai.keyHint() }) }}</span>
+            <div class="actions">
+              <button class="btn btn-outline" type="button" [disabled]="aiBusy()" (click)="testKey()">
+                {{ aiBusy() ? i.t('set.ai.checking') : i.t('set.ai.test') }}
+              </button>
+              <a class="btn btn-primary" routerLink="/assistant">{{ i.t('set.ai.open') }}</a>
+            </div>
+            <button class="btn btn-ghost" type="button" style="flex: none; color: var(--careful)" (click)="removeKey()">{{ i.t('set.ai.remove') }}</button>
+          }
+          @if (aiNote(); as n) {
+            <span class="small" role="status" [class.good]="aiOk()" [style.color]="aiOk() ? null : 'var(--over)'">{{ n }}</span>
+          }
+          <span class="tiny muted" style="line-height: 17px">{{ i.t('ai.sent.free') }}</span>
+        </section>
+
         <section class="card small" style="line-height: 19px; color: var(--ink-2)">
           <p style="margin: 0">{{ i.t('set.widget') }}</p>
           <p style="margin: 0">{{ i.t('set.privacy') }}</p>
@@ -67,6 +104,55 @@ export class SettingsPage {
   protected readonly i = inject(I18n);
   private readonly router = inject(Router);
   protected readonly confirming = signal(false);
+  protected readonly ai = inject(Assistant);
+  protected readonly keyText = signal('');
+  protected readonly aiBusy = signal(false);
+  protected readonly aiNote = signal('');
+  protected readonly aiOk = signal(false);
+
+  constructor() {
+    this.ai.load();
+  }
+
+  protected value(event: Event): string {
+    return (event.target as HTMLInputElement).value;
+  }
+
+  protected async openKeyPage(): Promise<void> {
+    await Browser.open({ url: GEMINI_KEY_PAGE });
+  }
+
+  protected saveKey(): Promise<void> {
+    return this.checkKey(async () => {
+      await this.ai.saveKey(this.keyText());
+      this.keyText.set('');
+    });
+  }
+
+  protected testKey(): Promise<void> {
+    return this.checkKey(() => this.ai.testKey());
+  }
+
+  protected async removeKey(): Promise<void> {
+    await this.ai.removeKey();
+    this.aiNote.set('');
+  }
+
+  private async checkKey(run: () => Promise<void>): Promise<void> {
+    this.aiBusy.set(true);
+    this.aiNote.set('');
+    try {
+      await run();
+      this.aiOk.set(true);
+      this.aiNote.set(this.i.t('set.ai.ok'));
+    } catch (err) {
+      const kind = err instanceof GeminiError ? err.kind : 'other';
+      this.aiOk.set(false);
+      this.aiNote.set(this.i.t(`ai.err.${kind}` as Key));
+    } finally {
+      this.aiBusy.set(false);
+    }
+  }
 
   protected async reset(): Promise<void> {
     await this.store.reset();

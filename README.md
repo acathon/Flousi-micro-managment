@@ -20,6 +20,7 @@ Android 8 or later.
 - **A budget for today.** Your salary minus savings and fixed bills, spread over the days until payday. Spend less today and tomorrow gets more.
 - **Last 7 days and the salary split** at a glance, plus a warning when your pace won't last until payday.
 - **Coach.** A streak of days under budget, a small challenge for today, and plain remarks on your month (payday forecast, biggest category, week-on-week change, bonus savings). These are simple sums done on the phone: no online AI, nothing is sent.
+- **Assistant (optional, Gemini).** Paste your own free Gemini API key in the settings and ask questions about your month, your spending or your goals. The phone calls Google directly, with a summary of your numbers (see Privacy). Without a key, nothing changes.
 - **Receipts.** Photograph a ticket and the total, store and date are read on the phone. This works for French and English tickets, not Arabic script.
 - **Expenses by category**, with a donut chart.
 - **Bons plans.** Supermarket catalogues (Aziza, MG, Carrefour, Monoprix, Géant, Biwai…) that are valid today, plus the biggest discounts.
@@ -86,3 +87,5 @@ npm run deals -- out/deals.json  # what the daily GitHub job runs
 ## Privacy
 
 Flousi has no account, no analytics and no ads. The salary, bills, expenses and receipt photos never leave the phone. The only network requests are for public deals lists, from GitHub and prefero.tn.
+
+One exception, only if you turn it on: the **Gemini assistant**. Your API key is encrypted with the Android Keystore and kept apart from the budget data; it is never put in a URL or a log. With each question the phone sends Google your question, the conversation so far, and a summary of your numbers: salary, savings rate, total bills, spending per category and per day this month, the last 6 months' totals and your goals. Store names, notes, bill names, single expenses and receipt photos are never sent. The assistant screen shows the exact data under "Ce qui part chez Google". On Gemini's free tier, Google may use these exchanges to improve its products. Remove the key in the settings to stop.
