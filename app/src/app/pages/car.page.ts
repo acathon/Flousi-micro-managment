@@ -22,10 +22,13 @@ const CVS = [4, 5, 6, 7, 8, 9, 10, 12];
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/goals" [attr.aria-label]="i.t('coach.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <div class="greet"><h1>{{ i.t('car.title') }}</h1><small>{{ i.t('car.sub') }}</small></div>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         <div class="segment" role="radiogroup" [attr.aria-label]="i.t('car.kind')">
           @for (k of kinds; track k) {
@@ -144,6 +147,7 @@ const CVS = [4, 5, 6, 7, 8, 9, 10, 12];
         } @else {
           <p class="empty">{{ i.t('car.enterPrice') }}</p>
         }
+        </div>
       </div>
     </ion-content>
     <ion-footer><app-tab-bar active="goals" /></ion-footer>

@@ -19,13 +19,29 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <div class="greet">
             <h1>{{ i.t('goals.title') }}</h1>
             <small>{{ i.t('goals.perMonth', { n: i.dinars(c.perMonth()) }) }}</small>
           </div>
           <a class="round-btn" routerLink="/goals/new"><app-icon name="plus" [weight]="2.4" />{{ i.t('goals.new') }}</a>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
+
+        <nav class="kit-tiles" [attr.aria-label]="i.t('goals.title')">
+          @for (g of c.goals(); track g.goal.id; let n = $index) {
+            <a class="kit-tile" [class.on]="n === 0 && !g.goal.done" [routerLink]="['/goals', g.goal.id]" [style.animation-delay.ms]="50 * n">
+              <span class="kit-tile-ico"><app-icon [name]="g.goal.done ? 'check' : icon(g.goal.kind)" [size]="34" [weight]="1.6" /></span>
+              <span class="kit-tile-name">{{ g.goal.name }}</span>
+            </a>
+          }
+          <a class="kit-tile" routerLink="/goals/new">
+            <span class="kit-tile-ico add"><app-icon name="plus" [size]="34" [weight]="1.8" /></span>
+            <span class="kit-tile-name">{{ i.t('goals.new') }}</span>
+          </a>
+        </nav>
 
         @if (c.main(); as g) {
           <a class="card hero goal-hero" [routerLink]="['/goals', g.goal.id]">
@@ -147,6 +163,7 @@ import { TabBar } from '../shared/tab-bar';
             <b>{{ i.t('jam.title') }}</b>
             <small class="muted">{{ i.t('tools.jamSub') }}</small>
           </a>
+        </div>
         </div>
       </div>
     </ion-content>

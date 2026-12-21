@@ -2,11 +2,12 @@ import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { FlousiStore } from './core/flousi.store';
 
-/** Everything but setup, deals and catalogues needs a salary plan first. */
-const hasPlan = () => (inject(FlousiStore).plan() ? true : inject(Router).createUrlTree(['/setup']));
+/** Everything but welcome, setup, deals and catalogues needs a salary plan first: without one, the welcome screens come first. */
+const hasPlan = () => (inject(FlousiStore).plan() ? true : inject(Router).createUrlTree(['/welcome']));
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'today' },
+  { path: 'welcome', loadComponent: () => import('./pages/welcome.page').then((m) => m.WelcomePage) },
   { path: 'setup', loadComponent: () => import('./pages/setup.page').then((m) => m.SetupPage) },
   { path: 'today', canActivate: [hasPlan], loadComponent: () => import('./pages/today.page').then((m) => m.TodayPage) },
   { path: 'coach', canActivate: [hasPlan], loadComponent: () => import('./pages/coach.page').then((m) => m.CoachPage) },
