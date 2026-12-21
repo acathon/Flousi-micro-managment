@@ -1,5 +1,5 @@
 import { addDays } from './dates';
-import { computeSnapshot, rollover, totalSaved } from './budget';
+import { computeSnapshot, defaultNextPayday, rollover, startNewSalary, totalSaved } from './budget';
 import { AppData, EMPTY_DATA, Expense, Plan } from './models';
 
 const plan: Plan = {
@@ -132,5 +132,56 @@ describe('rollover', () => {
     const next = rollover(data, '2027-02-03');
     expect(next.history).toHaveLength(2);
     expect(next.plan?.nextPayday).toBe('2027-02-25');
+  });
+});
+
+describe('startNewSalary', () => {
+  const data: AppData = { ...EMPTY_DATA, plan, expenses };
+
+  it('closes the current month the day before and counts again from the new salary', () => {
+    const next = startNewSalary(data, { salary: 2600, start: '2026-12-15', nextPayday: '2027-01-25' });
+    expect(next.plan).toEqual({ ...plan, salary: 2600, cycleStart: '2026-12-15', nextPayday: '2027-01-25' });
+    // 25 Nov to 14 Dec: 870 spent of 1295; today's 21.25 now belongs to the new month
+    expect(next.history).toEqual([
+      { start: '2026-11-25', end: '2026-12-15', salary: 2400, saved: 240, spent: 870, leftover: 425 },
+    ]);
+    const snap = computeSnapshot(next.plan!, next.expenses, '2026-12-15');
+    expect(snap.flexible).toBe(1475);
+    expect(snap.daysTotal).toBe(41);
+    expect(snap.spentCycle).toBe(21.25);
+    expect(snap.dailyBudget).toBeCloseTo(35.976, 3);
+    expect(totalSaved(next)).toBe(500);
+  });
+
+  it('only changes the amounts when the new salary starts on the same day', () => {
+    const next = startNewSalary(data, { salary: 2500, start: '2026-11-25', nextPayday: '2026-12-26' });
+    expect(next.history).toEqual([]);
+    expect(next.plan?.salary).toBe(2500);
+    expect(next.plan?.cycleStart).toBe('2026-11-25');
+    expect(next.plan?.nextPayday).toBe('2026-12-26');
+  });
+
+  it('refuses a start before the current month or a payday not after the start', () => {
+    expect(startNewSalary(data, { salary: 2600, start: '2026-11-20', nextPayday: '2026-12-20' })).toBe(data);
+    expect(startNewSalary(data, { salary: 2600, start: '2026-12-15', nextPayday: '2026-12-15' })).toBe(data);
+    expect(startNewSalary(data, { salary: 0, start: '2026-12-15', nextPayday: '2027-01-15' })).toBe(data);
+  });
+
+  it('rolls over normally afterwards', () => {
+    const next = startNewSalary(data, { salary: 2600, start: '2026-12-15', nextPayday: '2027-01-25' });
+    const later = rollover(next, '2027-01-25');
+    expect(later.history).toHaveLength(2);
+    expect(later.history[1]).toMatchObject({ start: '2026-12-15', end: '2027-01-25', salary: 2600 });
+    expect(later.plan?.nextPayday).toBe('2027-02-25');
+  });
+});
+
+describe('defaultNextPayday', () => {
+  it('keeps the usual salary day when paid a few days early', () => {
+    expect(defaultNextPayday('2026-12-21', '2026-12-25', '2026-12-22', '2027-02-04')).toBe('2027-01-25');
+  });
+
+  it('uses the coming payday when the new salary is far from it', () => {
+    expect(defaultNextPayday('2026-12-10', '2026-12-25', '2026-12-11', '2027-01-24')).toBe('2026-12-25');
   });
 });
