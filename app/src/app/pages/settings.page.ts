@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Browser } from '@capacitor/browser';
 import { IonContent, IonFooter } from '@ionic/angular';
@@ -76,6 +76,10 @@ import { TabBar } from '../shared/tab-bar';
           }
           <span class="tiny muted" style="line-height: 17px">{{ i.t('ai.sent.free') }}</span>
         </section>
+        <a class="card" routerLink="/deals" [queryParams]="{ tab: 'list' }" style="flex-direction: row; align-items: center; justify-content: space-between; text-decoration: none; color: inherit">
+          <span class="row-text"><b>{{ i.t('set.list') }}</b><small>{{ listLine() }}</small></span>
+          <app-icon name="chevron" [flip]="true" />
+        </a>
 
         <section class="card small" style="line-height: 19px; color: var(--ink-2)">
           <p style="margin: 0">{{ i.t('set.widget') }}</p>
@@ -153,6 +157,12 @@ export class SettingsPage {
       this.aiBusy.set(false);
     }
   }
+  protected readonly listLine = computed(() => {
+    const { watchlist, alerts } = this.store.data();
+    const n = watchlist.length;
+    const count = n === 0 ? this.i.t('set.listEmpty') : n === 1 ? this.i.t('set.listOne') : this.i.t('set.listCount', { n });
+    return alerts.on ? `${count} · ${this.i.t('set.listAlert', { time: alerts.time })}` : count;
+  });
 
   protected async reset(): Promise<void> {
     await this.store.reset();

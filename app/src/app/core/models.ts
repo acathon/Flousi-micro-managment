@@ -103,6 +103,19 @@ export interface RoundUp {
   fundId: string | null;
 }
 
+/** A product to look for in the day's deals, e.g. "lait delice" or "cafe bondin". */
+export interface WatchItem {
+  id: string;
+  words: string;
+  addedAt: string;
+}
+
+/** The daily notification of the list's best deals. time is local HH:mm. */
+export interface DealAlerts {
+  on: boolean;
+  time: string;
+}
+
 export interface AppData {
   version: 1;
   lang: Lang;
@@ -113,6 +126,8 @@ export interface AppData {
   seasons: SeasonFund[];
   moves: GoalMove[];
   roundUp: RoundUp;
+  watchlist: WatchItem[];
+  alerts: DealAlerts;
 }
 
 export const EMPTY_DATA: AppData = {
@@ -125,6 +140,9 @@ export const EMPTY_DATA: AppData = {
   seasons: [],
   moves: [],
   roundUp: { on: false, fundId: null },
+  watchlist: [],
+  // after the GitHub copy of 09:23 (see .github/workflows/deals.yml), with room for its delays
+  alerts: { on: false, time: '10:00' },
 };
 
 export interface Catalogue {

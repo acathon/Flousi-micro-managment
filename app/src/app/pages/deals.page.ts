@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Browser } from '@capacitor/browser';
 import { IonContent, IonFooter, IonRefresher, IonRefresherContent } from '@ionic/angular';
 import { comparePrices, DealSort, filterDeals, goalPicks, isUsualShop, PriceCheck, saving, Shop, shopOf, shopsOf, usualShops } from '../core/deal-picks';
@@ -11,6 +12,9 @@ import { UiService } from '../core/ui.service';
 import { Catalogue, ProductDeal } from '../core/models';
 import { Icon } from '../shared/icon';
 import { TabBar } from '../shared/tab-bar';
+import { WatchList } from './watch-list';
+
+type DealsTab = 'cat' | 'promo' | 'list';
 
 type View = 'list' | 'grid';
 const VIEW_KEY = 'flousi-deals-view';
@@ -24,7 +28,7 @@ const MIN_PCTS = [0, 20, 40];
  */
 @Component({
   selector: 'app-deals',
-  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, NgTemplateOutlet, RouterLink, TabBar, Icon],
+  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, NgTemplateOutlet, RouterLink, TabBar, Icon, WatchList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ion-content>
@@ -59,6 +63,7 @@ const MIN_PCTS = [0, 20, 40];
           <div class="segment" role="tablist" [attr.aria-label]="i.t('deals.title')">
             <button role="tab" [attr.aria-selected]="tab() === 'cat'" (click)="tab.set('cat')">{{ i.t('deals.catalogues') }}</button>
             <button role="tab" [attr.aria-selected]="tab() === 'promo'" (click)="tab.set('promo')">{{ i.t('deals.discounts') }}</button>
+            <button role="tab" [attr.aria-selected]="tab() === 'list'" (click)="tab.set('list')">{{ i.t('list.tab') }}</button>
           </div>
 
           @if (deals.status() === 'offline') {
@@ -68,7 +73,9 @@ const MIN_PCTS = [0, 20, 40];
             <div class="tip"><app-icon name="bulb" [size]="18" /><span>{{ i.t('deals.tip') }}</span></div>
           }
 
-          @if (deals.status() === 'error' && !deals.data()) {
+          @if (tab() === 'list') {
+            <app-watch-list />
+          } @else if (deals.status() === 'error' && !deals.data()) {
             <div class="card" style="align-items: center; text-align: center">
               <p style="margin: 0" class="muted">{{ i.t('deals.unavailable') }}</p>
               <button class="btn btn-outline" style="flex: none; width: 100%" (click)="deals.load(true)">{{ i.t('deals.retry') }}</button>
@@ -269,7 +276,7 @@ export class DealsPage {
   private readonly flousi = inject(FlousiStore);
   private readonly ui = inject(UiService);
   protected readonly i = inject(I18n);
-  protected readonly tab = signal<'cat' | 'promo'>('cat');
+  protected readonly tab = signal<DealsTab>('cat');
   protected readonly minPcts = MIN_PCTS;
   /** Pictures that failed to load (offline, moved): those show the letters or the discount instead. */
   protected readonly broken = signal<ReadonlySet<string>>(new Set());
@@ -285,6 +292,13 @@ export class DealsPage {
 
   constructor() {
     this.deals.load();
+    // /deals?tab=list: from the daily notification and from the settings
+    inject(ActivatedRoute)
+      .queryParamMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const tab = params.get('tab');
+        if (tab === 'cat' || tab === 'promo' || tab === 'list') this.tab.set(tab);
+      });
   }
 
   ionViewWillEnter(): void {
