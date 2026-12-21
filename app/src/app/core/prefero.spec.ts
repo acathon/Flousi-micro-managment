@@ -141,6 +141,11 @@ const BRAND_CARDS_HTML = `
     <img alt="SAMSUNG GALAXY FIT 3 GRAY"><img alt="Fnac">
     <h3>SAMSUNG GALAXY FIT 3 GRAY</h3><span>207.20 DT</span><s>259.00</s><span>DT</span>
   </a>
+  <a href="/promos/fnac/casques-327?productId=811">
+    <img src="https://media.prefero.tn/logos/logo_fnac.webp" alt="Fnac">
+    <img src="https://media.prefero.tn/brands/fnac/products/p811.jpg" alt="CASQUE JBL TUNE 520">
+    <span>JBL</span><span>99.00 DT</span><s>149.00</s><span>DT</span>
+  </a>
 </section>`;
 
 describe('discounts with a brand label', () => {
@@ -154,9 +159,19 @@ describe('discounts with a brand label', () => {
     expect(byId('703').name).toBe('SAMSUNG GALAXY FIT 3 GRAY');
   });
 
+  it('says which shop sells it, with its logo when the card has one', () => {
+    expect(byId('24924').shop).toBe('fnac');
+    expect(byId('24924').shop_name).toBe('Fnac');
+    expect(byId('501').shop_name).toBe('Darty');
+    expect(byId('501').shop_logo).toBeNull();
+    expect(byId('811').shop_logo).toBe('https://media.prefero.tn/logos/logo_fnac.webp');
+    expect(byId('811').image).toBe('https://media.prefero.tn/brands/fnac/products/p811.jpg');
+  });
+
   it('shows the brand when the card has one, else the shop', () => {
     expect(products.map((p) => [p.id, p.brand])).toEqual([
       ['24924', 'PHILIPS'],
+      ['811', 'JBL'],
       ['501', 'Samsung'],
       ['602', 'Fnac'],
       ['703', 'Fnac'],

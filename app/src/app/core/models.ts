@@ -5,12 +5,12 @@ export type CategoryId = 'groceries' | 'cafe' | 'shopping' | 'transport' | 'heal
 export const CATEGORIES: CategoryId[] = ['groceries', 'cafe', 'shopping', 'transport', 'health', 'other'];
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
-  groceries: '#3B5BFF',
+  groceries: '#00D09E',
   cafe: '#FFB547',
-  shopping: '#8B5CF6',
-  transport: '#9BD23C',
-  other: '#B6BBD8',
-  health: '#14B8A6',
+  shopping: '#0068FF',
+  transport: '#6DB6FE',
+  other: '#9DB8AE',
+  health: '#F27BA8',
 };
 
 export interface Bill {
@@ -148,6 +148,10 @@ export interface ProductDeal {
   discount_pct?: number | null;
   url: string;
   image?: string | null;
+  /** the shop that sells it: prefero's slug ("fnac"), its name ("Fnac") and its logo picture */
+  shop?: string;
+  shop_name?: string;
+  shop_logo?: string | null;
 }
 
 export interface DealsSnapshot {

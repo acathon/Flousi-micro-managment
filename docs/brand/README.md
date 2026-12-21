@@ -1,5 +1,20 @@
 # Flousi — charte graphique « Pop électrique »
 
+> **Décembre 2026 : l'app passe à la palette « Menthe ».** Mise en page : un bandeau menthe en haut de l'écran, une grande feuille arrondie qui monte dessus, des onglets et une barre du bas en pastilles. Le ton, la typo (Rubik, qui a l'arabe, et Bricolage Grotesque) et le logo restent ceux décrits plus bas ; seules les couleurs changent. Les images de cette page montrent encore la version bleue.
+>
+> | Rôle | Couleur |
+> | --- | --- |
+> | Menthe (marque, bandeau) | `#00D09E` |
+> | Texte sur menthe et texte principal (vert nuit) | `#093030` |
+> | Fond, feuille | `#F1FFF3` |
+> | Pastilles, champs, pistes | `#DFF7E2` |
+> | Texte de marque sur fond clair | `#00795C` |
+> | Argent qui sort, remises (océan) | `#0068FF` |
+> | Épargne | `#3299FF` |
+> | Blocs sombres (scan, progression) | `#052224` |
+>
+> Le blanc ne va pas sur la menthe : il se lit mal. Le texte y est en vert nuit (7,6:1).
+
 ![Planche de la marque](brand-board.png)
 
 Flousi est un outil personnel de micro-finance au quotidien : on entre son salaire, l'app calcule un budget par jour, suit les dépenses, lit les tickets de caisse et donne des conseils simples, calculés sur le téléphone. Cette charte décrit comment l'app doit avoir l'air et parler. Elle s'applique à l'app, aux widgets Android, à l'icône et aux visuels du dépôt.

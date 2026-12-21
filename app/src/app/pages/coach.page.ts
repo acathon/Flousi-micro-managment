@@ -30,7 +30,7 @@ import { TabBar } from '../shared/tab-bar';
             <div style="display: flex; align-items: baseline; gap: 10px; z-index: 1">
               <span class="big-stat num">{{ r.streakCount }}</span>
               <span style="font-size: 15px; font-weight: 600">{{ r.streakCount === 1 ? i.t('coach.streakOne') : i.t('coach.streakDays') }}</span>
-              <app-icon name="flame" [size]="26" [weight]="2.2" style="color: var(--lime); margin-inline-start: auto" />
+              <app-icon name="flame" [size]="26" [weight]="2.2" style="color: var(--night); margin-inline-start: auto" />
             </div>
             <div class="streak" role="img" [attr.aria-label]="streakLabel()" style="z-index: 1">
               @for (d of r.streak; track d.day) {
@@ -38,7 +38,7 @@ import { TabBar } from '../shared/tab-bar';
                    [style.outline]="d.state === 'today' ? '2px solid #fff' : null">{{ d.state === 'today' ? i.t('week.today') : i.weekday(d.day) }}</i>
               }
             </div>
-            <span class="small" style="color: #e7e3f5; z-index: 1">{{ r.streakCount > 0 ? i.t('coach.streakGo', { n: i.dinars(baseDaily()) }) : i.t('coach.streakZero', { n: i.dinars(baseDaily()) }) }}</span>
+            <span class="small hero-muted" style="z-index: 1">{{ r.streakCount > 0 ? i.t('coach.streakGo', { n: i.dinars(baseDaily()) }) : i.t('coach.streakZero', { n: i.dinars(baseDaily()) }) }}</span>
           </section>
 
           @if (r.challenge; as c) {
