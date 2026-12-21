@@ -155,6 +155,8 @@ export interface Catalogue {
   days_left: number;
   url: string;
   image?: string | null;
+  /** the site it was read on: 'prefero.tn', 'lescatalogues.tn'… */
+  source?: string;
 }
 
 export interface ProductDeal {
@@ -170,6 +172,8 @@ export interface ProductDeal {
   shop?: string;
   shop_name?: string;
   shop_logo?: string | null;
+  /** the site it was read on: 'prefero.tn', 'cpromo.tn'… */
+  source?: string;
 }
 
 export interface DealsSnapshot {
@@ -177,4 +181,6 @@ export interface DealsSnapshot {
   source: string;
   catalogues: Catalogue[];
   products: ProductDeal[];
+  /** sources that could not be read this time (shown on the GitHub run page) */
+  errors?: string[];
 }

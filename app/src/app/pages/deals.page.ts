@@ -353,7 +353,7 @@ export class DealsPage {
     const when = new Intl.DateTimeFormat(this.i.lang() === 'ar' ? 'ar-TN' : this.i.lang() === 'en' ? 'en-GB' : 'fr-TN', {
       day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
     }).format(d);
-    return this.i.t('deals.updated', { when });
+    return this.i.t('deals.updated', { when, sources: this.deals.data()?.source || 'prefero.tn' });
   });
 
   protected shop(p: ProductDeal): Shop {

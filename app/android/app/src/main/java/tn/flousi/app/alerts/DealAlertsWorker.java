@@ -138,7 +138,8 @@ public class DealAlertsWorker extends Worker {
                 p.isNull("brand") ? "" : p.optString("brand"),
                 p.optDouble("price", 0),
                 p.isNull("discount_pct") ? 0 : p.optInt("discount_pct", 0),
-                p.optString("url")
+                p.optString("url"),
+                p.isNull("shop_name") ? "" : p.optString("shop_name")
             ));
         }
         return out;
@@ -149,7 +150,7 @@ public class DealAlertsWorker extends Worker {
         String sep = config.optString("decimalSep", ",");
         List<String> lines = new ArrayList<>();
         for (DealMatcher.Deal d : found) {
-            String store = DealMatcher.storeOf(d.url, stores);
+            String store = DealMatcher.storeOf(d, stores);
             String pattern = d.pct > 0
                 ? DealAlerts.text(config, "lineOff", "{name} · {store} : {price} DT (−{pct} %)")
                 : DealAlerts.text(config, "line", "{name} · {store} : {price} DT");
