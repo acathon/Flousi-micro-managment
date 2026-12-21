@@ -141,8 +141,9 @@ export class SetupPage {
     nextPayday: this.payday(),
   }));
   private readonly cycleStart = computed(() => {
+    // Editing never moves the start of the current month: a new salary has its own screen (salary.page.ts).
+    if (this.existing) return this.existing.cycleStart;
     const start = cycleStartFor(this.payday());
-    if (this.existing && this.existing.nextPayday === this.payday()) return this.existing.cycleStart;
     return start > this.today ? this.today : start;
   });
   protected readonly days = computed(() => Math.max(1, diffDays(this.payday(), this.cycleStart())));

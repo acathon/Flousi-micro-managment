@@ -32,6 +32,7 @@ import { TabBar } from '../shared/tab-bar';
             <h2>{{ i.t('set.plan') }}</h2>
             <span class="small muted">{{ i.t('set.planLine', { salary: i.dinars(plan.salary), rate: plan.savingsRate * 100, day: i.shortDate(plan.nextPayday) }) }}</span>
             <a class="btn btn-outline" style="flex: none" routerLink="/setup">{{ i.t('set.edit') }}</a>
+            <a class="btn btn-outline" style="flex: none" routerLink="/salary">{{ i.t('set.newSalary') }}</a>
           </section>
           <section class="card" style="flex-direction: row; align-items: center; justify-content: space-between">
             <span style="display: inline-flex; align-items: center; gap: 8px"><app-icon name="piggy" style="color: var(--violet-deep)" />{{ i.t('set.saved') }}</span>
