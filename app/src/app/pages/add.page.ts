@@ -11,7 +11,7 @@ import { ScannerService } from '../core/scanner.service';
 import { UiService } from '../core/ui.service';
 import { CATEGORY_ICONS, Icon } from '../shared/icon';
 
-type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnly';
+type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnly' | 'rejected' | 'withdrawal';
 
 @Component({
   selector: 'app-add',
@@ -22,7 +22,7 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
       <form class="page" (submit)="$event.preventDefault(); save()" novalidate>
         <div class="page-head" style="justify-content: flex-start">
           <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('add.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
-          <h1 style="font-size: 18px">{{ scan() === 'done' || scan() === 'failed' ? i.t('add.scanned') : i.t('add.title') }}</h1>
+          <h1 style="font-size: 18px">{{ scan() === 'done' || scan() === 'failed' || scan() === 'rejected' || scan() === 'withdrawal' ? i.t('add.scanned') : i.t('add.title') }}</h1>
         </div>
 
         @if (scan() === 'scanning' || photo()) {
@@ -35,7 +35,7 @@ type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnl
           </div>
         }
         @if (scanMessage()) {
-          <p class="small" [class.error]="scan() === 'failed'" [class.muted]="scan() !== 'failed'" role="status" style="margin: 0">{{ scanMessage() }}</p>
+          <p class="small" [class.error]="scanWarns()" [class.muted]="!scanWarns()" role="status" style="margin: 0">{{ scanMessage() }}</p>
         }
 
         <section class="card" style="gap: 0; padding-top: 6px">
@@ -109,6 +109,8 @@ export class AddPage implements OnInit {
   protected readonly invalid = signal(false);
   private scannedDay?: string;
   private scannedTime?: string;
+  /** an expense with the same amount is already saved that day (till receipt + card slip of one purchase) */
+  protected readonly duplicate = signal<number | undefined>(undefined);
 
   protected readonly amount = computed(() => parseAmount(this.amountText()));
   protected readonly scanMessage = computed(() => {
@@ -117,8 +119,18 @@ export class AddPage implements OnInit {
       case 'failed': return this.i.t('add.scanFailed');
       case 'cancelled': return this.i.t('add.scanCancelled');
       case 'webOnly': return this.i.t('add.webOnly');
+      case 'rejected': return this.i.t('add.scanRejected');
+      case 'withdrawal': return this.i.t('add.scanWithdrawal');
+      case 'done': {
+        const twin = this.duplicate();
+        return twin === undefined ? '' : this.i.t('add.scanDuplicate', { amount: this.i.money(twin) });
+      }
       default: return '';
     }
+  });
+  protected readonly scanWarns = computed(() => {
+    const s = this.scan();
+    return s === 'failed' || s === 'rejected' || (s === 'done' && this.duplicate() !== undefined);
   });
 
   ngOnInit(): void {
@@ -139,9 +151,16 @@ export class AddPage implements OnInit {
       return;
     }
     this.scan.set('scanning');
+    this.duplicate.set(undefined);
     try {
       const { draft, photo } = await this.scanner.scan();
       this.photo.set(photo);
+      // a declined card payment or a cash withdrawal is not a spend: fill nothing
+      if (draft.kind === 'rejected' || draft.kind === 'withdrawal') {
+        this.amountText.set('');
+        this.scan.set(draft.kind);
+        return;
+      }
       if (draft.store) this.storeName.set(draft.store);
       if (draft.store) this.category.set('groceries');
       // keep the receipt's date only if it is in this salary month (an old receipt would distort today)
@@ -151,7 +170,11 @@ export class AddPage implements OnInit {
         this.scannedTime = draft.time;
       }
       if (draft.total) {
-        this.amountText.set(this.i.money(draft.total));
+        const total = draft.total;
+        const day = this.scannedDay ?? this.store.today();
+        const twin = this.store.data().expenses.find((e) => e.day === day && Math.abs(e.amount - total) < 0.0005);
+        this.duplicate.set(twin?.amount);
+        this.amountText.set(this.i.money(total));
         this.scan.set('done');
       } else {
         this.scan.set('failed');

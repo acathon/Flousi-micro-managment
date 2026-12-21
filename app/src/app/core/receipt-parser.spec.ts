@@ -43,4 +43,35 @@ describe('parseReceipt', () => {
   it('returns nothing for text that is not a receipt', () => {
     expect(parseReceipt('hello world')).toEqual({});
   });
+
+  it('reads an Aziza till receipt with a discount line and a card payment line', () => {
+    const text = [
+      'AZIZA',
+      'ARIANA CITE MILAHA - NUM VERT 80102080',
+      'JAVEL PARFUME CITRON = 5,430',
+      'REMISE -26,50% = -1,440',
+      'OEUFS 30 J/O = 12,990',
+      'POMME DE TERRE EM 1225x 2.480 = 3,038',
+      'TIMBRE LOI FIN.2022 = 0,100',
+      'Total 53.352',
+      'Carte Bancaire : 53.352',
+      '21/12/2026 14:45 Caissier 1',
+    ].join('\n');
+    expect(parseReceipt(text)).toEqual({ store: 'Aziza', total: 53.352, day: '2026-12-21', time: '14:45' });
+  });
+
+  it('marks an approved card slip as a card slip of the same purchase', () => {
+    const text = 'UBCI\nAZIZA CITE MILAHA\nARIANA\nTerminal: 1234567890123\nTYPE:Debit Mastercard\nAchat\nDate: 21.12.26-14:48:25\nN Aut: 100001\nMontant:53,352 TND\nTRANSACTION\nAPPROUVEE\n***TICKET CLIENT***';
+    expect(parseReceipt(text)).toEqual({ kind: 'card', store: 'Aziza', total: 53.352, day: '2026-12-21', time: '14:48' });
+  });
+
+  it('marks a declined card slip', () => {
+    const text = 'UBCI\nTRANSACTION REJETEE\nErreur Connexion\nTerminal:1234567890123\nDate:21.12.26-14:48:00\nMontant:53,352 TND';
+    expect(parseReceipt(text).kind).toBe('rejected');
+  });
+
+  it('marks a cash machine slip as a withdrawal', () => {
+    const text = "ATTIJARI BANK\nRETRAIT D'ARGENT\nDATE HEURE GAB TRANSAC\n21/12/26 14:52:09 000000001 000001\nMONTANT (TND) :50.000\nAUTORISATION : 100002";
+    expect(parseReceipt(text)).toEqual({ kind: 'withdrawal', total: 50, day: '2026-12-21', time: '14:52' });
+  });
 });
