@@ -1,15 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Browser } from '@capacitor/browser';
 import { IonContent, IonFooter, IonRefresher, IonRefresherContent } from '@ionic/angular';
 import { DealsService } from '../core/deals.service';
 import { I18n } from '../core/i18n.service';
 import { Catalogue } from '../core/models';
 import { TabBar } from '../shared/tab-bar';
+import { WatchList } from './watch-list';
+
+type DealsTab = 'cat' | 'promo' | 'list';
 
 @Component({
   selector: 'app-deals',
-  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, RouterLink, TabBar],
+  imports: [IonContent, IonFooter, IonRefresher, IonRefresherContent, RouterLink, TabBar, WatchList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ion-content>
@@ -25,13 +29,16 @@ import { TabBar } from '../shared/tab-bar';
         <div class="segment" role="tablist" [attr.aria-label]="i.t('deals.title')">
           <button role="tab" [attr.aria-selected]="tab() === 'cat'" (click)="tab.set('cat')">{{ i.t('deals.catalogues') }}</button>
           <button role="tab" [attr.aria-selected]="tab() === 'promo'" (click)="tab.set('promo')">{{ i.t('deals.discounts') }}</button>
+          <button role="tab" [attr.aria-selected]="tab() === 'list'" (click)="tab.set('list')">{{ i.t('list.tab') }}</button>
         </div>
 
         @if (deals.status() === 'offline') {
           <p class="small muted" role="status" style="margin: 0">{{ i.t('deals.offline') }}</p>
         }
 
-        @if (deals.status() === 'error' && !deals.data()) {
+        @if (tab() === 'list') {
+          <app-watch-list />
+        } @else if (deals.status() === 'error' && !deals.data()) {
           <div class="card" style="align-items: center; text-align: center">
             <p style="margin: 0" class="muted">{{ i.t('deals.unavailable') }}</p>
             <button class="btn btn-outline" style="flex: none; width: 100%" (click)="deals.load(true)">{{ i.t('deals.retry') }}</button>
@@ -91,12 +98,19 @@ import { TabBar } from '../shared/tab-bar';
 export class DealsPage {
   protected readonly deals = inject(DealsService);
   protected readonly i = inject(I18n);
-  protected readonly tab = signal<'cat' | 'promo'>('cat');
+  protected readonly tab = signal<DealsTab>('cat');
   /** Pictures that failed to load (offline, moved): those rows show the letters or the discount instead. */
   protected readonly broken = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
     this.deals.load();
+    // /deals?tab=list: from the daily notification and from the settings
+    inject(ActivatedRoute)
+      .queryParamMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const tab = params.get('tab');
+        if (tab === 'cat' || tab === 'promo' || tab === 'list') this.tab.set(tab);
+      });
   }
 
   ionViewWillEnter(): void {

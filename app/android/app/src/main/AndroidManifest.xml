@@ -95,4 +95,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: the daily notification of the list's deals (src/main/java/tn/flousi/app/alerts) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

@@ -1,12 +1,15 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
 import { computeSnapshot, inCycle, rollover, savingsOf, Snapshot, totalSaved } from './budget';
+import { DEALS_URL } from '../config';
 import { addDays as addDaysKey, dayKey, timeKey } from './dates';
+import { DealAlerts } from './deal-alerts';
 import { I18n } from './i18n.service';
 import { round3 } from './money';
 import { cheapestMatch, planFunds, roundUpOf } from './goals';
-import { AppData, CategoryId, CATEGORY_COLORS, EMPTY_DATA, Expense, Goal, GoalMove, Lang, Plan, ProductDeal, RoundUp, SeasonFund, SeasonId } from './models';
+import { AppData, CategoryId, CATEGORY_COLORS, DealAlerts as AlertSettings, EMPTY_DATA, Expense, Goal, GoalMove, Lang, Plan, ProductDeal, RoundUp, SeasonFund, SeasonId } from './models';
 import { seasonView } from './seasons';
+import { isListed, isSearchable, MAX_ITEMS, MAX_WORDS_LENGTH, storeNames } from './watchlist';
 import { WidgetBridge } from './widget-bridge';
 
 const STORAGE_KEY = 'flousi-data';
@@ -26,6 +29,7 @@ export interface NewExpense {
 export class FlousiStore {
   private readonly i18n = inject(I18n);
   private readonly widget = inject(WidgetBridge);
+  private readonly alerts = inject(DealAlerts);
 
   readonly data = signal<AppData>(EMPTY_DATA);
   readonly now = signal(new Date());
@@ -53,7 +57,7 @@ export class FlousiStore {
     try {
       const { value } = await Preferences.get({ key: STORAGE_KEY });
       if (value) data = { ...EMPTY_DATA, ...JSON.parse(value) };
-      data = { ...data, roundUp: { ...EMPTY_DATA.roundUp, ...data.roundUp } };
+      data = { ...data, roundUp: { ...EMPTY_DATA.roundUp, ...data.roundUp }, alerts: { ...EMPTY_DATA.alerts, ...data.alerts } };
     } catch (err) {
       console.error('could not read saved data', err);
     }
@@ -65,6 +69,7 @@ export class FlousiStore {
       if (document.visibilityState === 'visible') this.checkDay();
     });
     this.publishWidget();
+    this.publishAlerts();
   }
 
   /** Called every minute and when the app comes back: moves to a new day or salary month. */
@@ -171,6 +176,27 @@ export class FlousiStore {
     if (changed) await this.commit({ ...this.data(), goals });
   }
 
+  /**
+   * Adds a product to "Ma liste". Returns false (and changes nothing) when the words are too
+   * short to search, already listed, or the list is full.
+   */
+  async addWatch(words: string): Promise<boolean> {
+    const text = words.replace(/\s+/g, ' ').trim().slice(0, MAX_WORDS_LENGTH);
+    const list = this.data().watchlist;
+    if (!isSearchable(text) || isListed(text, list) || list.length >= MAX_ITEMS) return false;
+    const item = { id: crypto.randomUUID(), words: text, addedAt: this.today() };
+    await this.commit({ ...this.data(), watchlist: [...list, item] });
+    return true;
+  }
+
+  async removeWatch(id: string): Promise<void> {
+    await this.commit({ ...this.data(), watchlist: this.data().watchlist.filter((i) => i.id !== id) });
+  }
+
+  async setAlerts(alerts: AlertSettings): Promise<void> {
+    await this.commit({ ...this.data(), alerts });
+  }
+
   private move(fundId: string, amount: number, source: GoalMove['source'], fromBudget: boolean): GoalMove {
     return { id: crypto.randomUUID(), fundId, amount: round3(amount), day: this.today(), source, fromBudget };
   }
@@ -207,6 +233,31 @@ export class FlousiStore {
     this.data.set(data);
     await Preferences.set({ key: STORAGE_KEY, value: JSON.stringify(data) });
     this.publishWidget();
+    this.publishAlerts();
+  }
+
+  /** The list and the notification settings, with their texts, for the Android side. */
+  private publishAlerts(): void {
+    const { watchlist, alerts } = this.data();
+    const i = this.i18n;
+    this.alerts.configure({
+      on: alerts.on,
+      time: alerts.time,
+      items: watchlist.map((w) => w.words),
+      dealsUrl: DEALS_URL,
+      decimalSep: i.lang() === 'en' ? '.' : ',',
+      stores: storeNames(),
+      texts: {
+        title: i.t('alerts.nTitle'),
+        titleOne: i.t('alerts.nTitleOne'),
+        more: i.t('alerts.nMore'),
+        line: i.t('alerts.nLine', { name: '{name}', store: '{store}', price: '{price}', cur: i.currency }),
+        lineOff: i.t('alerts.nLineOff', { name: '{name}', store: '{store}', price: '{price}', cur: i.currency, pct: '{pct}' }),
+        testEmpty: i.t('alerts.nTestEmpty'),
+        channel: i.t('alerts.channel'),
+        channelNote: i.t('alerts.channelNote'),
+      },
+    });
   }
 
   private publishWidget(): void {

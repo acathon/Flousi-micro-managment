@@ -13,6 +13,8 @@ const ROUTES_FROM_WIDGET: Record<string, string> = {
   today: '/today',
   expenses: '/expenses',
   deals: '/deals',
+  // the daily notification of the list's deals (android/.../alerts/DealAlertsWorker.java)
+  list: '/deals?tab=list',
   goals: '/goals',
 };
 
