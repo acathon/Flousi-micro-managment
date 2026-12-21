@@ -11,6 +11,7 @@ import { parseAmount } from '../core/money';
 import { GOAL_KINDS, GoalKind } from '../core/models';
 import { GOAL_ICONS, Icon, IconName } from '../shared/icon';
 import { TabBar } from '../shared/tab-bar';
+import { successFeedback } from '../core/haptics';
 
 /** One goal: create it, see its plan (date, monthly share, where to cut), add money, watch its price. */
 @Component({
@@ -260,6 +261,7 @@ export class GoalPage {
   protected async markDone(done: boolean): Promise<void> {
     const g = this.view()?.goal;
     if (g) await this.store.updateGoal({ ...g, done });
+    if (g && done) successFeedback();
   }
 
   protected async remove(): Promise<void> {

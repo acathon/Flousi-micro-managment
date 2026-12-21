@@ -8,6 +8,7 @@ import { Key } from '../core/i18n/fr';
 import { parseAmount } from '../core/money';
 import { CategoryId, CATEGORIES } from '../core/models';
 import { ScannerService } from '../core/scanner.service';
+import { successFeedback, warningFeedback } from '../core/haptics';
 import { UiService } from '../core/ui.service';
 import { CATEGORY_ICONS, Icon } from '../shared/icon';
 
@@ -205,6 +206,8 @@ export class AddPage implements OnInit {
       source: this.photo() ? 'receipt' : 'manual',
     });
     const left = this.store.snapshot()?.leftToday ?? 0;
+    if (left < 0) warningFeedback();
+    else successFeedback();
     this.ui.notify({
       text: this.i.t('island.added', { amount: this.i.money(amount) }),
       sub: left < 0 ? this.i.t('island.over', { over: this.i.money(-left) }) : this.i.t('island.left', { left: this.i.money(left) }),

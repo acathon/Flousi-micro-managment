@@ -6,6 +6,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { URL_SCHEME } from './config';
 import { DealsService } from './core/deals.service';
 import { FlousiStore } from './core/flousi.store';
+import { isPressable, tapFeedback } from './core/haptics';
 import { BottomMenu } from './shared/bottom-menu';
 import { Island } from './shared/island';
 
@@ -42,6 +43,8 @@ export class App implements OnInit {
   async ngOnInit(): Promise<void> {
     this.deals.load();
     if (!Capacitor.isNativePlatform()) return;
+    // a light tick under the finger on every button, tab and chip
+    document.addEventListener('pointerdown', (e) => isPressable(e.target) && tapFeedback(), { passive: true });
     // flousi://scan, flousi://deals … sent by the home-screen widgets
     CapApp.addListener('appUrlOpen', ({ url }) => this.zone.run(() => this.openLink(url)));
     CapApp.addListener('resume', () =>
