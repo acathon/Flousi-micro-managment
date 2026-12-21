@@ -51,11 +51,11 @@ type Period = 'day' | 'week' | 'month';
               <i></i>
               <div>
                 <span><app-icon name="down" [size]="12" [weight]="2.4" />{{ i.t('home.spentMonth') }}</span>
-                <span class="kit-big out num">−{{ i.money(s.spentCycle, 0) }}</span>
+                <span class="kit-big out num">−<span [appCountUp]="s.spentCycle" [countFormat]="whole"></span></span>
               </div>
             </div>
             <div class="kit-pill" role="img" [attr.aria-label]="i.t('home.pctSpent', { pct: monthPct() })">
-              <span class="kit-pill-pct num">{{ monthPct() }} %</span>
+              <span class="kit-pill-pct num"><span [appCountUp]="monthPct()" [countFormat]="round"></span> %</span>
               <span class="kit-pill-rest" [style.width.%]="100 - pillPct()"><span class="num">{{ i.money(s.flexible, 0) }}</span></span>
             </div>
             <p class="kit-check"><span class="kit-box"><app-icon name="check" [size]="10" [weight]="3" /></span>{{ i.t('home.pctSpent', { pct: monthPct() }) }} {{ statusText() }}</p>
@@ -75,12 +75,12 @@ type Period = 'day' | 'week' | 'month';
               <div class="kit-facts">
                 <div class="kit-fact">
                   <app-icon name="coins" [size]="28" [weight]="1.6" />
-                  <span><small>{{ i.t('today.budget') }}</small><b class="num">{{ i.money(s.dailyBudget) }}</b></span>
+                  <span><small>{{ i.t('today.budget') }}</small><b class="num" [appCountUp]="s.dailyBudget" [countFormat]="exact"></b></span>
                 </div>
                 <i class="kit-hline"></i>
                 <div class="kit-fact">
                   <app-icon name="bag" [size]="28" [weight]="1.6" />
-                  <span><small>{{ i.t('home.spentToday') }}</small><b class="num out">−{{ i.money(s.spentToday) }}</b></span>
+                  <span><small>{{ i.t('home.spentToday') }}</small><b class="num out">−<span [appCountUp]="s.spentToday" [countFormat]="exact"></span></b></span>
                 </div>
               </div>
             </section>
@@ -138,6 +138,8 @@ export class TodayPage {
   }
 
   protected readonly whole = (n: number) => this.i.money(n, 0);
+  protected readonly exact = (n: number) => this.i.money(n);
+  protected readonly round = (n: number) => String(Math.round(n));
 
   /** Whole dinars: what is left is rounded down, an overspend rounded up, so the screen never flatters. */
   protected readonly leftShown = computed(() => {
