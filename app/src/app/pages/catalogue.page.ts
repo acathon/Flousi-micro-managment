@@ -12,7 +12,8 @@ type PagesState = 'loading' | 'ready' | 'error';
 
 /**
  * One catalogue as a gallery: its pages in a grid, and a full-screen viewer to flip through them.
- * The pictures load from prefero.tn on the phone, like a browser would; nothing is copied or stored.
+ * The pictures load from the catalogue's site (prefero.tn, lescatalogues.tn) on the phone, like a browser
+ * would; nothing is copied or stored.
  */
 @Component({
   selector: 'app-catalogue',
@@ -49,7 +50,7 @@ type PagesState = 'loading' | 'ready' | 'error';
           <div class="card" style="align-items: center; text-align: center">
             <p style="margin: 0" class="muted">{{ i.t('catalogue.error') }}</p>
             <button class="btn btn-outline" style="flex: none; width: 100%" (click)="load()">{{ i.t('catalogue.retry') }}</button>
-            <button class="btn" style="flex: none; width: 100%" (click)="openSite()">{{ i.t('catalogue.openSite') }}</button>
+            <button class="btn" style="flex: none; width: 100%" (click)="openSite()">{{ i.t('catalogue.openSite', { site: site() }) }}</button>
           </div>
         } @else if (state() === 'loading') {
           <div class="pages-grid" role="status" [attr.aria-label]="i.t('catalogue.loading')">
@@ -66,7 +67,7 @@ type PagesState = 'loading' | 'ready' | 'error';
               </button>
             }
           </div>
-          <button class="btn btn-outline" style="flex: none" (click)="openSite()">{{ i.t('catalogue.openSite') }}</button>
+          <button class="btn btn-outline" style="flex: none" (click)="openSite()">{{ i.t('catalogue.openSite', { site: site() }) }}</button>
         }
         </div>
       </div>
@@ -102,6 +103,16 @@ export class CataloguePage {
   private loadedUrl: string | null = null;
 
   protected readonly catalogue = computed(() => this.deals.data()?.catalogues.find((c) => c.id === this.id()) ?? null);
+  /** The site the catalogue was read on, named on the "open" button. */
+  protected readonly site = computed(() => {
+    const url = this.catalogue()?.url;
+    if (!url) return 'prefero.tn';
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return 'prefero.tn';
+    }
+  });
   protected readonly badge = computed(() => {
     const c = this.catalogue();
     return c ? this.deals.badge(c.days_left, c.valid_to) : { text: '', urgent: false };

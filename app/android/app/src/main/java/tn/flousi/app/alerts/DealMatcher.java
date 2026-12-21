@@ -35,14 +35,21 @@ public final class DealMatcher {
         /** discount in percent, or 0 when unknown */
         public final int pct;
         public final String url;
+        /** the shop's name as deals.json gives it ("shop_name"), or "" */
+        public final String shop;
 
         public Deal(String id, String name, String brand, double price, int pct, String url) {
+            this(id, name, brand, price, pct, url, "");
+        }
+
+        public Deal(String id, String name, String brand, double price, int pct, String url, String shop) {
             this.id = id == null ? "" : id;
             this.name = name == null ? "" : name;
             this.brand = brand == null ? "" : brand;
             this.price = price;
             this.pct = pct;
             this.url = url == null ? "" : url;
+            this.shop = shop == null ? "" : shop;
         }
     }
 
@@ -85,6 +92,12 @@ public final class DealMatcher {
             if (d != null && seen.add(d.id.isEmpty() ? d.url : d.id)) found.add(d);
         }
         return found;
+    }
+
+    /** The store of a deal: from a prefero link (/promos/<store>/…), else the shop deals.json names. */
+    public static String storeOf(Deal deal, Map<String, String> names) {
+        String store = storeOf(deal.url, names);
+        return store.isEmpty() ? deal.shop : store;
     }
 
     /** The store of a prefero link (/promos/<store>/…), by the app's names when known. */
