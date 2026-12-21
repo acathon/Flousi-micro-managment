@@ -19,8 +19,8 @@ export type DealsStatus = 'loading' | 'ready' | 'offline' | 'error';
 /**
  * Today's deals. First the copy GitHub makes several times a day (DEALS_URL); when it is missing or
  * more than 3 hours old, the phone reads the sites itself (deal-sources.ts: prefero.tn, cpromo.tn).
- * lescatalogues.tn does not answer GitHub, so the phone reads it apart, once a day, and adds the
- * catalogues it has that the others miss. The last list is kept on the phone, so the deals still
+ * lescatalogues.tn does not always answer GitHub: when GitHub's copy has nothing from it, the phone
+ * reads it apart, once a day, and adds the catalogues it has that the others miss. The last list is kept on the phone, so the deals still
  * show offline.
  */
 @Injectable({ providedIn: 'root' })

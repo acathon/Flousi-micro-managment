@@ -8,8 +8,9 @@ import { Fetch, readPage } from './prefero';
  * robots.txt allows these pages. Its pages give dates as free text ("Du 16-12-2026 au 22-12-2026",
  * "Valable jusqu'au 03 janvier 2027"), so a page with no date that covers today is left out.
  *
- * The site does not answer GitHub's machines, so the phone reads it itself, once a day
- * (deals.service.ts). Everything that depends on its pages lives here (lescatalogues.spec.ts).
+ * The site does not always answer GitHub's machines, so when GitHub's copy has none of its
+ * catalogues, the phone reads it itself, once a day (deals.service.ts). Everything that depends on
+ * its pages lives here (lescatalogues.spec.ts).
  */
 
 export const LESCATALOGUES = 'https://www.lescatalogues.tn';
