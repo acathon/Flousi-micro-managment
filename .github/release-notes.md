@@ -6,6 +6,7 @@
 
 ## In this version
 
+- **Smoother (0.5.4):** pages slide and fade when you open them, tabs cross-fade, buttons give a light vibration under the finger, saving an expense or finishing a goal gives a short pulse, and the home figures count up to their value.
 - **More deal sources (0.5.3):** besides prefero.tn, Flousi now reads cpromo.tn (the week's discounts of Tunisian online shops) and lescatalogues.tn (supermarket catalogues prefero misses, such as Géant's and MG's winter catalogue). The same catalogue found on two sites shows once.
 - **Every screen redone (0.5.2):** each page now follows the same layout, a green header with the title and a white sheet below with cards, tiles and rounded buttons. When you scroll, the sheet slides up over the green header, which fades away. A welcome screen and three short intro slides open the app on first launch.
 - **Receipt scanner (0.5.1):** a declined card slip or a cash withdrawal slip no longer adds a spend, and the screen says why. When an expense with the same amount is already saved that day, Flousi warns that the card slip may be the same purchase.
