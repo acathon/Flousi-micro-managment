@@ -18,6 +18,8 @@ const ITEMS: Item[] = [
   { label: 'nav.add', icon: 'plus', url: '/add', strong: true },
   { label: 'nav.expenses', icon: 'expenses', url: '/expenses' },
   { label: 'coach.title', icon: 'spark', url: '/coach' },
+  { label: 'ai.title', icon: 'bulb', url: '/assistant' },
+  { label: 'set.newSalary', icon: 'coins', url: '/salary' },
   { label: 'nav.goals', icon: 'target', url: '/goals' },
   { label: 'nav.deals', icon: 'deals', url: '/deals' },
   { label: 'menu.car', icon: 'car', url: '/tools/car' },
