@@ -7,6 +7,7 @@ import { comparePrices, DealSort, filterDeals, goalPicks, isUsualShop, PriceChec
 import { DealsService } from '../core/deals.service';
 import { FlousiStore } from '../core/flousi.store';
 import { I18n } from '../core/i18n.service';
+import { UiService } from '../core/ui.service';
 import { Catalogue, ProductDeal } from '../core/models';
 import { Icon } from '../shared/icon';
 import { TabBar } from '../shared/tab-bar';
@@ -266,6 +267,7 @@ const MIN_PCTS = [0, 20, 40];
 export class DealsPage {
   protected readonly deals = inject(DealsService);
   private readonly flousi = inject(FlousiStore);
+  private readonly ui = inject(UiService);
   protected readonly i = inject(I18n);
   protected readonly tab = signal<'cat' | 'promo'>('cat');
   protected readonly minPcts = MIN_PCTS;
@@ -384,6 +386,14 @@ export class DealsPage {
   protected async refresh(event: CustomEvent): Promise<void> {
     await this.deals.load(true);
     (event.target as HTMLElement & { complete(): void }).complete();
+    if (this.deals.status() === 'ready') {
+      this.ui.notify({
+        text: this.i.t('island.deals', { n: this.products().length }),
+        sub: this.i.t('island.dealsSub', { pct: this.bestPct() }),
+        icon: 'deals',
+        tone: 'info',
+      });
+    }
   }
 }
 

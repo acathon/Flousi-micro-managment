@@ -1,18 +1,24 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonFooter } from '@ionic/angular';
 import { Coach } from '../core/coach';
+import { Companion } from '../core/companion';
+import { addDays } from '../core/dates';
 import { FlousiStore } from '../core/flousi.store';
 import { I18n } from '../core/i18n.service';
 import { Key } from '../core/i18n/fr';
 import { Expense } from '../core/models';
 import { CountUp } from '../shared/count-up';
 import { CATEGORY_ICONS, GOAL_ICONS, Icon, IconName } from '../shared/icon';
-import { Companion } from '../core/companion';
 import { TabBar } from '../shared/tab-bar';
 
+type Period = 'day' | 'week' | 'month';
 
-/** Today answers one question: how much can I still spend today? The month lives on its own screen. */
+/**
+ * Home, laid out like the Figma kit's home screen: the mint band with what is left today and what
+ * the month has cost, a progress pill for the month's budget, the savings card, a day / week /
+ * month switch and the expenses as rows.
+ */
 @Component({
   selector: 'app-today',
   imports: [IonContent, IonFooter, RouterLink, TabBar, Icon, CountUp],
@@ -21,91 +27,98 @@ import { TabBar } from '../shared/tab-bar';
     <ion-content>
       <div class="page">
         <div class="band">
-        <header class="page-head">
-          <div class="greet">
-            <small>{{ i.longDate(store.today()) }}</small>
-            <h1>{{ i.t('greet') }}</h1>
-          </div>
-          <a class="round-btn icon-only" routerLink="/settings" [attr.aria-label]="i.t('nav.settings')"><app-icon name="settings" /></a>
-        </header>
+          <header class="page-head kit-head">
+            <div class="greet">
+              <h1>{{ i.t('greet') }}</h1>
+              <small>{{ i.longDate(store.today()) }}</small>
+            </div>
+            <a class="kit-bell" routerLink="/settings" [attr.aria-label]="i.t('nav.settings')"><app-icon name="settings" [size]="18" /></a>
+          </header>
 
-        @if (store.newCycle() && store.plan(); as plan) {
-          <div class="banner" role="status">
-            <span>{{ i.t('newCycle', { salary: i.money(plan.salary, 0) }) }}</span>
-            <button class="round-btn icon-only" (click)="store.newCycle.set(false)" [attr.aria-label]="i.t('close')"><app-icon name="close" /></button>
-          </div>
-        }
+          @if (store.newCycle() && store.plan(); as plan) {
+            <div class="banner" role="status">
+              <span>{{ i.t('newCycle', { salary: i.money(plan.salary, 0) }) }}</span>
+              <button class="round-btn icon-only" (click)="store.newCycle.set(false)" [attr.aria-label]="i.t('close')"><app-icon name="close" /></button>
+            </div>
+          }
 
-        @if (store.snapshot(); as s) {
-          <section class="card hero today-card" [attr.aria-label]="i.t('today.budget')">
-            <div class="ring" role="img" [attr.aria-label]="ringLabel()" [style.background]="ringBackground()">
-              <div class="ring-hole">
-                <span class="num" [appCountUp]="leftShown()" [countFormat]="whole"></span>
-                <span>{{ s.leftToday < 0 ? i.t('today.tooMuch') : i.t('today.left') }}</span>
+          @if (store.snapshot(); as s) {
+            <div class="kit-stats" [attr.aria-label]="ringLabel()">
+              <div>
+                <span><app-icon name="up" [size]="12" [weight]="2.4" />{{ s.leftToday < 0 ? i.t('home.overToday') : i.t('home.leftToday') }}</span>
+                <span class="kit-big num"><span [appCountUp]="leftShown()" [countFormat]="whole"></span> {{ i.currency }}</span>
+              </div>
+              <i></i>
+              <div>
+                <span><app-icon name="down" [size]="12" [weight]="2.4" />{{ i.t('home.spentMonth') }}</span>
+                <span class="kit-big out num">−{{ i.money(s.spentCycle, 0) }}</span>
               </div>
             </div>
-            <div class="today-facts">
-              <span class="muted" style="font-size: 14px">{{ i.t('today.budget') }}</span>
-              <span style="display: flex; align-items: baseline; gap: 6px">
-                <span class="num" style="font-size: 28px; font-weight: 700; letter-spacing: -0.5px">{{ i.dinars(s.dailyBudget) }}</span>
-                <span class="strong">{{ i.currency }}</span>
-              </span>
-              <span [class]="'status ' + s.status">
-                @if (s.status === 'ok') { <app-icon name="check" [size]="14" [weight]="2.6" /> }
-                {{ statusText() }}
-              </span>
+            <div class="kit-pill" role="img" [attr.aria-label]="i.t('home.pctSpent', { pct: monthPct() })">
+              <span class="kit-pill-pct num">{{ monthPct() }} %</span>
+              <span class="kit-pill-rest" [style.width.%]="100 - pillPct()"><span class="num">{{ i.money(s.flexible, 0) }}</span></span>
             </div>
-          </section>
-        }
+            <p class="kit-check"><span class="kit-box"><app-icon name="check" [size]="10" [weight]="3" /></span>{{ i.t('home.pctSpent', { pct: monthPct() }) }} {{ statusText() }}</p>
+          }
         </div>
 
         @if (store.snapshot(); as s) {
-          <div class="sheet">
-          <div class="actions">
-            <a class="btn btn-primary" routerLink="/add" [queryParams]="{ scan: 1 }"><app-icon name="scan" />{{ i.t('action.scan') }}</a>
-            <a class="btn btn-outline" routerLink="/add"><app-icon name="plus" [weight]="2.2" />{{ i.t('action.add') }}</a>
-          </div>
-
-          <div class="rows">
-            <h2 class="section-title" style="display: flex; justify-content: space-between; gap: 8px">
-              <span>{{ todayTitle() }}</span>
-              @if (s.spentToday > 0) { <span class="num muted">−{{ i.money(s.spentToday) }}</span> }
-            </h2>
-            @for (e of store.todayExpenses(); track e.id) {
-              <div class="row">
-                <span [class]="'row-icon cat-' + e.category"><app-icon [name]="iconOf(e)" /></span>
-                <span class="row-text">
-                  <b>{{ titleOf(e) }}</b>
-                  <small><span class="num">{{ e.time }}</span>@if (e.source === 'receipt') { · {{ i.t('today.scannedTag') }} }</small>
+          <div class="sheet kit-sheet">
+            <section class="kit-card" [attr.aria-label]="i.t('today.budget')">
+              <a class="kit-goal" [routerLink]="companion.main() ? '/goals' : '/goals/new'">
+                <span class="kit-ring" [style.background]="goalRing()">
+                  <span><app-icon [name]="goalIcon(companion.main()?.goal?.kind ?? '')" [size]="26" [weight]="1.8" /></span>
                 </span>
-                <span class="row-amount num">−{{ i.money(e.amount) }}</span>
+                <small>{{ companion.main()?.goal?.name ?? i.t('home.savingsGoals') }}</small>
+              </a>
+              <i class="kit-vline"></i>
+              <div class="kit-facts">
+                <div class="kit-fact">
+                  <app-icon name="coins" [size]="28" [weight]="1.6" />
+                  <span><small>{{ i.t('today.budget') }}</small><b class="num">{{ i.money(s.dailyBudget) }}</b></span>
+                </div>
+                <i class="kit-hline"></i>
+                <div class="kit-fact">
+                  <app-icon name="bag" [size]="28" [weight]="1.6" />
+                  <span><small>{{ i.t('home.spentToday') }}</small><b class="num out">−{{ i.money(s.spentToday) }}</b></span>
+                </div>
               </div>
-            }
-          </div>
+            </section>
 
-          <a class="coach-line" routerLink="/coach">
-            <app-icon name="spark" [size]="18" [weight]="2.2" />
-            <span>{{ coach.headline() }}</span>
-            <app-icon name="chevron" [size]="16" [weight]="2.2" [flip]="true" />
-          </a>
+            <div class="segment kit-switch" role="radiogroup" [attr.aria-label]="i.t('nav.expenses')">
+              <button role="radio" [attr.aria-checked]="period() === 'day'" (click)="period.set('day')">{{ i.t('home.day') }}</button>
+              <button role="radio" [attr.aria-checked]="period() === 'week'" (click)="period.set('week')">{{ i.t('home.week') }}</button>
+              <button role="radio" [attr.aria-checked]="period() === 'month'" (click)="period.set('month')">{{ i.t('home.month') }}</button>
+            </div>
 
-          @if (companion.main(); as g) {
-            <a class="goal-line" routerLink="/goals">
-              <span class="row-icon goal-ico"><app-icon [name]="goalIcon(g.goal.kind)" /></span>
-              <span class="row-text">
-                <b>{{ g.goal.name }}</b>
-                <small>{{ g.plan?.eta ? i.t('goal.readyIn', { date: i.monthYear(g.plan!.eta!) }) : i.t('goal.noEta') }}</small>
-                <span class="progress" role="img" [attr.aria-label]="i.t('goal.progressLabel', { pct: pct(g.progress) })"><i [style.width.%]="g.progress * 100"></i></span>
-              </span>
-              <span class="num strong">{{ pct(g.progress) }} %</span>
-            </a>
-          } @else {
-            <a class="goal-line empty-goal" routerLink="/goals/new">
-              <span class="row-icon goal-ico"><app-icon name="target" /></span>
-              <span class="row-text"><b>{{ i.t('goal.firstTitle') }}</b><small>{{ i.t('goal.firstText') }}</small></span>
+            <div class="tx-rows">
+              @for (e of shownExpenses(); track e.id) {
+                <div class="tx-row">
+                  <span [class]="'tx-icon tx-' + e.category"><app-icon [name]="iconOf(e)" [size]="24" /></span>
+                  <span class="tx-main">
+                    <b>{{ titleOf(e) }}</b>
+                    <small class="num">{{ e.time }} - {{ i.shortDate(e.day) }}@if (e.source === 'receipt') { · {{ i.t('today.scannedTag') }} }</small>
+                  </span>
+                  <i class="tx-sep"></i>
+                  <span class="tx-cat">{{ catOf(e) }}</span>
+                  <i class="tx-sep"></i>
+                  <span class="tx-amount num">−{{ i.money(e.amount) }}</span>
+                </div>
+              } @empty {
+                <p class="empty">{{ period() === 'day' ? i.t('today.none') : i.t('home.none') }}</p>
+              }
+            </div>
+
+            <div class="actions">
+              <a class="btn btn-primary" routerLink="/add" [queryParams]="{ scan: 1 }"><app-icon name="scan" />{{ i.t('action.scan') }}</a>
+              <a class="btn btn-outline" routerLink="/add"><app-icon name="plus" [weight]="2.2" />{{ i.t('action.add') }}</a>
+            </div>
+
+            <a class="coach-line" routerLink="/coach">
+              <app-icon name="spark" [size]="18" [weight]="2.2" />
+              <span>{{ coach.headline() }}</span>
               <app-icon name="chevron" [size]="16" [weight]="2.2" [flip]="true" />
             </a>
-          }
           </div>
         }
       </div>
@@ -118,14 +131,12 @@ export class TodayPage {
   protected readonly i = inject(I18n);
   protected readonly coach = inject(Coach);
   protected readonly companion = inject(Companion);
+  protected readonly period = signal<Period>('day');
 
   protected goalIcon(kind: string): IconName {
-    return GOAL_ICONS[kind] ?? 'target';
+    return GOAL_ICONS[kind] ?? 'piggy';
   }
 
-  protected pct(p: number): number {
-    return Math.floor(p * 100);
-  }
   protected readonly whole = (n: number) => this.i.money(n, 0);
 
   /** Whole dinars: what is left is rounded down, an overspend rounded up, so the screen never flatters. */
@@ -134,12 +145,18 @@ export class TodayPage {
     return left < 0 ? Math.ceil(-left) : Math.floor(left);
   });
 
-  protected readonly ringBackground = computed(() => {
+  /** Share of the month's spending money already spent, in whole %. */
+  protected readonly monthPct = computed(() => {
     const s = this.store.snapshot();
-    if (!s) return '';
-    if (s.leftToday < 0) return 'conic-gradient(var(--over-strong) 0deg 360deg)';
-    const pct = s.dailyBudget > 0 ? (s.leftToday / s.dailyBudget) * 100 : 0;
-    return `conic-gradient(var(--blue) 0% ${pct}%, rgba(255, 255, 255, 0.55) ${pct}% 100%)`;
+    return s && s.flexible > 0 ? Math.round((s.spentCycle / s.flexible) * 100) : 0;
+  });
+  /** The dark part of the pill: at least wide enough for its label, at most the whole pill. */
+  protected readonly pillPct = computed(() => Math.min(100, Math.max(18, this.monthPct())));
+
+  /** The kit's ring: white track, blue arc for the main goal's progress. */
+  protected readonly goalRing = computed(() => {
+    const pct = Math.round((this.companion.main()?.progress ?? 0) * 100);
+    return `conic-gradient(var(--blue) 0% ${pct}%, #ffffff ${pct}% 100%)`;
   });
 
   protected readonly ringLabel = computed(() => {
@@ -149,17 +166,25 @@ export class TodayPage {
 
   protected readonly statusText = computed(() => this.i.t(`status.${this.store.snapshot()?.status ?? 'ok'}` as Key));
 
-  protected readonly todayTitle = computed(() => {
-    const n = this.store.todayExpenses().length;
-    return n === 0 ? this.i.t('today.none') : n === 1 ? this.i.t('today.countOne') : this.i.t('today.count', { n });
+  /** Today, the last 7 days or the whole salary month, newest first. */
+  protected readonly shownExpenses = computed(() => {
+    const today = this.store.today();
+    const from = this.period() === 'day' ? today : this.period() === 'week' ? addDays(today, -6) : '';
+    return this.store
+      .cycleExpenses()
+      .filter((e) => e.day >= from && e.day <= today)
+      .sort((a, b) => (b.day + b.time).localeCompare(a.day + a.time));
   });
 
   protected iconOf(e: Expense): IconName {
     return CATEGORY_ICONS[e.category];
   }
 
+  protected catOf(e: Expense): string {
+    return this.i.t(`cat.${e.category}` as Key);
+  }
+
   protected titleOf(e: Expense): string {
-    const cat = this.i.t(`cat.${e.category}` as Key);
-    return e.store ? `${e.store} · ${cat}` : e.note ? `${cat} · ${e.note}` : cat;
+    return e.store || e.note || this.catOf(e);
   }
 }

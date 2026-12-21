@@ -8,6 +8,7 @@ import { Key } from '../core/i18n/fr';
 import { parseAmount } from '../core/money';
 import { CategoryId, CATEGORIES } from '../core/models';
 import { ScannerService } from '../core/scanner.service';
+import { UiService } from '../core/ui.service';
 import { CATEGORY_ICONS, Icon } from '../shared/icon';
 
 type ScanState = 'idle' | 'scanning' | 'done' | 'failed' | 'cancelled' | 'webOnly';
@@ -94,6 +95,7 @@ export class AddPage implements OnInit {
   protected readonly scanner = inject(ScannerService);
   private readonly store = inject(FlousiStore);
   private readonly router = inject(Router);
+  private readonly ui = inject(UiService);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly categories = CATEGORIES;
@@ -174,6 +176,13 @@ export class AddPage implements OnInit {
       day: this.scannedDay,
       time: this.scannedDay ? this.scannedTime : undefined,
       source: this.photo() ? 'receipt' : 'manual',
+    });
+    const left = this.store.snapshot()?.leftToday ?? 0;
+    this.ui.notify({
+      text: this.i.t('island.added', { amount: this.i.money(amount) }),
+      sub: left < 0 ? this.i.t('island.over', { over: this.i.money(-left) }) : this.i.t('island.left', { left: this.i.money(left) }),
+      icon: left < 0 ? 'flame' : 'check',
+      tone: left < 0 ? 'over' : 'ok',
     });
     await this.router.navigateByUrl('/today', { replaceUrl: true });
   }
