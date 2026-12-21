@@ -3,7 +3,15 @@
  * store, the total and the date. OCR text is messy: every rule here has a test.
  */
 
+/**
+ * receipt: a shop's till receipt. card: a card terminal slip for an approved payment
+ * (the same money as the shop's receipt). rejected: a card slip for a payment that did
+ * not go through. withdrawal: a cash machine slip (cash taken out, not a spend yet).
+ */
+export type ReceiptKind = 'receipt' | 'card' | 'rejected' | 'withdrawal';
+
 export interface ReceiptDraft {
+  kind?: ReceiptKind;
   total?: number;
   store?: string;
   /** YYYY-MM-DD */
@@ -22,6 +30,17 @@ const STORES: [RegExp, string][] = [
   [/G[EÉ]ANT/, 'Géant'],
   [/BIWA[IÏ]|BEN\s*YAGHLEN|\bBYS\b/, 'Biwai'],
 ];
+
+const REJECTED = /TRANSACTION\s*(?:REJET|REFUS|ANNUL)|REJET[EÉ]E|REFUS[EÉ]E|NON\s*(?:ABOUTIE?|AUTORIS)|[EÉ]CHOU[EÉ]E|ANNUL[EÉ]E/;
+const WITHDRAWAL = /RETRAIT|D'ARGENT|\bGAB\b|\bDAB\b|DISTRIBUTEUR/;
+const CARD_SLIP = /APPROUV[EÉ]E|ACCEPT[EÉ]E|TICKET\s*CLIENT|\bN\.?\s*AUT\b|\bTERMINAL\b/;
+
+function kindOf(upper: string): ReceiptKind {
+  if (REJECTED.test(upper)) return 'rejected';
+  if (WITHDRAWAL.test(upper)) return 'withdrawal';
+  if (CARD_SLIP.test(upper)) return 'card';
+  return 'receipt';
+}
 
 // Ordered by trust: the first keyword found wins.
 const TOTAL_KEYWORDS = [/NET\s*[AÀ]\s*PAYER/, /TOTAL\s*T\.?T\.?C/, /(?<!SOUS[\s-]?)TOTAL/, /[AÀ]\s*PAYER/, /MONTANT/];
@@ -75,7 +94,8 @@ function findDate(text: string): { day?: string; time?: string } {
 export function parseReceipt(text: string): ReceiptDraft {
   const upper = text.toUpperCase();
   const lines = upper.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const draft: ReceiptDraft = {};
+  const kind = kindOf(upper);
+  const draft: ReceiptDraft = kind === 'receipt' ? {} : { kind };
   const store = STORES.find(([re]) => re.test(upper));
   if (store) draft.store = store[1];
   const total = findTotal(lines);
