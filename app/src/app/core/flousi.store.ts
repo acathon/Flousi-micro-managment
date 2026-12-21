@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { computeSnapshot, inCycle, rollover, savingsOf, Snapshot, totalSaved } from './budget';
+import { computeSnapshot, inCycle, NewSalary, rollover, savingsOf, Snapshot, startNewSalary, totalSaved } from './budget';
 import { DEALS_URL } from '../config';
 import { addDays as addDaysKey, dayKey, timeKey } from './dates';
 import { DealAlerts } from './deal-alerts';
@@ -87,6 +87,19 @@ export class FlousiStore {
 
   async savePlan(plan: Plan): Promise<void> {
     await this.commit({ ...this.data(), plan });
+  }
+
+  /**
+   * A new salary arrived before the planned payday: close the current month and count again
+   * from the day it arrived (budget.ts startNewSalary), then share the new savings.
+   */
+  async newSalary(input: NewSalary): Promise<boolean> {
+    const before = this.data();
+    const next = startNewSalary(before, input);
+    if (next === before) return false;
+    if (input.start !== before.plan?.cycleStart) this.newCycle.set(true);
+    await this.commit(this.shareSavings(next));
+    return true;
   }
 
   async setLang(lang: Lang): Promise<void> {

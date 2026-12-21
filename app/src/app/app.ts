@@ -6,6 +6,8 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { URL_SCHEME } from './config';
 import { DealsService } from './core/deals.service';
 import { FlousiStore } from './core/flousi.store';
+import { BottomMenu } from './shared/bottom-menu';
+import { Island } from './shared/island';
 
 const ROUTES_FROM_WIDGET: Record<string, string> = {
   scan: '/add?scan=1',
@@ -20,8 +22,8 @@ const ROUTES_FROM_WIDGET: Record<string, string> = {
 
 @Component({
   selector: 'app-root',
-  imports: [IonApp, IonRouterOutlet],
-  template: `<ion-app><ion-router-outlet /></ion-app>`,
+  imports: [IonApp, IonRouterOutlet, Island, BottomMenu],
+  template: `<ion-app><ion-router-outlet /><app-island /><app-bottom-menu /></ion-app>`,
 })
 export class App implements OnInit {
   private readonly router = inject(Router);

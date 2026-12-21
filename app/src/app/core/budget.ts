@@ -10,7 +10,7 @@
 
 import { addDays, addMonths, diffDays } from './dates';
 import { round3 } from './money';
-import { AppData, CategoryId, CATEGORIES, Expense, GoalMove, Plan } from './models';
+import { AppData, CategoryId, CATEGORIES, Expense, GoalMove, PastCycle, Plan } from './models';
 
 export type Status = 'ok' | 'careful' | 'over';
 
@@ -178,6 +178,55 @@ export function rollover(data: AppData, today: string): AppData {
     history: history.slice(-24),
     expenses: data.expenses.filter((e) => e.day >= keepFrom),
   };
+}
+
+export interface NewSalary {
+  salary: number;
+  /** day the new salary arrived: the new salary month starts here, YYYY-MM-DD */
+  start: string;
+  /** next expected salary day (exclusive end of the new month), YYYY-MM-DD */
+  nextPayday: string;
+}
+
+/**
+ * A new salary arrives before the planned payday (paid early, a raise, a new job): the current
+ * salary month is closed into history on the day before `start`, and a new one starts on
+ * `start` with the new amount. Expenses before `start` stay in the closed month; what was left
+ * of it is kept in history, not added to the new budget. Savings rate and bills stay the same.
+ * When `start` is the current month's first day, only the salary and payday change.
+ */
+export function startNewSalary(data: AppData, input: NewSalary): AppData {
+  const plan = data.plan;
+  if (!plan || input.salary <= 0 || input.start < plan.cycleStart || input.nextPayday <= input.start) return data;
+  const next: Plan = { ...plan, salary: round3(input.salary), cycleStart: input.start, nextPayday: input.nextPayday };
+  if (input.start === plan.cycleStart) return { ...data, plan: next };
+
+  const closed: Plan = { ...plan, nextPayday: input.start };
+  const snap = computeSnapshot(closed, data.expenses, addDays(input.start, -1), data.moves);
+  const past: PastCycle = {
+    start: plan.cycleStart,
+    end: input.start,
+    salary: plan.salary,
+    saved: snap.savings,
+    spent: snap.spentCycle,
+    leftover: snap.leftCycle,
+  };
+  return { ...data, plan: next, history: [...data.history, past].slice(-24) };
+}
+
+/**
+ * Default next payday after a salary received on `start`: the usual salary day of the month
+ * (taken from `usualPayday`) closest to one month after `start`, between `min` and `max`.
+ * Paid early on 21 Dec with a usual payday on the 25th gives 25 Jan, not 21 Jan.
+ */
+export function defaultNextPayday(start: string, usualPayday: string, min: string, max: string): string {
+  const target = addMonths(start, 1);
+  const candidates = [-1, 0, 1, 2]
+    .map((k) => addMonths(usualPayday, k))
+    .filter((d) => d >= min && d <= max)
+    .sort((a, b) => Math.abs(diffDays(a, target)) - Math.abs(diffDays(b, target)));
+  if (candidates.length > 0) return candidates[0];
+  return target < min ? min : target > max ? max : target;
 }
 
 /** Total set aside over all closed months plus this one. */

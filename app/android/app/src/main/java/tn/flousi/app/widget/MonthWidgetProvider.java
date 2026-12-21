@@ -51,7 +51,7 @@ public class MonthWidgetProvider extends AppWidgetProvider {
                 continue;
             }
             v.setViewVisibility(ROWS[i], android.view.View.VISIBLE);
-            v.setTextColor(DOTS[i], WidgetRender.color(c.optString("color"), 0xFFB9B2D6));
+            v.setTextColor(DOTS[i], WidgetRender.color(c.optString("color"), 0xFF9DB8AE));
             v.setTextViewText(NAMES[i], c.optString("label"));
             v.setTextViewText(PCTS[i], c.optInt("pct") + "%");
         }
