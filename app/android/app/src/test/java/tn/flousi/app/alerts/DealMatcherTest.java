@@ -58,4 +58,13 @@ public class DealMatcherTest {
         assertEquals("Yves Rocher", DealMatcher.storeOf("https://www.prefero.tn/promos/yves-rocher/x?productId=9", names));
         assertEquals("", DealMatcher.storeOf("https://example.com", names));
     }
+
+    @Test
+    public void namesTheShopOfDealsFromOtherSites() {
+        Map<String, String> names = new HashMap<>();
+        DealMatcher.Deal cpromo = new DealMatcher.Deal("cpromo-ab12", "Casque bluetooth P9", "", 20, 80, "https://cpromo.tn/voir/ab12/", "Bestphone");
+        assertEquals("Bestphone", DealMatcher.storeOf(cpromo, names));
+        names.put("magasin-generale", "MG");
+        assertEquals("MG", DealMatcher.storeOf(deals.get(1), names));
+    }
 }

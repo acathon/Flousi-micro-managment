@@ -164,6 +164,7 @@ export function parseCatalogues(cards: Card[], today: string): Catalogue[] {
       days_left: diffDays(validTo, today),
       url: absolute(href),
       image: card.image,
+      source: 'prefero.tn',
     });
   }
   return result.sort((a, b) => a.days_left - b.days_left || a.store_name.localeCompare(b.store_name));
@@ -240,6 +241,7 @@ export function parseProducts(cards: Card[], limit = 120): ProductDeal[] {
       shop: parts[1],
       shop_name: shopName,
       shop_logo: card.logo,
+      source: 'prefero.tn',
     });
   }
   return result
@@ -282,9 +284,9 @@ export function parseCataloguePages(doc: Document): string[] {
   return [...pages.entries()].sort((a, b) => a[0] - b[0]).map(([, src]) => src);
 }
 
-type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
+export type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
-async function readPage(fetchFn: Fetch, url: string, signal?: AbortSignal): Promise<Document> {
+export async function readPage(fetchFn: Fetch, url: string, signal?: AbortSignal): Promise<Document> {
   const response = await fetchFn(url, { signal, headers: { Accept: 'text/html', 'Accept-Language': 'fr-TN,fr' } });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return new DOMParser().parseFromString(await response.text(), 'text/html');

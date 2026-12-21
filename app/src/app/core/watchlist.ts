@@ -51,7 +51,7 @@ export function storeOf(url: string): string | null {
 export function matchList(list: WatchItem[], products: ProductDeal[]): ListMatch[] {
   const rows = list.map((item) => {
     const deal = cheapestMatch(item.words, products);
-    return { item, deal, store: deal ? storeOf(deal.url) : null };
+    return { item, deal, store: deal ? (storeOf(deal.url) ?? deal.shop_name ?? null) : null };
   });
   return [...rows.filter((r) => r.deal), ...rows.filter((r) => !r.deal)];
 }

@@ -1,6 +1,7 @@
-# Reads today's supermarket deals from prefero.tn and publishes them as deals.json on the
-# `deals-data` branch. The app reads that file first (free and fast), and reads prefero.tn
-# itself when the file is missing or not from today.
+# Reads today's deals (prefero.tn, cpromo.tn, and lescatalogues.tn when it answers) and publishes
+# them as deals.json on the `deals-data` branch. The app reads that file first (free and fast), and
+# reads the sites itself when the file is missing or not from today.
+# Started by hand on another branch, it only reads and shows the result: it publishes from main only.
 #
 # Free: GitHub Actions costs nothing on public repositories (standard runners).
 # Note: GitHub pauses scheduled workflows after 60 days with no activity in the repository.
@@ -17,6 +18,9 @@ on:
     branches: [main]
     paths:
       - app/src/app/core/prefero.ts
+      - app/src/app/core/cpromo.ts
+      - app/src/app/core/lescatalogues.ts
+      - app/src/app/core/deal-sources.ts
       - app/scripts/fetch-deals.ts
       - .github/workflows/deals.yml
 
@@ -40,13 +44,14 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - name: Read prefero.tn
+      - name: Read the deal sites
         working-directory: app
         run: |
           npm ci --no-audit --no-fund
           npm run deals -- ../deals-out/deals.json
 
       - name: Publish deals.json
+        if: github.ref == 'refs/heads/main'
         working-directory: deals-out
         env:
           GH_TOKEN: ${{ github.token }}
