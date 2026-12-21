@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pop électrique (docs/brand/README.md). "green" names are kept for the brand role so the
-     layouts and Java code stay unchanged: widget_green = Électrique, widget_amber = careful. -->
+<!-- Menthe (docs/brand/README.md). "green" names are the brand role, so the layouts and Java code
+     stay unchanged: widget_green = Menthe, widget_amber = careful. Text on mint is deep green. -->
 <resources>
     <color name="widget_bg">#FFFFFF</color>
-    <color name="widget_ink">#11163A</color>
-    <color name="widget_ink_2">#3A3F66</color>
-    <color name="widget_soft">#646A8F</color>
-    <color name="widget_track">#E9ECFB</color>
-    <color name="widget_green">#3B5BFF</color>
-    <color name="widget_green_text">#2A3FD1</color>
-    <color name="widget_on_green">#FFFFFF</color>
+    <color name="widget_ink">#093030</color>
+    <color name="widget_ink_2">#2E4F4C</color>
+    <color name="widget_soft">#52706B</color>
+    <color name="widget_track">#DFF7E2</color>
+    <color name="widget_green">#00D09E</color>
+    <color name="widget_green_text">#00795C</color>
+    <color name="widget_on_green">#093030</color>
     <color name="widget_amber">#9A5200</color>
     <color name="widget_amber_tint">#FFF0D6</color>
-    <color name="widget_chip">#EEF1FE</color>
-    <color name="widget_divider">#E7EAFA</color>
+    <color name="widget_chip">#F1FFF3</color>
+    <color name="widget_divider">#DFF7E2</color>
 </resources>

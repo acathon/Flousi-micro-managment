@@ -20,6 +20,7 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
+        <div class="band">
         <header class="page-head">
           <div class="greet">
             <small>{{ i.longDate(store.today()) }}</small>
@@ -55,7 +56,11 @@ import { TabBar } from '../shared/tab-bar';
               </span>
             </div>
           </section>
+        }
+        </div>
 
+        @if (store.snapshot(); as s) {
+          <div class="sheet">
           <div class="actions">
             <a class="btn btn-primary" routerLink="/add" [queryParams]="{ scan: 1 }"><app-icon name="scan" />{{ i.t('action.scan') }}</a>
             <a class="btn btn-outline" routerLink="/add"><app-icon name="plus" [weight]="2.2" />{{ i.t('action.add') }}</a>
@@ -101,6 +106,7 @@ import { TabBar } from '../shared/tab-bar';
               <app-icon name="chevron" [size]="16" [weight]="2.2" [flip]="true" />
             </a>
           }
+          </div>
         }
       </div>
     </ion-content>
@@ -133,7 +139,7 @@ export class TodayPage {
     if (!s) return '';
     if (s.leftToday < 0) return 'conic-gradient(var(--over-strong) 0deg 360deg)';
     const pct = s.dailyBudget > 0 ? (s.leftToday / s.dailyBudget) * 100 : 0;
-    return `conic-gradient(var(--lime) 0% ${pct}%, rgba(255, 255, 255, 0.22) ${pct}% 100%)`;
+    return `conic-gradient(var(--blue) 0% ${pct}%, rgba(255, 255, 255, 0.55) ${pct}% 100%)`;
   });
 
   protected readonly ringLabel = computed(() => {

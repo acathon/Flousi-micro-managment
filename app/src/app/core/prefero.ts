@@ -32,6 +32,8 @@ export interface Card {
   title: string | null;
   alts: string[];
   image: string | null;
+  /** the shop's logo, when the card shows one (prefero keeps them under /logos/) */
+  logo: string | null;
 }
 
 const DATES = /Du\s*(\d{2})\/(\d{2})\/(\d{4})\s*au\s*(\d{2})\/(\d{2})\/(\d{4})/;
@@ -72,10 +74,28 @@ function textLines(el: Element): string[] {
   return lines;
 }
 
-function imageOf(el: Element | null): string | null {
-  const img = el?.querySelector('img');
-  const src = img?.getAttribute('src') || img?.getAttribute('data-src');
+function srcOf(img: Element): string | null {
+  const src = img.getAttribute('src') || img.getAttribute('data-src');
   return src && !src.startsWith('data:') ? absolute(src) : null;
+}
+
+const isLogo = (src: string) => /\/logos\//i.test(src);
+
+/** The card's picture: its first image that is not a shop logo. */
+function imageOf(el: Element | null): string | null {
+  for (const img of Array.from(el?.querySelectorAll('img') ?? [])) {
+    const src = srcOf(img);
+    if (src && !isLogo(src)) return src;
+  }
+  return null;
+}
+
+function logoOf(el: Element): string | null {
+  for (const img of Array.from(el.querySelectorAll('img'))) {
+    const src = srcOf(img);
+    if (src && isLogo(src)) return src;
+  }
+  return null;
 }
 
 /** All links on a page whose path starts with `/{section}/`. */
@@ -92,6 +112,7 @@ export function readCards(doc: Document, section: 'catalogues' | 'promos'): Card
           .map((img) => img.getAttribute('alt') ?? '')
           .filter(Boolean),
         image: imageOf(a),
+        logo: logoOf(a),
       };
     });
 }
@@ -205,6 +226,7 @@ export function parseProducts(cards: Card[], limit = 120): ProductDeal[] {
     if (!name) continue;
     const label = texts.find((t) => t !== name && !isShop(t) && t.length <= 30);
     const brand = label ?? card.alts.find(isShop) ?? shop;
+    const shopName = STORES[parts[1]]?.[1] ?? card.alts.find(isShop) ?? shop;
     seen.add(key);
     result.push({
       id: id || key,
@@ -215,6 +237,9 @@ export function parseProducts(cards: Card[], limit = 120): ProductDeal[] {
       discount_pct: Math.round(((oldPrice - price) / oldPrice) * 100),
       url: absolute(card.href),
       image: card.image,
+      shop: parts[1],
+      shop_name: shopName,
+      shop_logo: card.logo,
     });
   }
   return result
