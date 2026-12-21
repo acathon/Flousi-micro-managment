@@ -19,15 +19,4 @@ jobs:
           get cpromo-bons-plans.html https://cpromo.tn/bons-plans/
           get cpromo-aziza.html https://cpromo.tn/catalogue/aziza/
           get cpromo-carrefour.html https://cpromo.tn/catalogue/carrefour/
-          get lc-supermarches.html https://www.lescatalogues.tn/supermarches
-          get lc-aziza.html https://www.lescatalogues.tn/catalogue-aziza
-          get lc-mg.html https://www.lescatalogues.tn/catalogue-magasin-general-tunisie
-          get lc-geant.html https://www.lescatalogues.tn/catalogue-geant-tunisie
-          get lc-monoprix.html https://www.lescatalogues.tn/catalogue-monoprix-tunisie
-          get lc-carrefour.html https://www.lescatalogues.tn/catalogue-carrefour-tunisie
-          get lc-carrefour-market.html https://www.lescatalogues.tn/catalogue-carrefour-market-tunisie
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pages
-          path: out
-          retention-days: 1
+          for f in *.html; do echo "=====BEGIN $f"; cat "$f"; echo; echo "=====END $f"; done
