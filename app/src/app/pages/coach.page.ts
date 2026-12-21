@@ -75,6 +75,16 @@ import { TabBar } from '../shared/tab-bar';
             }
           </section>
 
+          <a class="card" routerLink="/assistant" style="text-decoration: none; color: inherit">
+            <div class="insight">
+              <span class="ico blue"><app-icon name="spark" [weight]="2.2" /></span>
+              <span>
+                <b>{{ i.t('ai.coachLink') }}</b>
+                <p>{{ i.t('ai.coachLinkSub') }}</p>
+              </span>
+            </div>
+          </a>
+
           <p class="small muted" style="display: flex; gap: 8px; align-items: flex-start; margin: 0 4px; line-height: 18px">
             <app-icon name="lock" [size]="16" style="margin-top: 1px" />{{ i.t('coach.privacy') }}
           </p>

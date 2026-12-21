@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: 'setup', loadComponent: () => import('./pages/setup.page').then((m) => m.SetupPage) },
   { path: 'today', canActivate: [hasPlan], loadComponent: () => import('./pages/today.page').then((m) => m.TodayPage) },
   { path: 'coach', canActivate: [hasPlan], loadComponent: () => import('./pages/coach.page').then((m) => m.CoachPage) },
+  { path: 'assistant', canActivate: [hasPlan], loadComponent: () => import('./pages/assistant.page').then((m) => m.AssistantPage) },
   { path: 'add', canActivate: [hasPlan], loadComponent: () => import('./pages/add.page').then((m) => m.AddPage) },
   { path: 'expenses', canActivate: [hasPlan], loadComponent: () => import('./pages/expenses.page').then((m) => m.ExpensesPage) },
   { path: 'deals', loadComponent: () => import('./pages/deals.page').then((m) => m.DealsPage) },
