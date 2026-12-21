@@ -23,7 +23,8 @@ type PagesState = 'loading' | 'ready' | 'error';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/deals" [attr.aria-label]="i.t('catalogue.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <div class="greet" style="min-width: 0">
             <h1 class="clamp-2" style="font-size: 20px; line-height: 25px">{{ catalogue()?.title ?? i.t('deals.title') }}</h1>
@@ -36,6 +37,8 @@ type PagesState = 'loading' | 'ready' | 'error';
             }
           </div>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         @if (!catalogue()) {
           @if (deals.data()) {
@@ -66,6 +69,7 @@ type PagesState = 'loading' | 'ready' | 'error';
           </div>
           <button class="btn btn-outline" style="flex: none" (click)="openSite()">{{ i.t('catalogue.openSite', { site: site() }) }}</button>
         }
+        </div>
       </div>
     </ion-content>
 

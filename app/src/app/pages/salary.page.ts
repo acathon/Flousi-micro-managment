@@ -23,7 +23,8 @@ const MAX_DAYS = 45;
   template: `
     <ion-content>
       <form class="page" (submit)="$event.preventDefault(); submit()" novalidate>
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a
             class="round-btn icon-only"
             routerLink="/settings"
@@ -32,6 +33,8 @@ const MAX_DAYS = 45;
           /></a>
           <h1>{{ i.t('newSalary.title') }}</h1>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
         <p class="muted" style="margin: 0; font-size: 15px; line-height: 21px">
           {{ i.t('newSalary.sub') }}
         </p>
@@ -99,6 +102,7 @@ const MAX_DAYS = 45;
         <button type="submit" class="btn btn-primary" style="flex: none">
           {{ i.t('newSalary.confirm', { day: i.shortDate(start()) }) }}
         </button>
+        </div>
       </form>
     </ion-content>
   `,

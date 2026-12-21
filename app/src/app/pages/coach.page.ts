@@ -16,13 +16,16 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('coach.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <div class="greet">
             <h1>{{ i.t('coach.title') }}</h1>
             <small>{{ i.t('coach.subtitle') }}</small>
           </div>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         @if (coach.report(); as r) {
           <section class="card hero" [attr.aria-label]="i.t('coach.streakTitle')">
@@ -89,6 +92,7 @@ import { TabBar } from '../shared/tab-bar';
             <app-icon name="lock" [size]="16" style="margin-top: 1px" />{{ i.t('coach.privacy') }}
           </p>
         }
+        </div>
       </div>
     </ion-content>
     <ion-footer><app-tab-bar active="today" /></ion-footer>

@@ -30,15 +30,17 @@ function defaultPayday(today: string): string {
   template: `
     <ion-content>
       <form class="page" (submit)="$event.preventDefault(); submit()" novalidate>
+        <div class="band kit-band">
+          <header class="page-head kit-title">
+            <h1>{{ i.t('setup.title') }}</h1>
+            <small>{{ i.t('setup.sub') }}</small>
+          </header>
+        </div>
+        <div class="sheet kit-sheet">
         <div class="segment" role="radiogroup" aria-label="Langue / اللغة / Language">
           <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'fr'" (click)="store.setLang('fr')">Français</button>
           <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'ar'" (click)="store.setLang('ar')" lang="ar">العربية</button>
           <button type="button" role="radio" [attr.aria-checked]="i.lang() === 'en'" (click)="store.setLang('en')">English</button>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px">
-          <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.4px">{{ i.t('setup.title') }}</h1>
-          <p class="muted" style="margin: 0; font-size: 15px; line-height: 21px">{{ i.t('setup.sub') }}</p>
         </div>
 
         <div class="field-row">
@@ -108,6 +110,7 @@ function defaultPayday(today: string): string {
           <p class="error" role="alert">{{ error() }}</p>
         }
         <button type="submit" class="btn btn-primary" style="flex: none">{{ editing ? i.t('setup.save') : i.t('setup.create') }}</button>
+        </div>
       </form>
     </ion-content>
   `,

@@ -6,6 +6,7 @@
 
 ## In this version
 
+- **Every screen redone (0.5.2):** each page now follows the same layout, a green header with the title and a white sheet below with cards, tiles and rounded buttons. When you scroll, the sheet slides up over the green header, which fades away. A welcome screen and three short intro slides open the app on first launch.
 - **Receipt scanner (0.5.1):** a declined card slip or a cash withdrawal slip no longer adds a spend, and the screen says why. When an expense with the same amount is already saved that day, Flousi warns that the card slip may be the same purchase.
 - **New look:** mint green design with a big rounded sheet, pill tabs, the Poppins font and touch animations. The home screen shows what is left today, what the month has cost, a progress bar for the month's budget, your main goal and your expenses by day, week or month.
 - **Menu from the bottom:** the centre button opens a menu with scan, add, coach, assistant, new salary, goals, deals, car, jam3iya and settings. Drag it down to close it.

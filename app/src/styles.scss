@@ -900,3 +900,112 @@ ion-footer::before { display: none; }
 .menu-item.strong .menu-tile { background: var(--brand); color: var(--night); }
 .menu-item:active .menu-tile { transform: scale(0.9); }
 @keyframes row-in-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Kit shell on every screen ----------
+   The mint band stays where it is and the sheet slides up over it as the page scrolls,
+   so the green part disappears under the sheet; on recent WebViews it also fades out. */
+.band { position: sticky; top: 0; z-index: 0; }
+.sheet { position: relative; z-index: 1; min-height: calc(100vh - 140px); padding-bottom: 28px; }
+@supports (animation-timeline: scroll()) {
+  .band > * { animation: band-fade linear both; animation-timeline: scroll(); animation-range: 0 200px; }
+}
+@keyframes band-fade { to { opacity: 0; transform: translateY(-18px) scale(0.97); } }
+
+.kit-band { padding-bottom: 64px; }
+.kit-band .page-head.kit-title {
+  position: relative; flex-direction: column; justify-content: center; align-items: center; gap: 2px;
+  min-height: 56px; padding: 0 52px; text-align: center;
+}
+.kit-title > .round-btn.icon-only:first-child {
+  position: absolute; inset-inline-start: -6px; top: 6px; background: transparent; box-shadow: none; color: var(--night);
+}
+.kit-title h1 { font-size: 20px !important; font-weight: 600; line-height: 24px !important; letter-spacing: 0; color: var(--night); margin: 0; }
+.kit-title .greet { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.kit-title .greet small, .kit-title > small { font-family: var(--font-sub); font-size: 14px; line-height: 18px; color: var(--night); }
+.kit-title > span.round-btn { height: 30px; min-width: 0; padding: 0 12px; font-size: 12px; background: var(--ground); box-shadow: none; }
+
+/* ---------- Kit components inside the sheet ---------- */
+.sheet .card:not(.hero) { background: var(--sunken); box-shadow: none; border-radius: 30px; }
+.sheet .card.hero { border-radius: 31px; box-shadow: none; }
+.sheet .rows > .row { background: transparent; box-shadow: none; padding: 0; }
+.sheet .row-icon { width: 57px; height: 53px; border-radius: 22px; background: #6db6fe; color: #fff; }
+.sheet .row-text b { font-weight: 500; }
+.sheet .row-amount { color: var(--blue); font-weight: 500; font-size: 15px; }
+.field { font-size: 15px; font-weight: 500; color: var(--night); }
+.field-box { background: var(--sunken); box-shadow: none; border-radius: 18px; min-height: 44px; border: 2px solid transparent; }
+.field-box input { font: 400 15px var(--font-ui); color: var(--night); }
+.field-box input.big { font: 600 22px var(--font-num); }
+.btn { border-radius: 30px; height: 48px; font: 500 15px var(--font-ui); }
+.btn-primary { box-shadow: none; color: var(--night); }
+.btn-outline { background: var(--sunken); box-shadow: none; color: var(--night); }
+.chip { background: var(--sunken); box-shadow: none; font-weight: 500; }
+.choice { background: var(--sunken); box-shadow: none; }
+.goal-line { background: var(--sunken); box-shadow: none; border-radius: 30px; }
+.coach-line { background: var(--sunken); color: var(--night); border-radius: 30px; }
+.deal, .deal-card, .pick, .sort-select { box-shadow: none; }
+.deal, .deal-card, .pick { background: var(--card); border: 1px solid var(--line); }
+.tip { background: var(--sunken); border-radius: 22px; }
+.segment { background: var(--sunken); border-radius: 22px; }
+.segment button[aria-checked='true'], .segment button[aria-selected='true'] { border-radius: 19px; }
+.kit-title > a.round-btn:not(.icon-only) { height: 32px; min-width: 0; padding: 0 14px; font-size: 13px; background: var(--ground); box-shadow: none; margin-top: 6px; }
+
+/* The kit's category / savings tiles */
+.kit-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+.kit-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--night); text-decoration: none;
+  font-size: 14px; font-weight: 500; text-align: center; min-width: 0; animation: row-in-up 380ms var(--ease-pop) both;
+}
+.kit-tile-ico {
+  width: 100%; max-width: 105px; aspect-ratio: 105 / 97; border-radius: 25px; background: #6db6fe; color: #fff;
+  display: flex; align-items: center; justify-content: center; transition: transform 140ms ease, background 220ms ease;
+}
+.kit-tile.on .kit-tile-ico { background: var(--blue); }
+.kit-tile-ico.add { background: var(--sunken); color: var(--brand-deep); }
+.kit-tile:active .kit-tile-ico { transform: scale(0.92); }
+.kit-tile-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Welcome: the kit's launch and onboarding ---------- */
+.launch {
+  min-height: 100%; box-sizing: border-box; background: var(--brand); color: var(--night);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: calc(40px + var(--ion-safe-area-top, 0px)) 32px calc(32px + var(--ion-safe-area-bottom, 0px)); text-align: center;
+}
+.launch-logo {
+  width: 109px; height: 109px; border-radius: 50%; border: 9px solid var(--ground); border-inline-end-color: transparent;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; position: relative;
+  animation: launch-spin 900ms var(--ease-pop) both;
+}
+.launch-logo::after { content: ''; position: absolute; top: -4px; inset-inline-end: 14px; width: 14px; height: 14px; border-radius: 7px; background: var(--night); }
+.launch-logo span { font: 700 54px/1 var(--font-ui); color: var(--ground); margin-top: -6px; }
+@keyframes launch-spin { from { transform: rotate(-120deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.launch h1 { margin: 8px 0 0; font: 600 52px/1.1 var(--font-ui); color: var(--ground); animation: row-in-up 600ms 200ms var(--ease-pop) both; }
+.launch p { margin: 0 0 26px; font-size: 14px; max-width: 240px; animation: row-in-up 600ms 320ms var(--ease-pop) both; }
+.launch-go {
+  flex: none; width: 207px; height: 45px; background: var(--night); color: var(--brand); font-size: 18px; font-weight: 600;
+  animation: row-in-up 600ms 440ms var(--ease-pop) both;
+}
+.launch-go:active { transform: scale(0.95); }
+.launch-langs { display: flex; gap: 6px; margin-top: 18px; animation: fade-in 600ms 600ms ease both; }
+.launch-langs button { border: 0; border-radius: 16px; padding: 6px 12px; background: transparent; color: var(--night); font: 500 13px var(--font-ui); }
+.launch-langs button[aria-pressed='true'] { background: var(--ground); }
+
+.onboard { min-height: 100%; box-sizing: border-box; background: var(--brand); display: flex; flex-direction: column; touch-action: pan-y; }
+.onboard-title {
+  margin: 0; padding: calc(70px + var(--ion-safe-area-top, 0px)) 60px 40px; text-align: center; color: var(--night);
+  font: 600 30px/39px var(--font-ui); animation: row-in-up 420ms var(--ease-pop) both;
+}
+.onboard-sheet {
+  flex: 1; background: var(--ground); border-radius: 60px 60px 0 0; display: flex; flex-direction: column; align-items: center;
+  padding: 56px 32px calc(28px + var(--ion-safe-area-bottom, 0px)); gap: 18px; animation: sheet-up 520ms var(--ease-pop) both;
+}
+.onboard-art {
+  width: 248px; height: 248px; border-radius: 50%; background: var(--sunken); color: var(--brand-deep);
+  display: flex; align-items: center; justify-content: center; animation: ring-in 700ms var(--ease-pop) both;
+}
+.onboard-text { margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--ink-2); max-width: 300px; }
+.onboard-next { border: 0; background: transparent; font: 600 30px var(--font-ui); color: var(--night); cursor: pointer; padding: 4px 16px; }
+.onboard-next:active { transform: scale(0.94); }
+.onboard-dots { display: flex; gap: 10px; }
+.onboard-dots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--brand); box-sizing: border-box; transition: background 260ms ease; }
+.onboard-dots i.on { background: var(--brand); }
+.onboard-skip { flex: none; height: 36px; font-size: 13px; color: var(--soft); }

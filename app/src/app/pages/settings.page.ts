@@ -17,10 +17,13 @@ import { TabBar } from '../shared/tab-bar';
   template: `
     <ion-content>
       <div class="page">
-        <header class="page-head" style="justify-content: flex-start">
+        <div class="band kit-band">
+        <header class="page-head kit-title">
           <a class="round-btn icon-only" routerLink="/today" [attr.aria-label]="i.t('coach.back')"><app-icon name="back" [flip]="true" [weight]="2.2" /></a>
           <h1>{{ i.t('set.title') }}</h1>
         </header>
+        </div>
+        <div class="sheet kit-sheet">
 
         <section class="card" [attr.aria-label]="i.t('set.language')">
           <h2>{{ i.t('set.language') }}</h2>
@@ -98,6 +101,7 @@ import { TabBar } from '../shared/tab-bar';
             </div>
           </section>
         }
+        </div>
       </div>
     </ion-content>
     <ion-footer><app-tab-bar active="none" /></ion-footer>
