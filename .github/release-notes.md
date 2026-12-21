@@ -6,6 +6,7 @@
 
 ## In this version
 
+- **Receipt scanner (0.5.1):** a declined card slip or a cash withdrawal slip no longer adds a spend, and the screen says why. When an expense with the same amount is already saved that day, Flousi warns that the card slip may be the same purchase.
 - **New look:** mint green design with a big rounded sheet, pill tabs, the Poppins font and touch animations. The home screen shows what is left today, what the month has cost, a progress bar for the month's budget, your main goal and your expenses by day, week or month.
 - **Menu from the bottom:** the centre button opens a menu with scan, add, coach, assistant, new salary, goals, deals, car, jam3iya and settings. Drag it down to close it.
 - **Island at the top:** a short note after you add an expense (with what is left today) or refresh the deals. Tap it for details, swipe it up to hide it.
